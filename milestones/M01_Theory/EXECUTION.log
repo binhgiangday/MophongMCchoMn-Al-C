@@ -1,0 +1,54 @@
+M01 analytic verification. No Monte Carlo sampling.
+Repository root: /workspace/MophongMCchoMn-Al-C
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+Base origin/main: 25c8a30d601241574f2801177af179d6e7eadcd6
+Octave runtime: /workspace/scratch/octave-apt.rVQObi/runtime/usr
+OCTAVE_HOME=/workspace/scratch/octave-apt.rVQObi/runtime/usr
+LD_LIBRARY_PATH=/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib:/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib/x86_64-linux-gnu:/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib/x86_64-linux-gnu/octave/9.4.0
+GNU Octave, version 9.4.0
+Copyright (C) 1993-2024 The Octave Project Developers.
+This is free software; see the source code for copying conditions.
+There is ABSOLUTELY NO WARRANTY; not even for MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE.
+
+Octave was configured for "x86_64-pc-linux-gnu".
+
+Home page:            https://octave.org
+Support resources:    https://octave.org/support
+Improve Octave:       https://octave.org/get-involved
+
+
+$ /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval "addpath('tests'); test_analytic_configurations"
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+Exit status: 0
+
+$ /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval "addpath('tests'); test_input_data"
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+Exit status: 0
+
+MATLAB: NOT RUN (executable unavailable).
+
+Full-text access check:
+$ curl -sSL --max-time 15 -o /dev/null -w "10.1103/PhysRevB.96.224411 %{http_code}\n" https://doi.org/10.1103/PhysRevB.96.224411
+curl: (56) CONNECT tunnel failed, response 403
+10.1103/PhysRevB.96.224411 000
+$ curl -sSL --max-time 15 -o /dev/null -w "10.1063/1.1699114 %{http_code}\n" https://doi.org/10.1063/1.1699114
+curl: (56) CONNECT tunnel failed, response 403
+10.1063/1.1699114 000

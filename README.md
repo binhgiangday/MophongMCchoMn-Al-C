@@ -26,3 +26,16 @@ Older releases with `jsondecode` can run `addpath('tests'); test_input_data` in 
 - [English technical summary](milestones/M00_Data/REPORT_EN.md)
 - [Milestone checklist](milestones/M00_Data/CHECKLIST.md)
 - [Literature registry](data/source_registry.csv)
+
+## Milestone 1
+
+M01 develops the theoretical basis, algorithm and MATLAB function specifications for the future τ-MnAl solver. The independent analytic test checks the periodic six-cell lattice in each direction, collinear FM and AFM configurations, a four-shell range comparison and the local energy change.
+
+```sh
+octave --no-gui --quiet --eval "addpath('tests'); test_analytic_configurations; test_input_data"
+```
+
+- [Báo cáo lý thuyết tiếng Việt](milestones/M01_Theory/REPORT_VI.md)
+- [English technical summary](milestones/M01_Theory/REPORT_EN.md)
+- [Checklist](milestones/M01_Theory/CHECKLIST.md), [câu hỏi bảo vệ](milestones/M01_Theory/DEFENSE_QA.md) and [execution log](milestones/M01_Theory/EXECUTION.log)
+- [Theory](docs/theory_monte_carlo.md), [algorithm pseudocode](docs/algorithm_pseudocode.md), [MATLAB specifications](docs/matlab_function_specification.md) and [convergence plan](docs/convergence_plan.md)
