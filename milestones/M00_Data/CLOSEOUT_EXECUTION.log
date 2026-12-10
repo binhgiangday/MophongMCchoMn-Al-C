@@ -1,0 +1,26 @@
+Original cloud access limitation (retained from M00): proxy HTTP 403 for APS, APS Harvest and arXiv. Codex did not inspect the PDF.
+GNU Octave, version 9.4.0
+
+Command: /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval addpath\(\'tests\'\)\;\ test_input_data
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+Octave exit status: 0
+
+Negative case: enable the unverified Javaid exchange dataset in a temporary copy.
+Command: /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval addpath\(\'/tmp/m00-closeout.2st6S4/tests\'\)\;\ test_input_data
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+error: Only verified pair-exchange datasets can be enabled.
+error: called from
+    assert at line 109 column 11
+    test_input_data at line 79 column 9
+Octave exit status: 1
+PASS: unverified Javaid exchange dataset rejected

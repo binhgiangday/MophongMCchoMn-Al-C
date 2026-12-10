@@ -6,7 +6,7 @@
 
 The approximately 30-day research project aims to build an atomistic Monte Carlo model for τ-MnAl, establish numerical convergence, examine competing exchange interactions, and compute temperature-dependent magnetization, energy, susceptibility, specific heat, and critical temperature for comparison with literature. A MnAlC extension depends on validated composition-specific exchange data.
 
-Milestone 0 standardizes input data and checks the analytic bulk energy. The Nieves τ-MnAl dataset is the primary candidate. Its values come from the supplied brief and await independent comparison with the article before production use.
+Milestone 0 standardizes input data and checks the analytic bulk energy. The Nieves τ-MnAl dataset is the sole simulation-eligible dataset. The research assistant independently verified it against the supervisor-supplied PDF. See the [source verification record](docs/source_verification_nieves2017.md).
 
 From the repository root, run with GNU Octave:
 

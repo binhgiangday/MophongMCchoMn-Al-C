@@ -1,7 +1,8 @@
 dataset_id,composition,property,value,unit,reference_type,source_location,carbon_at_pct,temperature_K,applied_field_T,provenance_type,DOI_or_article_id,verification_status
-nieves2017_tau_mnal,Mn50Al50,Curie temperature,660,K,theoretical_ASD,Section III,NA,NA,NA,A,10.1103/PhysRevB.96.224411,unverified
-nieves2017_tau_mnal,Mn50Al50,Curie temperature,653,K,experimental_cited,Section III,NA,NA,NA,A,10.1103/PhysRevB.96.224411,unverified
-nieves2017_tau_mnal,Mn50Al50,Saturation magnetic polarization,1.02,T,theoretical_reported,Section III,NA,0,NA,A,10.1103/PhysRevB.96.224411,unverified
+nieves2017_tau_mnal,Mn50Al50,Curie temperature,660,K,theoretical_ASD,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
+nieves2017_tau_mnal,Mn50Al50,Curie temperature,653,K,experimental_cited,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
+nieves2017_tau_mnal,Mn50Al50,Saturation magnetic polarization,1.02,T,theoretical_reported,Section II.A (p. 224411-2),NA,0,NA,A,10.1103/PhysRevB.96.224411,verified
+nieves2017_tau_mnal,Mn50Al50,Published ASD lattice dimensions,40 x 40 x 40,spins per axis,theoretical_ASD,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
 javaid2025_tc,Mn100Al100,Curie temperature,600,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
 javaid2025_tc,Mn104Al96,Curie temperature,630,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
 javaid2025_tc,Mn104Al96C2,Curie temperature,610,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified

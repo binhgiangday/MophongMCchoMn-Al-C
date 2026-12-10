@@ -29,6 +29,8 @@ assert(isequal(lattice, [2.755, 2.755, 3.473]), 'Incorrect lattice parameters.')
 volume = prod(lattice);
 assert_close(volume, 26.360156825, 1e-9, 'Primitive volume');
 assert_close(material.primitive_volume.standard_value, volume, 1e-9, 'Stored volume');
+assert_close(material.reported_primitive_volume.standard_value, 26.358, 1e-9, ...
+    'Published primitive volume');
 displacements = [str2double(exchange.dx), str2double(exchange.dy), str2double(exchange.dz)];
 assert(isequal(displacements, [1 0 0; 0 0 1; 1 1 0; 1 0 1; 1 1 1]), ...
     'Incorrect representative displacement.');
@@ -92,6 +94,8 @@ assert(all(strcmp(exchange.verification_status, material.verification_status)) &
     'Inconsistent primary verification or eligibility.');
 assert(all(strcmp(exchange.source_location, material.exchange.source_location)) ...
     && all(strcmp(exchange.provenance_type, 'A')), 'Inconsistent exchange provenance.');
+enabled = strcmp(registry.simulation_eligible, 'true');
+assert(isequal(enabled, primary), 'M00 requires Nieves as the sole enabled dataset.');
 fprintf('PASS: registry and eligibility metadata (%d enabled datasets)\n', ...
     sum(strcmp(registry.simulation_eligible, 'true')));
 fprintf('PASS: all M00 input-data checks completed\n');

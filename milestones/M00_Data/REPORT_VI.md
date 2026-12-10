@@ -6,16 +6,16 @@ Chuẩn bị dữ liệu cho đề tài mô phỏng Monte Carlo nguyên tử v�
 
 ## 2. Cơ sở khoa học và nguồn gốc
 
-Bộ dữ liệu chính dựa trên các số liệu trích trong đề bài từ Nieves và cộng sự (2017), cho τ-Mn₅₀Al₅₀ lý tưởng. Bản chép giữ nguyên số chữ số của các hệ số trao đổi. Máy cloud nhận HTTP 403 từ proxy khi truy cập APS, APS Harvest và arXiv, nên chưa đối chiếu được với bài báo. Cả bảng trao đổi và hồ sơ vật liệu ghi `unverified`, đồng thời sổ nguồn tắt quyền dùng cho mô phỏng chính thức. Nhãn A chỉ loại nguồn theo đề bài. Trạng thái xác minh mô tả việc đối chiếu thực tế.
+Bộ dữ liệu chính mô tả τ-Mn₅₀Al₅₀ lý tưởng. Trợ lý nghiên cứu đã độc lập đối chiếu bài Nieves và cộng sự (2017) bằng PDF gốc do giảng viên hướng dẫn cung cấp. Codex ghi nhận kết quả đối chiếu và kiểm tra dữ liệu trong kho mã. Codex không trực tiếp đọc PDF. Nieves là bộ dữ liệu duy nhất được xác minh và đủ điều kiện mô phỏng. [Hồ sơ xác minh](../../docs/source_verification_nieves2017.md)
 
-- Ô nguyên thủy L1₀ tứ phương có hai nguyên tử, với \(a=b=2.755\) Å và \(c=3.473\) Å theo Mục II.A. Mô hình gán một spin hiệu dụng cho mỗi ô. Thể tích tính từ \(abc\) là 26.360156825 Å³.
-- Mômen Mn là 2.352 μB và mômen Al là −0.056 μB theo Mục II.A. Mômen hiệu dụng 2.296 μB bằng tổng đại số theo ô. Dấu âm của Al thể hiện chiều ngược với Mn trong quy ước đã cho.
+- Ô nguyên thủy L1₀ tứ phương có hai nguyên tử, với \(a=b=2.755\) Å và \(c=3.473\) Å theo Bảng I. Mô hình gán một spin hiệu dụng cho mỗi ô. Mục III báo cáo 26.358 Å³. Tích \(abc\) từ các hằng số đã làm tròn trong Bảng I cho 26.360156825 Å³. Hồ sơ lưu cả hai giá trị và dùng thể tích tính được cho phép quy đổi từ các hằng số mạng.
+- Mômen Mn là 2.352 μB và mômen Al là −0.056 μB theo Bảng I. Mômen hiệu dụng 2.296 μB bằng tổng đại số theo ô. Dấu âm của Al thể hiện chiều ngược với Mn trong quy ước đã cho.
 - Dị hướng đơn trục có trục dễ z và mật độ năng lượng \(K_u=1.51\times10^6\) J/m³. Hồ sơ JSON lưu cả ba phiên bản năng lượng dị hướng.
 
 | Nguồn dị hướng | J/spin | Vai trò |
 | --- | ---: | --- |
 | Bảng I, trang 224411-3 | 39 × 10⁻²⁴ | Giá trị trích ở bảng |
-| Mục III và phương trình (3) | 39.8 × 10⁻²⁴ | Giá trị mặc định |
+| Mục III, trang 224411-5, và phương trình (3) | 39.8 × 10⁻²⁴ | Giá trị mặc định |
 | Tính từ \(K_u abc\) | 39.80383680575 × 10⁻²⁴ | Kiểm tra quy đổi, loại C |
 
 Bảng I cho từng lớp láng giềng. Các độ dời là số nguyên theo các trục ô mạng. Số phối trí đếm các láng giềng thuộc lớp đó. Dấu của \(J\) cho biết cặp spin ưu tiên song song hoặc đối song theo Hamiltonian chuẩn.
@@ -83,7 +83,7 @@ export LD_LIBRARY_PATH="$runtime/lib:$runtime/lib/x86_64-linux-gnu:$runtime/lib/
 "$runtime/bin/octave-cli" --no-init-file --no-site-file --no-history --quiet --eval "addpath('tests'); test_input_data" 2>&1 | tee /tmp/m00-octave.log
 ```
 
-**PASS** với mã thoát 0. Nhật ký nguyên văn:
+**Lần chạy ban đầu trước khi đối chiếu PDF.** Máy cloud nhận HTTP 403 từ proxy khi truy cập APS, APS Harvest và arXiv. Kiểm thử trả mã thoát 0 với 0 bộ được bật. Nhật ký nguyên văn:
 
 ```text
 PASS: five shells; coordination 26; Table I values and J4 sign
@@ -99,7 +99,9 @@ PASS: all M00 input-data checks completed
 
 Cài đặt APT toàn hệ thống thất bại vì thư mục danh sách chỉ đọc. Trình cài Miniforge kiểm tra được checksum nhưng dừng vì không ghi được `~/.conda`. APT tải được các gói qua cấu hình riêng sau khi chuyển chỉ mục, cache và bản sao trạng thái dpkg vào workspace. Lần chạy Octave đầu thiếu đường dẫn thư viện GraphicsMagick. Sau khi thêm thư mục thư viện, lần thử tiếp theo phát hiện biểu thức chính quy kiểm tra mã bài sai độ dài. Đã sửa định dạng cho mã Choi và chạy lại thành công. Tùy chọn `--no-history` tránh ghi lịch sử vào thư mục chỉ đọc.
 
-**NOT RUN** trên MATLAB. Có thể chạy lại bằng GNU Octave cài cục bộ theo lệnh trong README. Việc đối chiếu nguồn còn chờ truy cập bài báo. M00 chỉ thực hiện kiểm thử dữ liệu và phép tính giải tích.
+**NOT RUN** trên MATLAB. Có thể chạy lại bằng GNU Octave cài cục bộ theo lệnh trong README. M00 chỉ thực hiện kiểm thử dữ liệu và phép tính giải tích.
+
+**Lần chạy chốt mốc sau khi đối chiếu PDF.** GNU Octave 9.4.0 hoàn tất kiểm thử với mã thoát 0 và đúng một bộ được bật là Nieves. Thử nghiệm âm bật riêng bộ trao đổi Javaid chưa xác minh trong bản sao tạm. Kiểm thử trả mã thoát 1 và thông báo từ chối đúng điều kiện. [Lệnh và nhật ký chạy thực tế](CLOSEOUT_EXECUTION.log)
 
 ## 7. Câu hỏi phản biện
 
@@ -115,11 +117,11 @@ Cài đặt APT toàn hệ thống thất bại vì thư mục danh sách chỉ 
 10. **Phân biệt 592 K và 610 K của Pasko thế nào?** 592 K là nhiệt độ Curie phía sắt từ. 610 K là nhiệt độ Curie–Weiss phía thuận từ. Phép đo phụ thuộc nhiệt độ dùng trường 1.4 T.
 11. **Giá trị −111.926412061 meV/spin chứng minh điều gì?** Nó kiểm tra quy ước đếm cặp, dấu và đơn vị của cấu hình spin cùng hướng z. Cần mô phỏng riêng để khảo sát Tc hay hội tụ.
 12. **Khi nào có thể mô phỏng MnAlC?** Khi có dữ liệu trao đổi đủ lớp cho đúng thành phần, kèm xác minh quy ước Hamiltonian, chuẩn hóa và phạm vi tương tác.
-13. **Vì sao nhãn A vẫn có thể đi cùng `unverified`?** A mô tả số được đề bài quy về bảng hoặc phần văn bản công bố. `unverified` ghi nhận rằng lần triển khai này chưa đọc được nguồn gốc để kiểm tra.
+13. **Vì sao nhãn A vẫn có thể đi cùng `unverified`?** A mô tả nguồn gốc của số công bố. Trạng thái xác minh ghi nhận việc đối chiếu nguồn. Trợ lý nghiên cứu đã đối chiếu Nieves. Các bộ khác vẫn chờ xác minh.
 
 ## 8. Tài liệu tham khảo và công việc đối chiếu
 
-- Nieves, Arapan, Schrefl và Cuesta-Lopez (2017), *Atomistic spin dynamics simulations of the MnAl τ-phase and its antiphase boundary*. Cần đối chiếu Mục II.A, Bảng I (224411-3), Mục III và phương trình (3), gồm Tc ASD 660 K, Tc thực nghiệm được trích dẫn 653 K và phân cực bão hòa 1.02 T tại 0 K. [DOI](https://doi.org/10.1103/PhysRevB.96.224411)
+- Nieves, Arapan, Schrefl và Cuesta-Lopez (2017), *Atomistic spin dynamics simulations of the MnAl τ-phase and its antiphase boundary*. Trợ lý nghiên cứu đã đối chiếu Mục II.A, Bảng I và Mục III cùng phương trình (3). Kết quả công bố gồm Tc ASD 660 K trên lưới 40 × 40 × 40 spin, Tc thực nghiệm được trích dẫn 653 K và phân cực từ 1.02 T tại 0 K. [DOI](https://doi.org/10.1103/PhysRevB.96.224411)
 - Javaid và cộng sự (2025). Xác minh Hình S2, Bảng 1, quy ước, cutoff và tính đầy đủ. Giữ các siêu ô Mn100Al100, Mn104Al96 và Mn104Al96C2 với Tc Monte Carlo lần lượt 600, 630 và 610 K. [DOI](https://doi.org/10.1016/j.jmmm.2025.172921)
 - Edström và cộng sự (2014). Số hóa Hình 4 cho MnAl và MnAl giàu Mn rồi kiểm tra Hamiltonian. [DOI](https://doi.org/10.1103/PhysRevB.90.014402)
 - Anand và cộng sự (2014). Kiểm tra Bảng 1, độ dài spin và quy ước trao đổi giữa các phân mạng. [DOI](https://doi.org/10.1016/j.jallcom.2014.01.251)
