@@ -1,0 +1,14 @@
+# Scientific and engineering requirements
+
+The project studies temperature-dependent magnetism in τ-MnAl and, once sufficient validated exchange data exist, MnAlC. Complete only the milestone explicitly requested. M00 covers input data and analytic validation. Start neither M01 nor M02, and launch no large-scale simulation automatically.
+
+- Use a MATLAB-compatible primary implementation and GNU Octave for free execution. Python/Numba may accelerate later work. Check the installed tools and never install proprietary MATLAB.
+- Use published material parameters. Perform no new DFT calculations. Never invent exchange constants, other material parameters, citations, experimental results, or simulation output. Treat hypothetical sensitivity parameters as D and keep them outside production simulations.
+- Explicitly preserve missing values, for example as `NA`. Never interpret a missing exchange as zero. Never tune published exchange to force agreement with an experimental Curie temperature.
+- Keep datasets separate until the Hamiltonian, unit-spin normalization, energy normalization, cutoff and shell definitions, composition, and units have been checked. Use only validated datasets for production. An inaccessible source remains unverified. Preserve DOI or article ID, source location, units, and composition, including original supercell labels. Keep copyrighted full texts out of Git.
+- Mark provenance A for directly published numerical values, B for approximations digitized from figures, C for mathematical derivations, and D for hypothetical sensitivity studies. Record source verification separately from provenance.
+- The ideal τ-MnAl bulk model uses one effective unit spin per primitive cell, zero applied field, and no dipole-dipole interactions. Use directed exchange with factor 1/2 and uniaxial energy `-ku*sum_i(si_z^2)`. Do not rescale exchange by magnetic moment. Preserve the Nieves values and anisotropy discrepancy, with the Section III energy selected by default.
+- Use meV, Å, K, Bohr magnetons, A/m for magnetization, and T for magnetic polarization. Use `kB = 0.08617333262 meV/K`, `1 meV = 1.602176634e-22 J`, and `1 Å = 1e-10 m`.
+- Keep theoretical, experimental, and derived reference quantities distinct from simulation inputs. Distinguish Curie from Curie–Weiss temperatures. Analytic input checks do not demonstrate convergence, a phase transition, or Monte Carlo results.
+- Document each future MATLAB function with physical purpose, equation, inputs and outputs, units, algorithm, implementation details, validation strategy, and an explanation in Vietnamese.
+- Archive each simulation's random seeds, exact dataset and parameters, code version, and actual outputs. Record test commands, outputs, and limitations. Report PASS only for successfully executed checks.

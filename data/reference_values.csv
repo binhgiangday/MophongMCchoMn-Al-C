@@ -1,0 +1,16 @@
+dataset_id,composition,property,value,unit,reference_type,source_location,carbon_at_pct,temperature_K,applied_field_T,provenance_type,DOI_or_article_id,verification_status
+nieves2017_tau_mnal,Mn50Al50,Curie temperature,660,K,theoretical_ASD,Section III,NA,NA,NA,A,10.1103/PhysRevB.96.224411,unverified
+nieves2017_tau_mnal,Mn50Al50,Curie temperature,653,K,experimental_cited,Section III,NA,NA,NA,A,10.1103/PhysRevB.96.224411,unverified
+nieves2017_tau_mnal,Mn50Al50,Saturation magnetic polarization,1.02,T,theoretical_reported,Section III,NA,0,NA,A,10.1103/PhysRevB.96.224411,unverified
+javaid2025_tc,Mn100Al100,Curie temperature,600,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
+javaid2025_tc,Mn104Al96,Curie temperature,630,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
+javaid2025_tc,Mn104Al96C2,Curie temperature,610,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
+choi2023_exchange,MnAl,Aggregate exchange J0,4.88,mRy,theoretical_aggregate,Table IV,NA,NA,NA,A,S0304885323011630,unverified
+choi2023_exchange,MnAl,Curie temperature,685,K,published_reference,Table IV,NA,NA,NA,A,S0304885323011630,unverified
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,685,K,theoretical_mean_field,Table 3,0,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,642,K,theoretical_mean_field,Table 3,0.78,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,614,K,theoretical_mean_field,Table 3,1.54,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,590,K,theoretical_mean_field,Table 3,2.33,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,572,K,theoretical_mean_field,Table 3,3.03,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
+pasko2013_temperatures,Mn54Al44C2,Ferromagnetic-side Curie temperature,592,K,experimental,Figures 4 and 5,NA,NA,1.4,A,10.1051/epjconf/20134006008,unverified
+pasko2013_temperatures,Mn54Al44C2,Paramagnetic Curie-Weiss temperature,610,K,experimental,Figures 4 and 5,NA,NA,1.4,A,10.1051/epjconf/20134006008,unverified

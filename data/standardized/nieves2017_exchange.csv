@@ -1,0 +1,6 @@
+dataset_id,composition,shell,dx,dy,dz,coordination_number,distance_angstrom,J_original,original_unit,J_standard_meV,DOI,source_location,provenance_type,verification_status,distance_provenance_type,distance_source_location
+nieves2017_tau_mnal,Mn50Al50,1,1,0,0,4,2.755000000,34.749,meV,34.749,10.1103/PhysRevB.96.224411,Table I (p. 224411-3),A,unverified,C,Derived from Section II.A lattice parameters
+nieves2017_tau_mnal,Mn50Al50,2,0,0,1,2,3.473000000,20.926,meV,20.926,10.1103/PhysRevB.96.224411,Table I (p. 224411-3),A,unverified,C,Derived from Section II.A lattice parameters
+nieves2017_tau_mnal,Mn50Al50,3,1,1,0,4,3.896158364,15.089,meV,15.089,10.1103/PhysRevB.96.224411,Table I (p. 224411-3),A,unverified,C,Derived from Section II.A lattice parameters
+nieves2017_tau_mnal,Mn50Al50,4,1,0,1,8,4.433029889,-7.456,meV,-7.456,10.1103/PhysRevB.96.224411,Table I (p. 224411-3),A,unverified,C,Derived from Section II.A lattice parameters
+nieves2017_tau_mnal,Mn50Al50,5,1,1,1,8,5.219365766,5.225,meV,5.225,10.1103/PhysRevB.96.224411,Table I (p. 224411-3),A,unverified,C,Derived from Section II.A lattice parameters
