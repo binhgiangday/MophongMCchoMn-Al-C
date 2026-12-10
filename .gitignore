@@ -1,0 +1,12 @@
+*~
+*.asv
+*.m~
+octave-workspace
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+*.mat
+*.pdf
+/results/*
+!/results/.gitkeep
