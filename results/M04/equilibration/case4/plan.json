@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4700,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4701,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4702,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4703,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4704,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4705,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4706,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4707,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4708,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4709,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4710,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4711,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4712,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4713,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4714,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4715,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4716,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4717,
+      "equil": 5000,
+      "measure": 10000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 58320000
+}

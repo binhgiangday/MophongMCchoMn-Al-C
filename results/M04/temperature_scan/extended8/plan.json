@@ -1,0 +1,78 @@
+{
+  "jobs": [
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 6100,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 6101,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 6102,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 625,
+      "L": 8,
+      "start": "fm",
+      "seed": 6103,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 625,
+      "L": 8,
+      "start": "fm",
+      "seed": 6104,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 625,
+      "L": 8,
+      "start": "fm",
+      "seed": 6105,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 6106,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 6107,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 6108,
+      "equil": 20000,
+      "measure": 50000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 322560000
+}

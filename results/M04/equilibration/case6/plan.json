@@ -1,0 +1,78 @@
+{
+  "jobs": [
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4900,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4901,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4902,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4903,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4904,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4905,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4906,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4907,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4908,
+      "equil": 20000,
+      "measure": 50000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 136080000
+}

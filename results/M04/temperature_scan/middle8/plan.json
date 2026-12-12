@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "T": 500,
+      "L": 8,
+      "start": "fm",
+      "seed": 5820,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 500,
+      "L": 8,
+      "start": "fm",
+      "seed": 5821,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 500,
+      "L": 8,
+      "start": "fm",
+      "seed": 5822,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 550,
+      "L": 8,
+      "start": "fm",
+      "seed": 5823,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 550,
+      "L": 8,
+      "start": "fm",
+      "seed": 5824,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 550,
+      "L": 8,
+      "start": "fm",
+      "seed": 5825,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 5826,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 5827,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 600,
+      "L": 8,
+      "start": "fm",
+      "seed": 5828,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 5829,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 5830,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 650,
+      "L": 8,
+      "start": "fm",
+      "seed": 5831,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 700,
+      "L": 8,
+      "start": "fm",
+      "seed": 5832,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 700,
+      "L": 8,
+      "start": "fm",
+      "seed": 5833,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 700,
+      "L": 8,
+      "start": "fm",
+      "seed": 5834,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 750,
+      "L": 8,
+      "start": "fm",
+      "seed": 5835,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 750,
+      "L": 8,
+      "start": "fm",
+      "seed": 5836,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 750,
+      "L": 8,
+      "start": "fm",
+      "seed": 5837,
+      "equil": 5000,
+      "measure": 10000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 138240000
+}

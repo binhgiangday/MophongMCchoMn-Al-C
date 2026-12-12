@@ -22,6 +22,9 @@ def finish(fig,number,title):
     fig.tight_layout(pad=1.4)
     for extension in ("png","svg"):
         fig.savefig(prefix/f"fig{number:02d}.{extension}",dpi=240,bbox_inches="tight")
+    # Normalize Matplotlib's SVG path line endings for Git diffs.
+    svg = prefix/f"fig{number:02d}.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
     plt.close(fig)
 
 
