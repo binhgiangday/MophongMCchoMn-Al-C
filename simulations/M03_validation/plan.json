@@ -1,0 +1,7 @@
+{
+  "A": {"N":16,"T":300,"equil":200,"measure":2000,"seeds":[3101,3102]},
+  "B": {"x":[-2,-1,0,1,2],"T":300,"equil":200,"measure":4000,"firstSeed":3201,"replicates":3},
+  "C": {"L":[6,8],"theta":[0.8,1.2,1.4,1.5,1.8],"J":10,"equil":75,"measure":175,"firstSeed":3301,"replicates":2},
+  "D": {"L":6,"T":[300,650,900],"starts":["fm","random","a-afm"],"equil":500,"measure":1000,"firstSeed":3401},
+  "P": {"L":[6,8,12],"T":650,"sweeps":8,"firstSeed":3501}
+}
