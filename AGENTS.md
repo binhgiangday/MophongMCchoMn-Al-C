@@ -1,6 +1,6 @@
 # Scientific and engineering requirements
 
-The project studies temperature-dependent magnetism in τ-MnAl and, once sufficient validated exchange data exist, MnAlC. Complete only the milestone explicitly requested. M00 covered input data and analytic validation. M01 authorizes theory, algorithm and convergence design, and small analytic verification scripts only. M02 and production Monte Carlo require a separate explicit request. Launch no large-scale simulation automatically.
+The project studies temperature-dependent magnetism in τ-MnAl and, once sufficient validated exchange data exist, MnAlC. Complete only the milestone explicitly requested. M00 and M01 completed data and theory. M02 authorizes the MATLAB/Octave solver, unit and integration tests, and the specified small smoke test. M03, production simulations, convergence studies and MnAlC runs require a separate explicit request. Launch no large-scale simulation automatically.
 
 - Use a MATLAB-compatible primary implementation and GNU Octave for free execution. Python/Numba may accelerate later work. Check the installed tools and never install proprietary MATLAB.
 - Use published material parameters. Perform no new DFT calculations. Never invent exchange constants, other material parameters, citations, experimental results, or simulation output. Treat hypothetical sensitivity parameters as D and keep them outside production simulations.
