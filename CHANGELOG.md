@@ -1,5 +1,11 @@
 # Changelog
 
+## Milestone 2
+
+- Implemented all 15 MATLAB/Octave solver functions with verified data loading, symmetric periodic neighbors, sequential Metropolis sampling, FM/AFM observables and reproducible checkpoints.
+- Added production-function unit and integration checks, synthetic finite-size peak/crossing checks and exact restart verification.
+- Archived the preliminary five-temperature smoke test with ordered traces, metadata, data-derived plots and a Vietnamese code walkthrough.
+
 ## Milestone 1
 
 - Added bilingual theory reports, defense questions, Metropolis pseudocode, MATLAB function specifications and a convergence plan for the τ-MnAl model.

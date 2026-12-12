@@ -1,0 +1,74 @@
+M02 MATLAB/Octave solver verification and preliminary smoke test
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+Code revision: 66ca59e37f9d3ac82589bfebc899c35943aebe54
+OCTAVE_HOME=/workspace/scratch/octave-apt.rVQObi/runtime/usr
+LD_LIBRARY_PATH=/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib:/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib/x86_64-linux-gnu:/workspace/scratch/octave-apt.rVQObi/runtime/usr/lib/x86_64-linux-gnu/octave/9.4.0
+GNU Octave, version 9.4.0
+MATLAB: NOT RUN (executable unavailable)
+Initial suite attempt: exit 1. Octave reported an invalid dimension as "input must be greater than or equal to 3.000000"; the test required the literal ">= 3". Added portable solver diagnostics and reran the suite below.
+
+$ /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval "addpath('tests'); run_m02_tests"
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+
+real	0m1.199s
+user	0m1.089s
+sys	0m0.116s
+Exit status: 0
+
+$ /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval "addpath('matlab'); main('simulations/M02_smoke_test/config.json');"
+NOT AVAILABLE: This Octave runtime has no graphics toolkit.
+M02 smoke test - preliminary, not converged
+5 runs, 756000 attempted updates, 81.809 summed run seconds
+
+real	1m22.015s
+user	1m21.821s
+sys	0m0.160s
+Exit status: 0
+
+$ python3 --version
+Python 3.12.14
+
+$ python3 -c "import matplotlib; print(matplotlib.__version__)"
+3.10.8
+
+$ python3 simulations/M02_smoke_test/plot_csv.py results/M02/smoke/summary.csv
+
+real	0m2.560s
+user	0m2.301s
+sys	0m0.429s
+Exit status: 0
+results/M02/smoke/observables.png: PNG image data, 1820 x 1260, 8-bit/color RGBA, non-interlaced
+
+$ /workspace/scratch/octave-apt.rVQObi/runtime/usr/bin/octave-cli --no-init-file --no-site-file --no-history --quiet --eval "addpath('matlab'); folder='results/M02/smoke'; temperatures=[100 300 600 700 900]; rows=dlmread(fullfile(folder,'summary.csv'),',',1,0); for i=1:5; record=load(fullfile(folder,sprintf('run-%03d.mat',i)),'snapshot'); s=record.snapshot; t=dlmread(fullfile(folder,sprintf('run-%03d-trace.csv',i)),',',1,0); c=s.result.configuration; assert(c.T==temperatures(i) && c.seed==41+i && c.material.source.simulation_eligible); assert(isequal(t,[s.trace.sweep,s.trace.e,s.trace.m,reshape(s.trace.mAFM,500,9)]) && isequal(s.trace.sweep,(201:700)')); assert(numel(s.result.initialRng.State)>0 && numel(s.result.finalRng.State)>0 && s.result.attempted==151200); assert(rows(i,1)==c.T && rows(i,6)==c.seed && abs(rows(i,24)-s.state.accepted/151200)<1e-14); end; disp('PASS: five archived MAT records match the CSV traces, temperature, seed, RNG and counters');"
+PASS: five archived MAT records match the CSV traces, temperature, seed, RNG and counters
+
+real	0m0.127s
+user	0m0.088s
+sys	0m0.037s
+Exit status: 0

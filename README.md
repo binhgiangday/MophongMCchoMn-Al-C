@@ -39,3 +39,15 @@ octave --no-gui --quiet --eval "addpath('tests'); test_analytic_configurations; 
 - [English technical summary](milestones/M01_Theory/REPORT_EN.md)
 - [Checklist](milestones/M01_Theory/CHECKLIST.md), [câu hỏi bảo vệ](milestones/M01_Theory/DEFENSE_QA.md) and [execution log](milestones/M01_Theory/EXECUTION.log)
 - [Theory](docs/theory_monte_carlo.md), [algorithm pseudocode](docs/algorithm_pseudocode.md), [MATLAB specifications](docs/matlab_function_specification.md) and [convergence plan](docs/convergence_plan.md)
+
+## Milestone 2
+
+M02 implements the reproducible τ-MnAl Metropolis solver. Run the M00/M01 regressions and M02 tests together from the repository root.
+
+~~~sh
+octave --no-gui --quiet --eval "addpath('tests'); run_m02_tests"
+~~~
+
+- [Cách chạy và mục lục 15 hàm](matlab/README.md) · [Hướng dẫn đọc mã tiếng Việt](milestones/M02_MATLAB/CODE_WALKTHROUGH_VI.md)
+- [Báo cáo tiếng Việt](milestones/M02_MATLAB/REPORT_VI.md) · [English technical summary](milestones/M02_MATLAB/REPORT_EN.md) · [Câu hỏi bảo vệ](milestones/M02_MATLAB/DEFENSE_QA.md)
+- [Cấu hình smoke test](simulations/M02_smoke_test/config.json) · [Kết quả sơ bộ, chưa hội tụ](results/M02/README.md) · [Nhật ký kiểm thử](milestones/M02_MATLAB/EXECUTION.log)
