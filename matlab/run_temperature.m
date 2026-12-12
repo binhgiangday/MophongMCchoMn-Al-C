@@ -16,6 +16,13 @@ validateattributes(cfg.checkpointEvery, {'numeric'}, {'scalar','integer','finite
 assert(~cfg.resume || ~isempty(cfg.checkpointPath), 'Resume needs a checkpoint path.');
 assert(cfg.checkpointEvery == 0 || ~isempty(cfg.checkpointPath), ...
     'Periodic checkpointing needs a checkpoint path.');
+if ~isfield(cfg,'kernel')
+    cfg.kernel = 'reference';
+    if isstruct(state) && isfield(state,'batchDraws') && state.batchDraws
+        cfg.kernel = 'batch';
+    end
+end
+assert(any(strcmp(cfg.kernel,{'reference','batch'})), 'Invalid kernel.');
 total = cfg.nEquil + cfg.nMeasure;
 last = total;
 if isfield(cfg,'stopAfterSweep')
@@ -45,6 +52,7 @@ if cfg.resume
     assert(checkpoint.schema == 1 && isequaln(checkpoint.signature,signature), ...
         'Checkpoint is incompatible with this runtime, model or run configuration.');
     state = checkpoint.state;
+    assert(state.batchDraws == strcmp(cfg.kernel,'batch'), 'Checkpoint kernel mismatch.');
     completed = checkpoint.completed;
     recorded = checkpoint.recorded;
     elapsed = checkpoint.elapsedSeconds;
@@ -65,6 +73,7 @@ else
     end
     assert(isequal(size(state.spins),[lattice.N 3]) && ...
         all(abs(sum(state.spins.^2,2)-1) < 1e-12), 'Invalid initial spins.');
+    state.batchDraws = strcmp(cfg.kernel,'batch');
     state.H = total_energy(state.spins, neighbors, weights, material.ku);
     state.S = sum(state.spins,1);
     state.staggered = lattice.signs.'*state.spins;

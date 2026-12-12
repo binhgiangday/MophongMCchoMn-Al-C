@@ -1,0 +1,222 @@
+{
+  "jobs": [
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4600,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4601,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "fm",
+      "seed": 4602,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4603,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4604,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "random",
+      "seed": 4605,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4606,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4607,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 300,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4608,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4609,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4610,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "fm",
+      "seed": 4611,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4612,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4613,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "random",
+      "seed": 4614,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4615,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4616,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 650,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4617,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "fm",
+      "seed": 4618,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "fm",
+      "seed": 4619,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "fm",
+      "seed": 4620,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "random",
+      "seed": 4621,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "random",
+      "seed": 4622,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "random",
+      "seed": 4623,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4624,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4625,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "T": 900,
+      "L": 6,
+      "start": "a-afm",
+      "seed": 4626,
+      "equil": 2000,
+      "measure": 5000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 40824000
+}

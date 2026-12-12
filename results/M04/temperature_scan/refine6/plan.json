@@ -1,0 +1,126 @@
+{
+  "jobs": [
+    {
+      "T": 525,
+      "L": 6,
+      "start": "fm",
+      "seed": 5660,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 525,
+      "L": 6,
+      "start": "fm",
+      "seed": 5661,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 525,
+      "L": 6,
+      "start": "fm",
+      "seed": 5662,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 575,
+      "L": 6,
+      "start": "fm",
+      "seed": 5663,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 575,
+      "L": 6,
+      "start": "fm",
+      "seed": 5664,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 575,
+      "L": 6,
+      "start": "fm",
+      "seed": 5665,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 625,
+      "L": 6,
+      "start": "fm",
+      "seed": 5666,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 625,
+      "L": 6,
+      "start": "fm",
+      "seed": 5667,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 625,
+      "L": 6,
+      "start": "fm",
+      "seed": 5668,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 675,
+      "L": 6,
+      "start": "fm",
+      "seed": 5669,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 675,
+      "L": 6,
+      "start": "fm",
+      "seed": 5670,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 675,
+      "L": 6,
+      "start": "fm",
+      "seed": 5671,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 725,
+      "L": 6,
+      "start": "fm",
+      "seed": 5672,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 725,
+      "L": 6,
+      "start": "fm",
+      "seed": 5673,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "T": 725,
+      "L": 6,
+      "start": "fm",
+      "seed": 5674,
+      "equil": 5000,
+      "measure": 10000
+    }
+  ],
+  "revision": "082b9ce1809b8d43ccd6d17e97ba478d49cad88c",
+  "attempts": 48600000
+}

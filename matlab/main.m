@@ -4,7 +4,7 @@ function summary = main(configPath)
 % Đọc tệp, lấy phiên bản mã, chạy từng nhiệt độ rồi xuất bảng và đồ thị.
 root = fileparts(fileparts(mfilename('fullpath')));
 cfg = jsondecode(fileread(configPath));
-defaults = struct('cutoff',5,'replicates',1,'checkEvery',50, ...
+defaults = struct('kernel','reference','cutoff',5,'replicates',1,'checkEvery',50, ...
     'checkpointEvery',0,'resume',false,'plots',true,'stats',struct());
 fields = fieldnames(defaults);
 for i = 1:numel(fields)
