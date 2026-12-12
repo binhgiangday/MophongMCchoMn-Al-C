@@ -7,9 +7,23 @@ thermalEnergy = material.kB*T;
 assert(isfinite(thermalEnergy) && thermalEnergy > 0, 'Invalid thermal energy.');
 spins = state.spins;
 accepted = 0;
+% Optional pre-draw changes RNG order only. Energy decisions remain sequential.
+batch = isfield(state,'batchDraws') && state.batchDraws;
+if batch
+    sites = randi(lattice.N,lattice.N,1);
+    u = 2*rand(lattice.N,1)-1;
+    phi = 2*pi*rand(lattice.N,1);
+    radius = sqrt(1-u.^2);
+    proposals = [radius.*cos(phi), radius.*sin(phi), u];
+end
 for attempt = 1:lattice.N
-    i = randi(lattice.N);
-    proposed = random_unit_vector();
+    if batch
+        i = sites(attempt);
+        proposed = proposals(attempt,:);
+    else
+        i = randi(lattice.N);
+        proposed = random_unit_vector();
+    end
     dE = delta_energy(i, proposed, spins, neighbors, weights, material.ku);
     if dE <= 0 || log(rand) < -dE/thermalEnergy
         change = proposed - spins(i,:);

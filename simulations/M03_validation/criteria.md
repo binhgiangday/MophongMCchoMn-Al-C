@@ -1,0 +1,7 @@
+# M03 pre-run criteria
+
+Budget at 9,220 attempts/s: A 64,000 (7 s), B 126,000 (14 s), D 2,916,000 (316 s), C 1,820,000 (197 s), P 39,296 (4.3 s). A takes about 7 s. Total 4,965,296. C uses 75+175 sweeps per chain to retain both seeds and both sizes. Each trace has stride one. P uses separate seeds and the same initial FM z.
+
+For A/B use nonoverlapping 100-sweep blocks within each independent chain. Pool equal-length blocks for an approximate two-sided 95% Student interval. Require at least 20 blocks overall and block length at least five estimated integrated autocorrelation times in each chain for each nonconstant primary statistic. Compare the seven A moments and five B correlations to exact targets with simultaneous Bonferroni 95% intervals (12 tests). Energy B follows by linear transformation. Insufficient precision diagnostics mean INCONCLUSIVE. Exclusion by a simultaneous interval means FAIL. A also requires exact zero energy and heat capacity and all moves accepted. Use direct dot products for B.
+
+C is a qualitative check only. Require decreasing endpoint magnetization and increasing energy for both sizes, and an interior maximum of the pooled magnitude fluctuation estimator at theta in [1.2,1.5] for each size. D compares independent starts with ten 100-sweep blocks per chain. Flag differences exceeding twice the combined standard error and short blocks. These are exploratory diagnostics, with no declaration of equilibrium. Performance counts kernel time separately from trace and I/O.
