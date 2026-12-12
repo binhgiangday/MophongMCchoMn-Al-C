@@ -127,9 +127,15 @@ def extrema(table,draws):
         all_t = sorted(T for size,T in draws if size==L and 550<=T<=700)
         grids = {"sparse":np.array([t for t in all_t if t%25==0 and 575<=t<=675])}
         if len(all_t)>len(grids["sparse"]):
-            step10 = np.array([t for t in all_t if (t-625)%10==0])
-            if len(step10)>=3:
-                grids["10K"] = step10
+            # Only include contiguous grids bracketing the original 625 K node.
+            for step in (10,5):
+                lo = hi = 625
+                while lo-step in all_t:
+                    lo -= step
+                while hi+step in all_t:
+                    hi += step
+                if lo<625<hi:
+                    grids[f"{step}K"] = np.arange(lo,hi+1,step)
             grids["combined"] = np.array(all_t)
         for grid,t in grids.items():
             assert len(t)>=3

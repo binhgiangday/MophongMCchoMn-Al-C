@@ -27,3 +27,13 @@ data = pd.DataFrame([dict(backend="test",L=L,T=T,start="fm",measure=50000,metric
 res = extrema(data,draws)
 assert res.boundary.all() and (res.status=="INCONCLUSIVE").all()
 print("PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks")
+
+# A nominal step must have no missing internal nodes, including on M04 grids.
+for t in (550,575,600,625,650,675,700,615,620,630,635):
+    draws[8,t] = np.full((100,len(METRICS)),float(t))
+data = pd.DataFrame([dict(backend="test",L=L,T=T,start="fm",measure=50000,metric=k,mean=T,status="PASS")
+                     for L,T in draws for k in ("m","Cv","chi_m","chi_abs")])
+res = extrema(data,draws)
+assert set(res.loc[res.grid=="10K","temperatures"])=={"615,625,635"}
+assert set(res.loc[res.grid=="5K","temperatures"])=={"615,620,625,630,635"}
+print("PASS local 5 K and 10 K step continuity")

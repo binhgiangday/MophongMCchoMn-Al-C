@@ -125,12 +125,12 @@ def scan(table):
     fig,axes = plt.subplots(1,3,figsize=(12.4,4.5))
     for ax,L in zip(axes,[8,12,16]):
         g = table[(table.L==L)&(table.metric=="chi_m")].set_index("T")
-        for index,grid in enumerate(["sparse","10K","combined"]):
+        for index,grid in enumerate(["sparse","10K","5K","combined"]):
             h = peaks[(peaks.L==L)&(peaks.metric=="chi_m")&(peaks.grid==grid)]
             if h.empty:
                 continue
             sub = g.loc[list(map(int,h.temperatures.iat[0].split(",")))]
-            ax.plot(sub.index,sub["mean"],["o--","s:","x-"][index],ms=7-index,lw=1.2,
+            ax.plot(sub.index,sub["mean"],["o--","s:","^-.","x-"][index],ms=7-index,lw=1.2,
                     mfc="none",label=grid,color=COLORS[index])
         ax.set(title=f"L={L}",xlabel="Temperature (K)",ylabel="chi_m (1/meV)")
         ax.legend(fontsize=8)
