@@ -3,7 +3,10 @@ function run_m04_tests()
 % Cột năng lượng theo meV, m và spin không thứ nguyên. Chạy từ gốc kho.
 run_m03_tests();
 folder = fullfile('results','M04','validation');
-assert(~exist(fullfile(folder,'draws.csv'),'file'),'Use a fresh validation directory.');
+if exist(fullfile(folder,'draws.csv'),'file')
+    folder = tempname;
+    cleanup = onCleanup(@() rmdir(folder,'s'));
+end
 if ~exist(folder,'dir')
     mkdir(folder);
 end

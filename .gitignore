@@ -25,3 +25,7 @@ __pycache__/
 !/results/M02/smoke/observables.png
 !/results/M03/
 !/results/M04/
+
+# M04 complete raw segments are distributed as separate checked ZIPs.
+/results/M04/*.zip
+/results/M04/*/*/seed*/
