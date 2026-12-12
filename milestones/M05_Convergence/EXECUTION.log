@@ -1,0 +1,967 @@
+export OCTAVE_HOME=/workspace/scratch/octave-apt.rVQObi/runtime/usr
+export LD_LIBRARY_PATH="$OCTAVE_HOME/lib:$OCTAVE_HOME/lib/x86_64-linux-gnu:$OCTAVE_HOME/lib/x86_64-linux-gnu/octave/9.4.0"
+export OPENBLAS_NUM_THREADS=1
+run_octave() {
+  "$OCTAVE_HOME/bin/octave-cli" -qf --no-history --eval "addpath('tests','matlab','simulations/M03_validation'); $1"
+}
+export PATH="$PWD/.venv/bin:$PATH"
+export PYTHONPATH="$PWD/python:$PWD/simulations/M03_validation:$PWD/simulations/M04_pilot:$PWD/simulations/M05_convergence"
+export PYTHONDONTWRITEBYTECODE=1
+log=milestones/M05_Convergence/EXECUTION.log
+record() {
+  printf '\n$ %s\n' "$*" >> "$log"
+  { time "$@"; } >> "$log" 2>&1
+  local outcome=$?
+  echo "exit $outcome" >> "$log"
+  tail -8 "$log"
+  return "$outcome"
+}
+
+$ git diff --exit-code 7f61f5d -- matlab python data
+
+real	0m0.002s
+user	0m0.000s
+sys	0m0.002s
+exit 0
+
+$ sha256sum python/observables.py python/simulation.py python/solver.py matlab/build_lattice.m matlab/build_neighbors.m matlab/calculate_observables.m matlab/delta_energy.m matlab/find_critical_temperature.m matlab/initialize_spins.m matlab/load_material_data.m matlab/main.m matlab/metropolis_sweep.m matlab/plot_results.m matlab/random_unit_vector.m matlab/run_temperature.m matlab/run_temperature_scan.m matlab/save_checkpoint.m matlab/total_energy.m data/standardized/nieves2017_exchange.csv data/standardized/nieves2017_material.json results/M04/equilibration.zip results/M04/extended8.zip results/M04/temperature_scan.zip
+44b5541e9ad389d3024d6b359543ac883a1c5c281ca206ede66dfb5b86b02311  python/observables.py
+6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6  python/simulation.py
+f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f  python/solver.py
+644ed36dc9222195c16bfaf36f663e2b5848dbd519a966f000800f029608f9a2  matlab/build_lattice.m
+77d9a4d8bb9a375c2453ce7f3a4c9a7992a857b5ae4bb98c60bc65a4ef3bfd62  matlab/build_neighbors.m
+1db1ae81ae3c6eaaf4f080d24acb9d4faa8669deb3447cbb50cd64ab44de2c3c  matlab/calculate_observables.m
+fedfa3892fcd82bf4fba4d285c05fedd0451886d6a63f17c5283dccd62178999  matlab/delta_energy.m
+a978f1760586136c5e551bc6eef19dd5c46f9c18c80d10f6de6ed58a8506e8b4  matlab/find_critical_temperature.m
+88fa1087db3a02099e543009308172579f8a02b0f46a45b4c3d49411305e4a46  matlab/initialize_spins.m
+1eede42b11ba1b46e6dbac66bfc5b5967dde64ac744e919aa0dd5fe42e0c7aea  matlab/load_material_data.m
+dff1565dbbf25e568e4573730c6b03733cd9f4f8e459ea6f46355a648d79a537  matlab/main.m
+79bd739b441612646de5edfed4915dfcc656487f1c8aac89a091d26beffdbf03  matlab/metropolis_sweep.m
+23d14c1cd60e7247d67203439e8946b73db0d2328a6e24353b9edb4ac4132da3  matlab/plot_results.m
+019c83e33a013fcc00779b8a83c5b046419e5c3c0a2852d34ef19fd2d113f420  matlab/random_unit_vector.m
+4c8bda71f813d552a05787eb6503e5dc57853633a1f0281ab646506d3388280f  matlab/run_temperature.m
+e35894b8e312f44bd678e0f4a3371a44c8a50972fbc1a8a9b42464dbfd95dc2c  matlab/run_temperature_scan.m
+974b585724446b233be5f0044060b324cdba8f679abd8d0d6221f580b8c5bd6b  matlab/save_checkpoint.m
+55e62cd00889515fda35993ee94d8df51cb9a91cb8d0c6061db95a82d8ea7330  matlab/total_energy.m
+2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79  data/standardized/nieves2017_exchange.csv
+c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717  data/standardized/nieves2017_material.json
+e491ffb75f92b8eb10ed3fa74af8d173b161df8930ded0fade734112fddc3292  results/M04/equilibration.zip
+7fe1317d5cfb5437d8ebc30c485de62a95cf98aa2831a06a0158ac5a11bb7715  results/M04/extended8.zip
+64e814d1c6db9f2aa37c1e624140ea6487a6141f5af3becc74974cad62eea41c  results/M04/temperature_scan.zip
+
+real	0m0.413s
+user	0m0.230s
+sys	0m0.172s
+exit 0
+
+$ run_octave run_m04_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+PASS: batch resume and rejection of changed kernel
+PASS: synthetic one-spin energy for both Octave chains
+
+real	0m3.851s
+user	0m3.729s
+sys	0m0.130s
+exit 0
+
+$ python simulations/M03_validation/statistics_mc.py
+PASS: synthetic IID, AR(1), constants, short traces, block means, nonlinear jackknife and independent differences
+
+real	0m0.921s
+user	0m0.723s
+sys	0m0.197s
+exit 0
+
+$ python tests/test_m04.py
+PASS geometry, energies, anisotropy, 216 decisions, sums, spin vectors, ACF and observables
+max dE error 0.0 accepted 134.0 first call s 1.0694998999824747
+PASS bitwise replay across segment boundary, changed T and damaged archive rejected
+Synthetic rows 14 max |z| 1.9339695082373578
+PASS free spins, reciprocal pair, uniaxial quadrature and independent chain comparisons
+
+real	0m2.633s
+user	0m2.138s
+sys	0m0.382s
+exit 0
+
+$ python simulations/M04_pilot/verify.py --raw
+PASS equilibration 63 chains 288 segments 1260 blocks including both SHA-256 hashes per segment
+PASS temperature_scan 94 chains 326 segments 1880 blocks including both SHA-256 hashes per segment
+PASS extended8 9 chains 126 segments 180 blocks including both SHA-256 hashes per segment
+
+real	0m1.648s
+user	0m1.530s
+sys	0m0.117s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py profile 8 4 50000 625 fm 1 5000
+profile attempts 2560000 estimate_s_at_5M 0.512 free 6802968576
+compile_s 1.207476472016424
+profile wall_s 0.35032804700313136 attempts/s 7307436.620902687
+
+real	0m2.951s
+user	0m2.491s
+sys	0m0.459s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py first 8 4 50000 625 fm 1
+first attempts 33280000 estimate_s_at_5M 6.656 free 6802415616
+compile_s 1.126125906012021
+50000 8 625 m 0.329101
+first wall_s 4.164644408010645 attempts/s 7991078.406594885
+
+real	0m6.425s
+user	0m5.585s
+sys	0m0.838s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py center 8 4 50001 625 fm 2
+center attempts 71680000 estimate_s_at_5M 14.336 free 6795427840
+compile_s 1.087926990003325
+50001 8 625 m 0.335376
+50002 8 625 m 0.334276
+center wall_s 4.649028446990997 attempts/s 15418275.198206982
+
+real	0m6.878s
+user	0m9.795s
+sys	0m1.679s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py grid8 8 4 50010 575,600,650,675 fm 3
+grid8 attempts 430080000 estimate_s_at_5M 86.016 free 6780383232
+compile_s 0.9968603949819226
+50011 8 575 m 0.476546
+50010 8 575 m 0.477464
+50012 8 575 m 0.471879
+50013 8 600 m 0.411405
+50014 8 600 m 0.414062
+50015 8 600 m 0.405824
+50016 8 650 m 0.267002
+50017 8 650 m 0.265612
+50018 8 650 m 0.258153
+50019 8 675 m 0.216634
+50020 8 675 m 0.210131
+50021 8 675 m 0.21209
+grid8 wall_s 23.429330121987732 attempts/s 18356478.728189614
+
+real	0m25.423s
+user	0m46.784s
+sys	0m1.667s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py starts 8 4 50030 625 random,a-afm 3
+starts attempts 215040000 estimate_s_at_5M 43.008 free 6690168832
+compile_s 0.9347474169917405
+50031 8 625 m 0.336103
+50030 8 625 m 0.331217
+50032 8 625 m 0.326268
+50033 8 625 m 0.337603
+50034 8 625 m 0.332843
+50035 8 625 m 0.332087
+starts wall_s 12.94863622399862 attempts/s 16607154.319576237
+
+real	0m14.833s
+user	0m24.070s
+sys	0m1.347s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py hot 8 3 50040 900 fm,random,a-afm 3
+hot attempts 138240000 estimate_s_at_5M 27.648 free 6645051392
+compile_s 1.0831559569924138
+50041 8 900 m 0.092545
+50040 8 900 m 0.090813
+50042 8 900 m 0.092043
+50043 8 900 m 0.091941
+50044 8 900 m 0.092078
+50045 8 900 m 0.092842
+50046 8 900 m 0.091039
+50047 8 900 m 0.092643
+50048 8 900 m 0.092283
+hot wall_s 10.569201094011078 attempts/s 13079512.705868771
+
+real	0m12.727s
+user	0m18.031s
+sys	0m2.785s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py cold 8 5 50050 300 fm,random,a-afm 3
+cold attempts 645120000 estimate_s_at_5M 129.024 free 6616027136
+compile_s 1.0826585429895204
+50051 8 300 m 0.811207
+50050 8 300 m 0.810525
+50052 8 300 m 0.810391
+50053 8 300 m 0.810688
+50055 8 300 m 0.810226
+50054 8 300 m 0.810611
+50056 8 300 m 0.811328
+50057 8 300 m 0.81071
+50058 8 300 m 0.811968
+cold wall_s 36.96632134201354 attempts/s 17451560.67955288
+
+real	0m39.150s
+user	1m5.966s
+sys	0m3.196s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py grid12 12 4 50100 575,600,625,650,675 fm 3
+grid12 attempts 1814400000 estimate_s_at_5M 362.88 free 6480752640
+compile_s 1.0121069269953296
+50100 12 575 m 0.45181
+50101 12 575 m 0.4557
+50102 12 575 m 0.45729
+50103 12 600 m 0.380992
+50104 12 600 m 0.377345
+50105 12 600 m 0.378744
+50107 12 625 m 0.269619
+50106 12 625 m 0.277299
+50108 12 625 m 0.270596
+50109 12 650 m 0.17842
+50110 12 650 m 0.177404
+50111 12 650 m 0.183508
+50112 12 675 m 0.129498
+50113 12 675 m 0.13265
+50114 12 675 m 0.128679
+grid12 wall_s 125.18215154999052 attempts/s 14494079.048285358
+
+real	2m7.160s
+user	3m15.056s
+sys	0m36.200s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py grid16a 16 4 50200 625,650 fm 3
+grid16a attempts 1720320000 estimate_s_at_5M 344.064 free 6361927680
+compile_s 1.0817425510031171
+50200 16 625 m 0.237108
+50201 16 625 m 0.224955
+50202 16 625 m 0.233701
+50203 16 650 m 0.125979
+50204 16 650 m 0.130588
+50205 16 650 m 0.130307
+grid16a wall_s 173.9423650689714 attempts/s 9890172.52535264
+
+real	2m56.207s
+user	3m20.854s
+sys	0m27.675s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py grid16b 16 4 50210 575,600 fm 3
+grid16b attempts 1720320000 estimate_s_at_5M 344.064 free 6297600000
+compile_s 1.0958700310147833
+50211 16 575 m 0.447838
+50210 16 575 m 0.450023
+50212 16 575 m 0.447612
+50213 16 600 m 0.364554
+50214 16 600 m 0.371084
+50215 16 600 m 0.369191
+grid16b wall_s 109.39750286698109 attempts/s 15725404.647414817
+
+real	1m51.507s
+user	3m7.659s
+sys	0m26.171s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py grid16c 16 4 50220 675 fm 3
+grid16c attempts 860160000 estimate_s_at_5M 172.032 free 6239633408
+compile_s 0.9964626770233735
+50220 16 675 m 0.082081
+50221 16 675 m 0.084917
+50222 16 675 m 0.084403
+grid16c wall_s 72.09733921001316 attempts/s 11930537.373847183
+
+real	1m14.164s
+user	1m37.173s
+sys	0m12.824s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py reference 4 1 58000 625,900 fm 3
+reference attempts 2688000 estimate_s_at_5M 0.5376 free 6213447680
+compile_s 1.014162398991175
+58001 4 625 m 0.460816
+58000 4 625 m 0.474249
+58002 4 625 m 0.46334
+58003 4 900 m 0.255571
+58004 4 900 m 0.249439
+58005 4 900 m 0.249798
+reference wall_s 0.28291412198450416 attempts/s 9501116.385230241
+
+real	0m2.385s
+user	0m2.484s
+sys	0m0.154s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py ten8 8 4 50300 585,595,605,615,635,645,655 fm 3
+ten8 attempts 752640000 estimate_s_at_5M 150.528 free 6208593920
+compile_s 1.0114847449876834
+50300 8 585 m 0.457353
+50301 8 585 m 0.453696
+50302 8 585 m 0.453599
+50303 8 595 m 0.421653
+50304 8 595 m 0.421051
+50305 8 595 m 0.420741
+50307 8 605 m 0.395493
+50306 8 605 m 0.396443
+50308 8 605 m 0.393317
+50309 8 615 m 0.363147
+50310 8 615 m 0.36893
+50311 8 615 m 0.360886
+50313 8 635 m 0.304561
+50312 8 635 m 0.306679
+50315 8 645 m 0.273742
+50314 8 635 m 0.302068
+50316 8 645 m 0.277842
+50317 8 645 m 0.271095
+50318 8 655 m 0.248434
+50319 8 655 m 0.253008
+50320 8 655 m 0.249865
+ten8 wall_s 47.103900538000744 attempts/s 15978294.608379893
+
+real	0m49.302s
+user	1m26.039s
+sys	0m2.509s
+exit 0
+
+$ python simulations/M05_convergence/screen.py ten8 grid16a grid16b grid16c
+50200 625 0.23711 0.25788 0.20094 482 161 27 55
+50201 625 0.22495 0.36101 0.2108 433 122 33 87
+50202 625 0.2337 0.26223 0.20388 444 123 32 62
+50203 650 0.12598 0.17604 0.13099 700 234 106 222
+50204 650 0.13059 0.16835 0.12946 977 267 132 256
+50205 650 0.13031 0.1652 0.13085 1095 309 111 144
+50210 575 0.45002 0.06076 0.17864 1132 314 3 34
+50211 575 0.44784 0.06582 0.18378 1177 181 5 20
+50212 575 0.44761 0.06881 0.1818 1514 206 8 18
+50213 600 0.36455 0.11862 0.19576 790 119 9 29
+50214 600 0.37108 0.10294 0.20398 877 250 6 10
+50215 600 0.36919 0.11383 0.20587 678 194 7 34
+50220 675 0.08208 0.08252 0.09148 1872 586 277 674
+50221 675 0.08492 0.08151 0.08941 2422 593 280 654
+50222 675 0.0844 0.09012 0.09016 1903 502 281 450
+50300 585 0.45735 0.04476 0.17561 1382 514 48 128
+50301 585 0.4537 0.04173 0.17343 1443 423 54 136
+50302 585 0.4536 0.04918 0.18527 1632 505 42 169
+50303 595 0.42165 0.05887 0.1827 1057 376 79 189
+50304 595 0.42105 0.06054 0.18225 1059 364 65 136
+50305 595 0.42074 0.05866 0.1817 1245 507 71 174
+50306 605 0.39644 0.06606 0.18452 1241 501 42 128
+50307 605 0.39549 0.05578 0.17771 1377 507 57 200
+50308 605 0.39332 0.06084 0.18674 1195 401 60 237
+50309 615 0.36315 0.06665 0.17876 1062 359 56 238
+50310 615 0.36893 0.06906 0.17968 1118 441 116 260
+50311 615 0.36089 0.07053 0.17806 1314 495 77 300
+50312 635 0.30668 0.07562 0.16128 1283 489 108 324
+50313 635 0.30456 0.07113 0.16362 1402 413 135 367
+50314 635 0.30207 0.07421 0.16035 1338 498 143 358
+50315 645 0.27374 0.07279 0.15175 1358 588 193 403
+50316 645 0.27784 0.07103 0.14829 1232 666 194 480
+50317 645 0.2711 0.07096 0.14552 1466 628 144 589
+50318 655 0.24843 0.06438 0.13722 1516 718 280 665
+50319 655 0.25301 0.06467 0.13515 1343 647 248 605
+50320 655 0.24987 0.06468 0.13503 1581 756 235 570
+
+real	0m3.661s
+user	0m3.399s
+sys	0m0.257s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py ten12 12 4 50400 605,615,635,645 fm 3
+ten12 attempts 1451520000 estimate_s_at_5M 290.304 free 6050123776
+compile_s 1.0942087300063577
+50400 12 605 m 0.355114
+50401 12 605 m 0.357123
+50402 12 605 m 0.360123
+50403 12 615 m 0.307534
+50404 12 615 m 0.312065
+50405 12 615 m 0.314101
+50406 12 635 m 0.234748
+50407 12 635 m 0.220958
+50408 12 635 m 0.228684
+50409 12 645 m 0.183951
+50410 12 645 m 0.201269
+50411 12 645 m 0.200482
+ten12 wall_s 101.99464580102358 attempts/s 14231335.268634593
+
+real	1m44.117s
+user	2m45.049s
+sys	0m31.558s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py check625 8 5 50500 625 fm,random,a-afm 3
+check625 attempts 645120000 estimate_s_at_5M 129.024 free 5951983616
+compile_s 1.118093333003344
+50501 8 625 m 0.329688
+50500 8 625 m 0.332034
+50502 8 625 m 0.330116
+50503 8 625 m 0.336152
+50505 8 625 m 0.334355
+50504 8 625 m 0.330245
+50506 8 625 m 0.33029
+50507 8 625 m 0.330022
+50508 8 625 m 0.3314
+check625 wall_s 41.37096198799554 attempts/s 15593546.028424285
+
+real	0m43.615s
+user	1m11.169s
+sys	0m3.669s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py ten16 16 4 50600 615,635 fm 3
+ten16 attempts 1720320000 estimate_s_at_5M 344.064 free 5816700928
+compile_s 1.0729206690157298
+50601 16 615 m 0.290761
+50600 16 615 m 0.29716
+50602 16 615 m 0.290251
+50603 16 635 m 0.176438
+50604 16 635 m 0.18615
+50605 16 635 m 0.181006
+ten16 wall_s 117.63276841500192 attempts/s 14624496.415240403
+
+real	1m59.725s
+user	3m15.735s
+sys	0m27.288s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py five8 8 4 50700 590,610,620,630,640 fm 3
+five8 attempts 537600000 estimate_s_at_5M 107.52 free 5762015232
+compile_s 0.9840870919870213
+50700 8 590 m 0.437876
+50701 8 590 m 0.437165
+50702 8 590 m 0.434399
+50703 8 610 m 0.373411
+50705 8 610 m 0.382345
+50704 8 610 m 0.377315
+50706 8 620 m 0.339768
+50707 8 620 m 0.345838
+50708 8 620 m 0.343671
+50709 8 630 m 0.320105
+50710 8 630 m 0.323469
+50711 8 630 m 0.325936
+50712 8 640 m 0.294292
+50713 8 640 m 0.284872
+50714 8 640 m 0.286057
+five8 wall_s 31.593801506009186 attempts/s 17015995.998384293
+
+real	0m33.640s
+user	0m59.104s
+sys	0m2.286s
+exit 0
+
+$ python simulations/M05_convergence/screen.py ten12
+50400 605 0.35511 0.13318 0.20454 729 198 26 84
+50401 605 0.35712 0.12951 0.20948 475 176 23 57
+50402 605 0.36012 0.11117 0.2043 999 229 28 81
+50403 615 0.30753 0.15305 0.20699 743 253 29 76
+50404 615 0.31207 0.16815 0.21496 345 147 41 119
+50405 615 0.3141 0.16186 0.20786 786 167 39 86
+50406 635 0.23475 0.14624 0.16938 753 291 54 193
+50407 635 0.22096 0.16971 0.17217 648 195 84 172
+50408 635 0.22868 0.17185 0.18305 513 164 68 146
+50409 645 0.18395 0.13702 0.14584 1055 314 39 320
+50410 645 0.20127 0.14153 0.15052 864 324 96 243
+50411 645 0.20048 0.14106 0.1585 818 338 75 239
+
+real	0m3.339s
+user	0m1.850s
+sys	0m0.377s
+exit 0
+
+$ python simulations/M05_convergence/campaign.py five12 12 4 50800 610,620,630,640 fm 3
+five12 attempts 1451520000 estimate_s_at_5M 290.304 free 5649252352
+compile_s 1.0870502690086141
+50800 12 610 m 0.333091
+50801 12 610 m 0.339799
+50802 12 610 m 0.339069
+50803 12 620 m 0.290086
+50804 12 620 m 0.298548
+50805 12 620 m 0.294992
+50806 12 630 m 0.253832
+50807 12 630 m 0.246968
+50808 12 630 m 0.248732
+50809 12 640 m 0.210898
+50810 12 640 m 0.212927
+50811 12 640 m 0.212531
+five12 wall_s 97.0314682549797 attempts/s 14959270.699539347
+
+real	1m39.306s
+user	2m41.323s
+sys	0m30.828s
+exit 0
+
+Supplementary validation and reference transcript (separate terminal, concurrent with grid16a).
+An initial development run of tests/test_m05.py detected swapped chi_z/chi_abs ordering
+in the reduction array (3.446563 vs 9.642378 on the synthetic fixture). Fixed by indexing
+estimates in METRICS order before any archived M05 inference. No sampling code affected.
+The following are the actual repeated tests and independent screening calls.
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+
+real	0m2.345s
+user	0m1.103s
+sys	0m0.332s
+exit 0
+
+$ python simulations/M05_convergence/screen.py grid12 grid8 cold
+50050 300 0.81053 0.00537 0.10295 4307 643 5 22
+50051 300 0.81121 0.00491 0.10269 3768 900 18 18
+50052 300 0.81039 0.00536 0.10405 3994 753 5 19
+50053 300 0.81069 0.00511 0.10425 4308 826 28 28
+50054 300 0.81061 0.00476 0.10404 3751 725 19 19
+50055 300 0.81023 0.00519 0.10564 3662 743 5 21
+50056 300 0.81133 0.00459 0.1026 4206 898 25 25
+50057 300 0.81071 0.00501 0.10459 3402 731 11 13
+50058 300 0.81197 0.00452 0.1033 4219 978 5 21
+50100 575 0.45181 0.07306 0.19332 1329 227 15 25
+50101 575 0.4557 0.06137 0.1849 1499 304 11 46
+50102 575 0.45729 0.05843 0.18294 1270 268 5 36
+50103 600 0.38099 0.10677 0.20709 871 271 17 31
+50104 600 0.37735 0.09971 0.19227 1211 236 21 47
+50105 600 0.37874 0.09185 0.19481 857 329 20 60
+50106 625 0.2773 0.15306 0.19525 679 249 42 153
+50107 625 0.26962 0.16466 0.19705 636 218 45 115
+50108 625 0.2706 0.1656 0.18957 688 157 23 108
+50109 650 0.17842 0.12313 0.13831 1182 389 127 339
+50110 650 0.1774 0.12638 0.13638 1070 355 75 360
+50111 650 0.18351 0.13428 0.14196 841 321 48 262
+50112 675 0.1295 0.07517 0.09908 2150 644 294 669
+50113 675 0.13265 0.07915 0.10169 1946 437 261 460
+50114 675 0.12868 0.07741 0.10032 1616 572 303 527
+50010 575 0.47746 0.03668 0.17639 1371 438 48 147
+50011 575 0.47655 0.03798 0.17064 2003 722 36 119
+50012 575 0.47188 0.05022 0.17418 1511 458 47 96
+50013 600 0.41141 0.05434 0.1788 1592 648 69 179
+50014 600 0.41406 0.04833 0.17861 1497 624 56 185
+50015 600 0.40582 0.05851 0.18047 1124 542 54 147
+50016 650 0.267 0.06654 0.14669 1414 685 121 540
+50017 650 0.26561 0.07046 0.14564 1285 615 197 495
+50018 650 0.25815 0.06828 0.14208 1356 656 196 536
+50019 675 0.21663 0.0537 0.11434 1887 752 324 747
+50020 675 0.21013 0.05156 0.1113 1543 895 298 797
+50021 675 0.21209 0.0521 0.1116 2039 912 338 896
+
+real	0m14.427s
+user	0m4.477s
+sys	0m0.311s
+exit 0
+
+$ run_octave addpath('simulations/M05_convergence'); compare_reference
+Octave batch, L=4, 2688000 attempts, estimate 84 s at 32000/s plus I/O
+seed 59000 T 625 sampling 24.0611 s
+seed 59001 T 625 sampling 25.7588 s
+seed 59002 T 625 sampling 24.6548 s
+seed 59003 T 900 sampling 27.6406 s
+seed 59004 T 900 sampling 27.1362 s
+seed 59005 T 900 sampling 25.8604 s
+
+real	2m35.719s
+user	1m41.853s
+sys	0m0.215s
+exit 0
+
+$ python simulations/M05_convergence/screen.py check625
+50500 625 0.33203 0.07433 0.17413 2429 1033 195 703
+50501 625 0.32969 0.07384 0.17081 2220 905 146 680
+50502 625 0.33012 0.07493 0.17241 2446 813 209 530
+50503 625 0.33615 0.07368 0.17326 2433 1005 234 618
+50504 625 0.33025 0.07353 0.17078 2459 884 253 696
+50505 625 0.33436 0.07315 0.17507 2529 1063 141 639
+50506 625 0.33029 0.07255 0.17653 1987 999 219 690
+50507 625 0.33002 0.07431 0.17256 2623 1050 162 678
+50508 625 0.3314 0.07687 0.17662 2579 1037 244 712
+
+real	0m4.233s
+user	0m2.448s
+sys	0m0.374s
+exit 0
+
+$ python simulations/M05_convergence/screen.py ten16
+50600 615 0.29716 0.20738 0.21594 430 157 22 57
+50601 615 0.29076 0.21855 0.2173 504 111 12 41
+50602 615 0.29025 0.20927 0.20581 554 136 16 38
+50603 635 0.17644 0.26882 0.17445 377 118 44 109
+50604 635 0.18615 0.25296 0.17335 544 190 44 117
+50605 635 0.18101 0.24585 0.17208 710 165 31 86
+
+real	0m1.566s
+user	0m1.403s
+sys	0m0.160s
+exit 0
+
+$ python simulations/M05_convergence/screen.py five8
+50700 590 0.43788 0.04666 0.18446 1442 628 38 114
+50701 590 0.43716 0.05761 0.1826 1157 363 61 163
+50702 590 0.4344 0.05374 0.18555 1410 466 52 162
+50703 610 0.37341 0.07167 0.17708 1139 483 50 300
+50704 610 0.37731 0.06661 0.18348 1317 523 51 170
+50705 610 0.38234 0.06772 0.1812 1190 484 76 241
+50706 620 0.33977 0.07612 0.18009 885 399 83 315
+50707 620 0.34584 0.07024 0.17302 1491 620 106 322
+50708 620 0.34367 0.07343 0.17796 942 386 112 318
+50709 630 0.3201 0.07068 0.16477 1017 554 71 335
+50710 630 0.32347 0.07179 0.16814 1236 537 109 282
+50711 630 0.32594 0.06533 0.16602 1324 564 129 229
+50712 640 0.29429 0.07138 0.15552 1301 475 165 426
+50713 640 0.28487 0.07111 0.15184 1296 583 112 334
+50714 640 0.28606 0.06629 0.15225 1297 664 161 476
+
+real	0m3.577s
+user	0m2.012s
+sys	0m0.350s
+exit 0
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+
+real	0m1.253s
+user	0m1.116s
+sys	0m0.128s
+exit 0
+
+$ python simulations/M05_convergence/measure.py
+chain records including M04 177 diagnostic rows 5364
+
+real	0m34.550s
+user	0m32.388s
+sys	0m1.535s
+exit 0
+
+$ python simulations/M05_convergence/subsets.py
+1416 matched rows, no increase to independent seed counts
+
+real	0m1.763s
+user	0m1.607s
+sys	0m0.151s
+exit 0
+
+$ python simulations/M05_convergence/inference.py
+metric   status
+A        PASS            59
+C        PASS            59
+Cv       INCONCLUSIVE     1
+         PASS            58
+G        PASS            59
+abs_z    INCONCLUSIVE    21
+         PASS            38
+binder   INCONCLUSIVE    42
+         PASS            17
+chi_abs  INCONCLUSIVE    21
+         PASS            38
+chi_m    INCONCLUSIVE     1
+         PASS            58
+chi_z    INCONCLUSIVE    42
+         PASS            17
+e        INCONCLUSIVE     1
+         PASS            58
+e2       INCONCLUSIVE     1
+         PASS            58
+m        INCONCLUSIVE     1
+         PASS            58
+m2       INCONCLUSIVE     1
+         PASS            58
+mz       INCONCLUSIVE    42
+         PASS            17
+mz2      INCONCLUSIVE    20
+         PASS            39
+mz4      INCONCLUSIVE    17
+         PASS            42
+orient   INCONCLUSIVE    19
+         PASS            40
+dtype: int64
+ L     grid  metric  candidate   low  high       status
+ 6   sparse   chi_m      625.0 625.0 650.0         PASS
+ 6   sparse      Cv      575.0 575.0 600.0 INCONCLUSIVE
+ 6   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+ 6   sparse   slope      612.5 612.5 637.5 INCONCLUSIVE
+ 6      10K   chi_m      625.0 625.0 625.0 INCONCLUSIVE
+ 6      10K      Cv      575.0 575.0 625.0 INCONCLUSIVE
+ 6      10K chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+ 6      10K   slope      600.0 600.0 650.0 INCONCLUSIVE
+ 6 combined   chi_m      625.0 625.0 650.0         PASS
+ 6 combined      Cv      575.0 550.0 600.0         PASS
+ 6 combined chi_abs      550.0 550.0 575.0 INCONCLUSIVE
+ 6 combined   slope      612.5 562.5 637.5 INCONCLUSIVE
+ 8   sparse   chi_m      625.0 625.0 625.0         PASS
+ 8   sparse      Cv      600.0 575.0 625.0         PASS
+ 8   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+ 8   sparse   slope      612.5 612.5 637.5         PASS
+ 8      10K   chi_m      625.0 625.0 645.0         PASS
+ 8      10K      Cv      605.0 585.0 615.0         PASS
+ 8      10K chi_abs      575.0 575.0 585.0 INCONCLUSIVE
+ 8      10K   slope      590.0 590.0 640.0         PASS
+ 8 combined   chi_m      625.0 620.0 640.0         PASS
+ 8 combined      Cv      590.0 585.0 610.0 INCONCLUSIVE
+ 8 combined chi_abs      575.0 575.0 585.0 INCONCLUSIVE
+ 8 combined   slope      617.5 587.5 642.5         PASS
+12   sparse   chi_m      625.0 625.0 625.0         PASS
+12   sparse      Cv      600.0 600.0 625.0         PASS
+12   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+12   sparse   slope      612.5 612.5 637.5         PASS
+12      10K   chi_m      635.0 615.0 635.0         PASS
+12      10K      Cv      615.0 605.0 615.0         PASS
+12      10K chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+12      10K   slope      610.0 610.0 640.0         PASS
+12 combined   chi_m      635.0 615.0 635.0         PASS
+12 combined      Cv      615.0 605.0 615.0         PASS
+12 combined chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+12 combined   slope      612.5 602.5 642.5         PASS
+16   sparse   chi_m      625.0 625.0 625.0         PASS
+16   sparse      Cv      625.0 600.0 625.0         PASS
+16   sparse chi_abs      575.0 575.0 600.0 INCONCLUSIVE
+16   sparse   slope      612.5 612.5 612.5         PASS
+16      10K   chi_m      625.0 625.0 635.0         PASS
+16      10K      Cv      615.0 615.0 625.0         PASS
+16      10K chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+16      10K   slope      620.0 620.0 630.0         PASS
+16 combined   chi_m      625.0 625.0 635.0         PASS
+16 combined      Cv      615.0 600.0 625.0         PASS
+16 combined chi_abs      575.0 575.0 600.0 INCONCLUSIVE
+16 combined   slope      620.0 607.5 630.0         PASS
+
+real	0m2.460s
+user	0m2.291s
+sys	0m0.164s
+exit 0
+
+$ python simulations/M05_convergence/recommend.py
+460 conditional schedule rows
+
+real	0m1.420s
+user	0m1.338s
+sys	0m0.080s
+exit 0
+
+$ python simulations/M05_convergence/time_report.py
+            complete    attempts        wall        jit    sampling
+backend L
+Numba   4          6     2688000    0.282914   1.014162    0.276164
+        8         84  3471360000  213.146154  10.632617  363.322793
+        12        39  4717440000  324.208266   3.193366  617.261007
+        16        21  6021120000  473.069976   4.246996  891.996451
+Octave  4          6     2688000  155.719000   0.000000  155.111765
+         complete     attempts         wall        jit     sampling      init  trajectory_io  checkpoint_other  analysis
+backend
+Numba         150  14212608000  1010.707309  19.087141  1872.856415  0.407985      50.113518          7.582217  1.955573
+Octave          6      2688000   155.719000   0.000000   155.111765  0.073247       0.351418          0.000000  0.000000
+
+real	0m1.298s
+user	0m1.157s
+sys	0m0.140s
+exit 0
+
+$ python simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m2.285s
+user	0m2.150s
+sys	0m0.127s
+exit 0
+
+$ python simulations/M05_convergence/package_raw.py
+4 12 102 9775985 6cf412c6300023760b79697e6346d0fdf99052838c1822d009c5945e80ba3ba9
+8 84 2712 716797020 922b07fc0e2fc6d54a119177cc3d9b1532178dd38bbccf548b13f48a44010177
+12 39 1092 303632684 f47d4eebadca5fa4751637db8563cda03e139fb6e63348742d20d541389c1e1b
+16 21 588 180515645 24416397b1a9e8f7f70d942d1b30ff54d33cb9b80bd2f4f93b0bb009d958f422
+
+real	0m7.716s
+user	0m6.069s
+sys	0m1.630s
+exit 0
+
+$ python simulations/M05_convergence/plots.py
+
+real	0m10.743s
+user	0m10.416s
+sys	0m0.320s
+exit 0
+
+Grid review: initial 10K subset included gaps between eligible nodes. Recomputed only the derived peak grid using contiguous 5 and 10 K windows centered on 625 K. The following peak table supersedes the earlier one. No changes to any chains or diagnostics.
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+PASS local 5 K and 10 K step continuity
+
+real	0m1.638s
+user	0m1.129s
+sys	0m0.415s
+exit 0
+
+$ python /tmp/recompute_grids.py
+ L     grid  metric  candidate   low  high       status
+ 6   sparse   chi_m      625.0 625.0 650.0         PASS
+ 6   sparse      Cv      575.0 575.0 600.0 INCONCLUSIVE
+ 6   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+ 6   sparse   slope      612.5 612.5 637.5 INCONCLUSIVE
+ 6 combined   chi_m      625.0 625.0 650.0         PASS
+ 6 combined      Cv      575.0 550.0 600.0         PASS
+ 6 combined chi_abs      550.0 550.0 575.0 INCONCLUSIVE
+ 6 combined   slope      612.5 562.5 637.5 INCONCLUSIVE
+ 8   sparse   chi_m      625.0 625.0 625.0         PASS
+ 8   sparse      Cv      600.0 575.0 625.0         PASS
+ 8   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+ 8   sparse   slope      612.5 612.5 637.5         PASS
+ 8      10K   chi_m      625.0 625.0 645.0         PASS
+ 8      10K      Cv      605.0 585.0 615.0         PASS
+ 8      10K chi_abs      575.0 575.0 585.0 INCONCLUSIVE
+ 8      10K   slope      590.0 590.0 640.0         PASS
+ 8       5K   chi_m      625.0 620.0 640.0         PASS
+ 8       5K      Cv      590.0 585.0 610.0 INCONCLUSIVE
+ 8       5K chi_abs      585.0 585.0 590.0 INCONCLUSIVE
+ 8       5K   slope      617.5 587.5 642.5         PASS
+ 8 combined   chi_m      625.0 620.0 640.0         PASS
+ 8 combined      Cv      590.0 585.0 610.0 INCONCLUSIVE
+ 8 combined chi_abs      575.0 575.0 585.0 INCONCLUSIVE
+ 8 combined   slope      617.5 587.5 642.5         PASS
+12   sparse   chi_m      625.0 625.0 625.0         PASS
+12   sparse      Cv      600.0 600.0 625.0         PASS
+12   sparse chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+12   sparse   slope      612.5 612.5 637.5         PASS
+12      10K   chi_m      635.0 615.0 635.0         PASS
+12      10K      Cv      615.0 605.0 615.0         PASS
+12      10K chi_abs      605.0 605.0 605.0 INCONCLUSIVE
+12      10K   slope      610.0 610.0 640.0 INCONCLUSIVE
+12       5K   chi_m      635.0 615.0 635.0         PASS
+12       5K      Cv      615.0 605.0 615.0         PASS
+12       5K chi_abs      600.0 600.0 600.0 INCONCLUSIVE
+12       5K   slope      612.5 602.5 642.5         PASS
+12 combined   chi_m      635.0 615.0 635.0         PASS
+12 combined      Cv      615.0 605.0 615.0         PASS
+12 combined chi_abs      575.0 575.0 575.0 INCONCLUSIVE
+12 combined   slope      612.5 602.5 642.5         PASS
+16   sparse   chi_m      625.0 625.0 625.0         PASS
+16   sparse      Cv      625.0 600.0 625.0         PASS
+16   sparse chi_abs      575.0 575.0 600.0 INCONCLUSIVE
+16   sparse   slope      612.5 612.5 612.5         PASS
+16      10K   chi_m      625.0 625.0 635.0         PASS
+16      10K      Cv      615.0 615.0 625.0 INCONCLUSIVE
+16      10K chi_abs      615.0 615.0 615.0 INCONCLUSIVE
+16      10K   slope      620.0 620.0 630.0 INCONCLUSIVE
+16 combined   chi_m      625.0 625.0 635.0         PASS
+16 combined      Cv      615.0 600.0 625.0         PASS
+16 combined chi_abs      575.0 575.0 600.0 INCONCLUSIVE
+16 combined   slope      620.0 607.5 630.0         PASS
+
+real	0m2.101s
+user	0m1.928s
+sys	0m0.171s
+exit 0
+
+$ python simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m2.003s
+user	0m1.901s
+sys	0m0.100s
+exit 0
+
+$ python simulations/M05_convergence/plots.py
+
+real	0m10.376s
+user	0m9.598s
+sys	0m0.753s
+exit 0
+
+$ python /tmp/tmp.BylF91nCER/simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m2.261s
+user	0m1.893s
+sys	0m0.366s
+exit 0
+
+$ python /tmp/tmp.BylF91nCER/simulations/M05_convergence/plots.py
+
+real	0m9.613s
+user	0m8.937s
+sys	0m0.672s
+exit 0
+
+Final inspection in isolated git archive HEAD at the result commit.
+PASS 15 PNGs byte-identical to Git-only reconstruction and 15 valid SVGs.
+$ cd results/M05 && sha256sum -c SHA256SUMS
+raw_L4.zip: OK
+raw_L8.zip: OK
+raw_L12.zip: OK
+raw_L16.zip: OK
