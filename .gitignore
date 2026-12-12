@@ -10,3 +10,16 @@ __pycache__/
 *.pdf
 /results/*
 !/results/.gitkeep
+
+# Retain only the requested, archived M02 smoke-test outputs.
+!/results/M02/
+/results/M02/*
+!/results/M02/README.md
+!/results/M02/smoke/
+/results/M02/smoke/*
+!/results/M02/smoke/scan-config.json
+!/results/M02/smoke/summary.csv
+!/results/M02/smoke/summary.json
+!/results/M02/smoke/run-???-trace.csv
+!/results/M02/smoke/run-???.mat
+!/results/M02/smoke/observables.png

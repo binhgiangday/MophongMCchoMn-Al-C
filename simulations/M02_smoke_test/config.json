@@ -1,0 +1,19 @@
+{
+  "datasetId": "nieves2017_tau_mnal",
+  "dims": [6, 6, 6],
+  "cutoff": 5,
+  "temperatures": [100, 300, 600, 700, 900],
+  "nEquil": 200,
+  "nMeasure": 500,
+  "stride": 1,
+  "baseSeed": 42,
+  "replicates": 1,
+  "initialization": "fm",
+  "axis": [0, 0, 1],
+  "checkEvery": 50,
+  "checkpointEvery": 100,
+  "label": "M02 smoke test - preliminary, not converged",
+  "outputDir": "results/M02/smoke",
+  "resume": false,
+  "plots": true
+}
