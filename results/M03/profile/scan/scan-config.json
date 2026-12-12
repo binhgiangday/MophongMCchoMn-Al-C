@@ -1,0 +1,1 @@
+{"temperatures":650,"dims":[6,6,6],"cutoff":5,"baseSeed":3601,"replicates":1,"nEquil":2,"nMeasure":6,"stride":1,"axis":[0,0,1],"initialization":"fm","checkEvery":4,"codeRevision":"41aff37b80452908de732fde54309837f998796a","stats":{},"label":"M03 profile"}

@@ -1,0 +1,198 @@
+function,exclusive_seconds,calls
+"randi",0.0847084522,1728
+"metropolis_sweep",0.0397896767,8
+"delta_energy",0.0197782516,1728
+"random_unit_vector",0.0189061165,1728
+"system",0.0120670795,3
+"save",0.00933384895,3
+"rand",0.00870108604,6844
+"run_temperature_scan",0.00564622879,1
+"run_temperature",0.00562405586,1
+"calculate_observables>summarize",0.00458168983,1
+"load_material_data",0.00315856934,1
+"build_neighbors",0.00272083282,1
+"validateattributes",0.00257492065,25
+"assert",0.00248146057,95
+"whos",0.00190496445,3
+"binary -",0.00175404549,15963
+"binary *",0.00156450272,17409
+"dot",0.001557827,1728
+"binary <",0.00117063522,7021
+"ndgrid",0.00113105774,1
+"save_checkpoint",0.0010972023,3
+"reshape",0.00109672546,1755
+"fullfile",0.00109243393,10
+"total_energy",0.00104475021,3
+"isequal",0.000982046127,36
+"flintmax",0.000979423523,10368
+"unique",0.000901699066,7
+"nargin",0.000897407532,5806
+"floor",0.000862836838,5185
+"prod",0.000821828842,1730
+"clear",0.00079536438,4
+"pi",0.000733613968,1728
+"binary ^",0.000728130341,5187
+"binary +",0.000720024109,6604
+"prefix !",0.000683307648,4267
+"repmat",0.000681877136,6
+"binary /",0.000679969788,10322
+"binary >=",0.000679731369,6923
+"ismember",0.000674009323,3
+"sqrt",0.000631570816,3459
+"strcmp",0.000575065613,1865
+"isscalar",0.000531435013,1771
+"bsxfun",0.000524520874,55
+"build_lattice",0.000516891479,1
+"var",0.000508069992,5
+"regexp",0.000491380692,18
+"strcat",0.0004799366,10
+"mean",0.000472307205,11
+"exist",0.000467061996,2
+"regexprep",0.000448703766,10
+"cellfun",0.000447750092,131
+"movefile",0.000447750092,3
+"lower",0.000443935394,109
+"sort",0.000430822372,5
+"prefix -",0.000416755676,3509
+"log",0.000386476517,1654
+"binary ==",0.000348806381,4149
+"load_material_data>read_csv",0.000348567963,2
+"fileparts",0.000346422195,4
+"abs",0.000323534012,3472
+"strchr",0.00031709671,4
+"fread",0.000303983688,3
+"sin",0.000302553177,1728
+"fopen",0.000300168991,7
+"cos",0.000291585922,1728
+"anonymous@/workspace/scratch/octave-apt.rVQObi/runtime/usr/share/octave/9.4.0/m/miscellaneous/fullfile.m:0:0",0.00027179718,20
+"all",0.000270366669,1973
+"run_temperature_scan>write_csv",0.000238656998,2
+"numel",0.000237464905,1962
+"fprintf",0.000234127045,6
+"end",0.000227689743,26
+"index",0.000226020813,4
+"double",0.000212669373,1735
+"ispc",0.000211715698,30
+"fclose",0.000193119049,7
+"ceil",0.0001912117,1745
+"isnumeric",0.000187158585,1861
+"binary <=",0.000187158585,1897
+"validsetargs",0.000185966492,4
+"real",0.000181436539,1728
+"common_size",0.00017786026,20
+"fix",0.000176906586,1728
+"fileread",0.000175952911,3
+"mod",0.000169038773,101
+"run_temperature>validate_state",0.000165462494,2
+"isfolder",0.000164985657,4
+"binary >",0.000160455704,2074
+"__mkdir__",0.000158071518,1
+"rng",0.000155210495,5
+"jsonencode",0.000154018402,2
+"glob",0.000151872635,4
+"false",0.000150442123,136
+"calculate_observables",0.000138282776,1
+"find",0.00012922287,36
+"sprintf",0.000128030777,9
+"jsondecode",0.00012087822,1
+"zeros",0.000120401382,5
+"tempname",0.000117063522,3
+"diff",0.000113010406,1
+"sum",0.000110626221,191
+"run_temperature_scan>write_text",0.000109195709,2
+"intersect",0.000104904175,1
+"binary .*",0.000101804733,91
+"isempty",9.72747803e-05,376
+"struct",9.70363617e-05,15
+"binary .^",9.27448273e-05,13
+"str2double",9.1791153e-05,8
+"sub2ind",8.58306885e-05,26
+"strfind",7.79628754e-05,18
+"strtrim",6.86645508e-05,2
+"__sort_rows_idx__",6.58035278e-05,2
+"__octave_config_info__",6.29425049e-05,30
+"isa",6.24656677e-05,52
+"rindex",5.98430634e-05,4
+"any",5.74588776e-05,151
+"initialize_spins",5.62667847e-05,1
+"unlink",5.50746918e-05,1
+"cellstr",5.4359436e-05,27
+"delete",5.38825989e-05,1
+"mkdir",5.07831573e-05,1
+"stat",4.88758087e-05,4
+"min",4.60147858e-05,2
+"size",4.57763672e-05,58
+"accumarray",4.29153442e-05,1
+"horzcat",4.24385071e-05,10
+"sortrows",3.71932983e-05,2
+"num2cell",3.52859497e-05,12
+"ones",3.26633453e-05,43
+"max",3.21865082e-05,15
+"ischar",3.19480896e-05,210
+"class",3.19480896e-05,83
+"version",3.1709671e-05,2
+"NaN",3.05175781e-05,29
+"isspace",2.88486481e-05,2
+"rmfield",2.81333923e-05,2
+"binary !=",2.78949738e-05,64
+"cell2struct",2.69412994e-05,2
+"profile",2.40802765e-05,1
+"randn",2.38418579e-05,6
+"lookup",2.28881836e-05,1
+"islogical",2.21729279e-05,198
+"postfix .'",2.19345093e-05,22
+"mkdir>mkdir_recur",2.12192535e-05,1
+"iscell",2.02655792e-05,59
+"postfix ++",2.02655792e-05,112
+"nargout",1.85966492e-05,35
+"fieldnames",1.71661377e-05,1
+"rng>check_generator",1.66893005e-05,1
+"iscellstr",1.6450882e-05,62
+"ndims",1.54972076e-05,35
+"norm",1.50203705e-05,1
+"cell",1.40666962e-05,9
+"isfinite",1.40666962e-05,31
+"filesep",1.28746033e-05,14
+"true",1.28746033e-05,21
+"anonymous@/workspace/MophongMCchoMn-Al-C/matlab/run_temperature_scan.m:0:0",1.21593475e-05,4
+"size_equal",1.1920929e-05,36
+"tic",1.1920929e-05,1
+"binary |",1.16825104e-05,10
+"char",1.14440918e-05,22
+"isfield",1.14440918e-05,10
+"issorted",1.09672546e-05,1
+"postfix '",1.09672546e-05,3
+"onCleanup",1.09672546e-05,4
+"__fieldnames__",1.00135803e-05,1
+"undo_string_escapes",9.77516174e-06,10
+"tilde_expand",9.05990601e-06,4
+"isvector",8.82148743e-06,18
+"length",8.82148743e-06,36
+"binary ./",8.34465027e-06,22
+"rows",8.10623169e-06,18
+"issparse",8.10623169e-06,53
+"anonymous@/workspace/scratch/octave-apt.rVQObi/runtime/usr/share/octave/9.4.0/m/set/private/validsetargs.m:0:0",7.62939453e-06,4
+"full",7.15255737e-06,36
+"toc",7.15255737e-06,3
+"cumsum",6.91413879e-06,2
+"isreal",5.96046448e-06,51
+"isinteger",5.96046448e-06,34
+"ferror",5.96046448e-06,4
+"__accumarray_sum__",5.96046448e-06,1
+"sumsq",5.96046448e-06,5
+"binary &",5.48362732e-06,20
+"isobject",4.76837158e-06,36
+"columns",4.76837158e-06,9
+"isrow",4.05311584e-06,9
+"make_absolute_filename",4.05311584e-06,1
+"isindex",3.81469727e-06,1
+"isnan",3.81469727e-06,2
+"nnz",2.86102295e-06,1
+"__event_manager_file_remove__",2.86102295e-06,3
+"rem",2.86102295e-06,9
+"OCTAVE_VERSION",2.14576721e-06,2
+"S_ISDIR",1.90734863e-06,2
+"__event_manager_file_renamed__",9.53674316e-07,3
+"iscomplex",0,6
+"isstruct",0,1
+"__profiler_enable__",0,1

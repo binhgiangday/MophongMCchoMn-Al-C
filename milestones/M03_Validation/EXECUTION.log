@@ -1,0 +1,279 @@
+GNU Octave 9.4.0, Linux x86_64. MATLAB NOT RUN. Shell setup and initial regression command
+export OCTAVE_HOME=/workspace/scratch/octave-apt.rVQObi/runtime/usr
+export LD_LIBRARY_PATH="$OCTAVE_HOME/lib:$OCTAVE_HOME/lib/x86_64-linux-gnu:$OCTAVE_HOME/lib/x86_64-linux-gnu/octave/9.4.0"
+export OPENBLAS_NUM_THREADS=1
+run_octave() {
+  "$OCTAVE_HOME/bin/octave-cli" -qf --no-history --eval "addpath('tests','matlab','simulations/M03_validation'); $1"
+}
+run_octave run_m02_tests
+9.4.0
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+Initial suite reached final PASS
+run_octave run_m03_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+
+real	0m1.202s
+user	0m1.085s
+sys	0m0.114s
+exit 0
+run_octave validate_cases('A')
+A seed 3101 planned 35200 attempts, 3.82 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/A/seed3101, 35200 attempts, kernel 1.6830 s
+A seed 3102 planned 35200 attempts, 3.82 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/A/seed3102, 35200 attempts, kernel 1.7793 s
+
+real	0m4.037s
+user	0m4.004s
+sys	0m0.030s
+exit 0
+run_octave validate_cases('B')
+B seed 3201 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3201, 8400 attempts, kernel 1.2769 s
+B seed 3202 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3202, 8400 attempts, kernel 1.2592 s
+B seed 3203 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3203, 8400 attempts, kernel 1.2812 s
+B seed 3204 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3204, 8400 attempts, kernel 1.2877 s
+B seed 3205 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3205, 8400 attempts, kernel 1.2994 s
+B seed 3206 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3206, 8400 attempts, kernel 1.2724 s
+B seed 3207 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3207, 8400 attempts, kernel 1.3262 s
+B seed 3208 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3208, 8400 attempts, kernel 1.2706 s
+B seed 3209 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3209, 8400 attempts, kernel 1.3288 s
+B seed 3210 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3210, 8400 attempts, kernel 1.2888 s
+B seed 3211 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3211, 8400 attempts, kernel 1.2455 s
+B seed 3212 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3212, 8400 attempts, kernel 1.2571 s
+B seed 3213 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3213, 8400 attempts, kernel 1.2645 s
+B seed 3214 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3214, 8400 attempts, kernel 1.2903 s
+B seed 3215 planned 8400 attempts, 0.91 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/B/seed3215, 8400 attempts, kernel 1.3717 s
+
+real	0m26.011s
+user	0m25.932s
+sys	0m0.068s
+exit 0
+run_octave validate_cases('D')
+D seed 3401 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3401, 324000 attempts, kernel 9.5608 s
+D seed 3402 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3402, 324000 attempts, kernel 9.2433 s
+D seed 3403 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3403, 324000 attempts, kernel 8.8171 s
+D seed 3404 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3404, 324000 attempts, kernel 9.6418 s
+D seed 3405 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3405, 324000 attempts, kernel 9.8388 s
+D seed 3406 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3406, 324000 attempts, kernel 10.0744 s
+D seed 3407 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3407, 324000 attempts, kernel 11.2081 s
+D seed 3408 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3408, 324000 attempts, kernel 10.2373 s
+D seed 3409 planned 324000 attempts, 35.14 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/D/seed3409, 324000 attempts, kernel 10.3578 s
+
+real	1m31.243s
+user	1m30.912s
+sys	0m0.031s
+exit 0
+run_octave validate_cases('C')
+C seed 3301 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3301, 54000 attempts, kernel 1.4593 s
+C seed 3302 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3302, 54000 attempts, kernel 1.5041 s
+C seed 3303 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3303, 54000 attempts, kernel 1.5643 s
+C seed 3304 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3304, 54000 attempts, kernel 1.5562 s
+C seed 3305 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3305, 54000 attempts, kernel 1.7142 s
+C seed 3306 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3306, 54000 attempts, kernel 1.7713 s
+C seed 3307 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3307, 54000 attempts, kernel 1.7751 s
+C seed 3308 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3308, 54000 attempts, kernel 1.8338 s
+C seed 3309 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3309, 54000 attempts, kernel 1.7013 s
+C seed 3310 planned 54000 attempts, 5.86 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3310, 54000 attempts, kernel 1.7310 s
+C seed 3311 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3311, 128000 attempts, kernel 3.5711 s
+C seed 3312 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3312, 128000 attempts, kernel 3.4385 s
+C seed 3313 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3313, 128000 attempts, kernel 3.6790 s
+C seed 3314 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3314, 128000 attempts, kernel 3.5808 s
+C seed 3315 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3315, 128000 attempts, kernel 3.9552 s
+C seed 3316 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3316, 128000 attempts, kernel 3.7934 s
+C seed 3317 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3317, 128000 attempts, kernel 3.8827 s
+C seed 3318 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3318, 128000 attempts, kernel 3.9042 s
+C seed 3319 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3319, 128000 attempts, kernel 4.0921 s
+C seed 3320 planned 128000 attempts, 13.88 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/C/seed3320, 128000 attempts, kernel 4.1159 s
+
+real	0m55.611s
+user	0m55.422s
+sys	0m0.047s
+exit 0
+run_octave validate_cases('P')
+P seed 3501 planned 1728 attempts, 0.19 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3501, 1728 attempts, kernel 0.1832 s
+P seed 3502 planned 1728 attempts, 0.19 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3502, 1728 attempts, kernel 0.0519 s
+P seed 3503 planned 4096 attempts, 0.44 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3503, 4096 attempts, kernel 0.4357 s
+P seed 3504 planned 4096 attempts, 0.44 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3504, 4096 attempts, kernel 0.1282 s
+P seed 3505 planned 13824 attempts, 1.50 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3505, 13824 attempts, kernel 1.4428 s
+P seed 3506 planned 13824 attempts, 1.50 s at 9220/s
+saved /workspace/MophongMCchoMn-Al-C/results/M03/P/seed3506, 13824 attempts, kernel 0.4310 s
+
+real	0m2.905s
+user	0m2.833s
+sys	0m0.068s
+exit 0
+Profile estimate: 1728 attempts, 0.19 s at baseline plus profiler and IO
+run_octave profile_solver
+
+real	0m0.423s
+user	0m0.329s
+sys	0m0.092s
+exit 0
+Initial synthetic jackknife test expected 1 instead of 2 for leave-block variances [1.25,4.25,1.25]. Corrected the test oracle.
+python3 simulations/M03_validation/statistics_mc.py
+PASS: synthetic IID, AR(1), constants, short traces, block means, nonlinear jackknife and independent differences
+
+real	0m0.803s
+user	0m0.637s
+sys	0m0.166s
+exit 0
+python3 simulations/M03_validation/analyze.py A B C D P
+A mx PASS 0.0 -3e-05 0.003906
+A my PASS 0.0 0.00335 0.002901
+A mz PASS 0.0 -0.002573 0.003057
+A sx2 PASS 0.333333 0.333035 0.001538
+A sy2 PASS 0.333333 0.333297 0.00162
+A sz2 PASS 0.333333 0.333669 0.001836
+A m2 PASS 0.0625 0.063342 0.001
+B -2.0 PASS -0.537315 -0.536905 0.005467
+B -1.0 PASS -0.313035 -0.320967 0.005608
+B 0.0 PASS 0.0 -0.00337 0.005584
+B 1.0 PASS 0.313035 0.318971 0.006484
+B 2.0 PASS 0.537315 0.535228 0.005816
+C 6 1.5 PASS
+C 8 1.5 PASS
+D flagged 7 of 63
+{'N': 216, 'batch': False, 'seed': 3501, 'kernelSeconds': 0.18316268920898438, 'csvSeconds': 0.0005998611450195312, 'checkpointSeconds': 0.009576082229614258, 'attempts_per_s': 9434.23580131209}
+{'N': 216, 'batch': True, 'seed': 3502, 'kernelSeconds': 0.05194807052612305, 'csvSeconds': 0.0004298686981201172, 'checkpointSeconds': 0.006299018859863281, 'attempts_per_s': 33263.98810387083}
+{'N': 512, 'batch': False, 'seed': 3503, 'kernelSeconds': 0.4356536865234375, 'csvSeconds': 0.0005650520324707031, 'checkpointSeconds': 0.0062100887298583984, 'attempts_per_s': 9401.96336380512}
+{'N': 512, 'batch': True, 'seed': 3504, 'kernelSeconds': 0.12817978858947754, 'csvSeconds': 0.0005409717559814453, 'checkpointSeconds': 0.007135152816772461, 'attempts_per_s': 31955.115896768195}
+{'N': 1728, 'batch': False, 'seed': 3505, 'kernelSeconds': 1.4428191184997559, 'csvSeconds': 0.001168966293334961, 'checkpointSeconds': 0.008784055709838867, 'attempts_per_s': 9581.242598430636}
+{'N': 1728, 'batch': True, 'seed': 3506, 'kernelSeconds': 0.43096470832824707, 'csvSeconds': 0.0005280971527099609, 'checkpointSeconds': 0.0109710693359375, 'attempts_per_s': 32076.87249757551}
+
+real	0m3.834s
+user	0m3.546s
+sys	0m0.284s
+exit 0
+Final run_octave run_m03_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+
+real	0m1.255s
+user	0m1.195s
+sys	0m0.065s
+exit 0

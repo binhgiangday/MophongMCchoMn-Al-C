@@ -1,0 +1,9 @@
+# M03 validation and performance
+
+GNU Octave 9.4.0 passed the M00–M02 regression suite, sequential full-energy replay of the optional pre-draw kernel, and invalid input tests. The loader now rejects malformed eligibility flags and non-real exchange. MATLAB was unavailable. The original proposal path remains the default. Pre-drawing sites and directions changes RNG consumption while retaining sequential decisions.
+
+The exploratory campaign used 4,973,424 attempts including profiling. Synthetic independent spins passed all seven simultaneous moment checks. Mean squared magnetization was 0.063342 ± 0.001000 (block SE), against 1/16. All moves were accepted at exactly zero energy. Three seeds per two-spin coupling reproduced the five canonical correlations within the predefined simultaneous intervals. The largest absolute discrepancy was 0.007931 at x = −1. For the simple cubic check, both sizes had an interior maximum of magnitude fluctuations at reduced temperature 1.5. Only 75 equilibration and 175 measurement sweeps per chain fit the selected budget while retaining both sizes and seeds. This is a qualitative finite-size result.
+
+MnAl equilibration is **INCONCLUSIVE**. All seven exploratory flags among 63 comparisons occurred at 300 K. Mean signed magnetization was 0.704, −0.033 and 0.225 from FM, random and A-AFM starts, with only 3.5–7.1 effective observations per 1,000 sweeps. Longer runs and independent replicates per start are priorities for M04. Eight-sweep timings suggest a 3.35–3.53× kernel speedup on L = 6, 8 and 12. Further assessment should separate compilation, sampling and I/O. Thermodynamic convergence and agreement with experiment remain open.
+
+[Equations, timings and evidence](REPORT_VI.md) · [Implementation review](CODE_REVIEW_VI.md) · [Execution log](EXECUTION.log)
