@@ -1,0 +1,358 @@
+{
+  "revision": "b079115c7192ffb0c2bfef6be71999b21a2c5f51",
+  "material": {
+    "dataset": "nieves2017_tau_mnal",
+    "DOI": "10.1103/PhysRevB.96.224411",
+    "hashes": [
+      "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+      "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+    ],
+    "J": [
+      34.749,
+      20.926,
+      15.089,
+      -7.456,
+      5.225
+    ],
+    "kB": 0.08617333262,
+    "ku": 0.2484120611635383,
+    "Ms": 807776.9511087573,
+    "mu0": 1.25663706127e-06
+  },
+  "backend": "numba-sequential-pcg64",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "numba": "0.68.1",
+  "hashes": {
+    "python/solver.py": "f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f",
+    "python/observables.py": "44b5541e9ad389d3024d6b359543ac883a1c5c281ca206ede66dfb5b86b02311",
+    "python/simulation.py": "6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6"
+  },
+  "jobs": [
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77000,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77001,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77002,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77003,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77004,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77005,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77006,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77007,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77008,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77009,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77010,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4hi",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77011,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77012,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77013,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77014,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 77015,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 77016,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 77017,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 675,
+      "start": "fm",
+      "seed": 77018,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 675,
+      "start": "fm",
+      "seed": 77019,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 675,
+      "start": "fm",
+      "seed": 77020,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 77021,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 77022,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "J4lo",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 77023,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77024,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77025,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 77026,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77027,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77028,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 575,
+      "start": "fm",
+      "seed": 77029,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77030,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77031,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 77032,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77033,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77034,
+      "equil": 20000,
+      "measure": 50000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 625,
+      "start": "fm",
+      "seed": 77035,
+      "equil": 20000,
+      "measure": 50000
+    }
+  ],
+  "models_sha": "b73c52a028add5e3621ecd1d55b9f1feeca38d49a6cb976f9ca5a42a4a69831b"
+}

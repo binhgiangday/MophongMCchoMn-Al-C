@@ -1,0 +1,10 @@
+2deb6183a77b3de615f47f9566f33fcc20d9ee47c46a6ae1c6834968f19f0b43  simulations/M07_exchange/exchange7.m
+b226fa3ad29029390a2d3c54981898f05b71f71b49a196bcbc7c2fc5597aa28c  simulations/M07_exchange/reference7.m
+EX05 Octave L=4 attempts 5760000 estimated seconds 274.3 bytes 36000000
+seed 72000 T 635 sampling 723.8132 s
+seed 72001 T 635 sampling 705.3507 s
+seed 72002 T 635 sampling 776.9876 s
+
+real	36m51.997s
+user	24m14.192s
+sys	0m6.853s

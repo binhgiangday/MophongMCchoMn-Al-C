@@ -36,3 +36,7 @@ __pycache__/
 !/results/M06/
 /results/M06/raw/
 /results/M06/*.zip
+
+!/results/M07/
+/results/M07/raw/
+/results/M07/*.zip
