@@ -1,0 +1,1330 @@
+{
+  "revision": "c7b9556765b6cdc0053264bb7b93b8f11f89f531",
+  "material": {
+    "dataset": "nieves2017_tau_mnal",
+    "DOI": "10.1103/PhysRevB.96.224411",
+    "hashes": [
+      "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+      "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+    ],
+    "J": [
+      34.749,
+      20.926,
+      15.089,
+      -7.456,
+      5.225
+    ],
+    "kB": 0.08617333262,
+    "ku": 0.2484120611635383,
+    "Ms": 807776.9511087573,
+    "mu0": 1.25663706127e-06
+  },
+  "backend": "numba-sequential-pcg64",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "numba": "0.68.1",
+  "hashes": {
+    "python/solver.py": "f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f",
+    "python/observables.py": "44b5541e9ad389d3024d6b359543ac883a1c5c281ca206ede66dfb5b86b02311",
+    "python/simulation.py": "6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6"
+  },
+  "jobs": [
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73000,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73001,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73002,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73003,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73004,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73005,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73006,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73007,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73008,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73009,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73010,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73011,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73012,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73013,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73014,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73015,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73016,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73017,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73018,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73019,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73020,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73021,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73022,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73023,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73024,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73025,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX01",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73026,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73027,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73028,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73029,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73030,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73031,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73032,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73033,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73034,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73035,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73036,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73037,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73038,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73039,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73040,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73041,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73042,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73043,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73044,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73045,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73046,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73047,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73048,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73049,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73050,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73051,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73052,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX02",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73053,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73054,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73055,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73056,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73057,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73058,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73059,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73060,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73061,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73062,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73063,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73064,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73065,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73066,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73067,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73068,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73069,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73070,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73071,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73072,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73073,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73074,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73075,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73076,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73077,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73078,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73079,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX03",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73080,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73081,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73082,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73083,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73084,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73085,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73086,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73087,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73088,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73089,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73090,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73091,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73092,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73093,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73094,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73095,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73096,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73097,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73098,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73099,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73100,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73101,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73102,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73103,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73104,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73105,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73106,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73107,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73108,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73109,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 200,
+      "start": "fm",
+      "seed": 73110,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73111,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73112,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 300,
+      "start": "fm",
+      "seed": 73113,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73114,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73115,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 400,
+      "start": "fm",
+      "seed": 73116,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73117,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73118,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 500,
+      "start": "fm",
+      "seed": 73119,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73120,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73121,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 550,
+      "start": "fm",
+      "seed": 73122,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73123,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73124,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 600,
+      "start": "fm",
+      "seed": 73125,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73126,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73127,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 650,
+      "start": "fm",
+      "seed": 73128,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73129,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73130,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 700,
+      "start": "fm",
+      "seed": 73131,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73132,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73133,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX05",
+      "L": 8,
+      "T": 800,
+      "start": "fm",
+      "seed": 73134,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "a-afm",
+      "seed": 73135,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "a-afm",
+      "seed": 73136,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 300,
+      "start": "a-afm",
+      "seed": 73137,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "a-afm",
+      "seed": 73138,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "a-afm",
+      "seed": 73139,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 8,
+      "T": 550,
+      "start": "a-afm",
+      "seed": 73140,
+      "equil": 5000,
+      "measure": 10000
+    },
+    {
+      "model": "EX04",
+      "L": 4,
+      "T": 550,
+      "start": "fm",
+      "seed": 73141,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "model": "EX04",
+      "L": 4,
+      "T": 550,
+      "start": "fm",
+      "seed": 73142,
+      "equil": 2000,
+      "measure": 5000
+    },
+    {
+      "model": "EX04",
+      "L": 4,
+      "T": 550,
+      "start": "fm",
+      "seed": 73143,
+      "equil": 2000,
+      "measure": 5000
+    }
+  ],
+  "models_sha": "b73c52a028add5e3621ecd1d55b9f1feeca38d49a6cb976f9ca5a42a4a69831b"
+}

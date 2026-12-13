@@ -1,0 +1,7 @@
+model,metric,nodes,candidate,left,right,low,high,edge,status,long_bracket,order_supported,usable
+EX05,chi_m,"550,575,600,625,650,675,700",625,600,650,625,625,0.0,PASS,True,True,True
+EX04,chi_A,"550,575,600,625,650,675,700",600,575,625,575,600,0.010666666666666666,PASS,True,True,True
+J4lo,chi_m,"550,575,600,625,650,675,700",650,625,675,650,675,0.0,PASS,True,True,True
+J4hi,chi_m,"550,575,600,625,650,675,700",600,575,625,575,600,0.0,PASS,True,True,True
+J5lo,chi_m,"550,575,600,625,650,675,700",600,575,625,600,600,0.0,PASS,True,True,True
+J5hi,chi_m,"550,575,600,625,650,675,700",650,625,675,650,650,0.0,PASS,True,True,True

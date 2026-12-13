@@ -1,0 +1,11 @@
+
+$ run_octave addpath('simulations/M07_exchange'); reference7('EX04')
+EX04 Octave L=4 attempts 1344000 estimated seconds 64.0 bytes 8400000
+seed 72010 T 550 sampling 168.4614 s
+seed 72011 T 550 sampling 169.8990 s
+seed 72012 T 550 sampling 165.4087 s
+
+real	8m25.831s
+user	5m22.373s
+sys	0m7.359s
+exit 0

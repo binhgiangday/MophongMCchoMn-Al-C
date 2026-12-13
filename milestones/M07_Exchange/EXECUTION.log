@@ -1,0 +1,938 @@
+
+$ git diff --exit-code 7f61f5d -- python matlab data
+
+real	0m0.027s
+user	0m0.000s
+sys	0m0.021s
+exit 0
+
+$ run_octave run_m04_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+PASS: batch resume and rejection of changed kernel
+PASS: synthetic one-spin energy for both Octave chains
+
+real	0m9.734s
+user	0m8.851s
+sys	0m0.766s
+exit 0
+
+$ python simulations/M03_validation/statistics_mc.py
+PASS: synthetic IID, AR(1), constants, short traces, block means, nonlinear jackknife and independent differences
+
+real	0m2.384s
+user	0m1.822s
+sys	0m0.549s
+exit 0
+
+$ python tests/test_m04.py
+PASS geometry, energies, anisotropy, 216 decisions, sums, spin vectors, ACF and observables
+max dE error 0.0 accepted 134.0 first call s 3.2311758499999996
+PASS bitwise replay across segment boundary, changed T and damaged archive rejected
+Synthetic rows 14 max |z| 1.9339695082373578
+PASS free spins, reciprocal pair, uniaxial quadrature and independent chain comparisons
+
+real	0m6.518s
+user	0m5.469s
+sys	0m0.638s
+exit 0
+
+$ python simulations/M04_pilot/verify.py
+PASS equilibration 63 chains 288 segments 1260 blocks from compact records
+PASS temperature_scan 94 chains 326 segments 1880 blocks from compact records
+PASS extended8 9 chains 126 segments 180 blocks from compact records
+
+real	0m2.988s
+user	0m2.723s
+sys	0m0.250s
+exit 0
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+PASS local 5 K and 10 K step continuity
+
+real	0m2.775s
+user	0m2.450s
+sys	0m0.319s
+exit 0
+
+$ python simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m4.688s
+user	0m4.349s
+sys	0m0.296s
+exit 0
+
+$ python simulations/M06_phase_transition/test6.py
+PASS Qm, U, staggered variance, single, multiple, missing and exact-node roots
+
+real	0m4.054s
+user	0m3.660s
+sys	0m0.386s
+exit 0
+
+$ python simulations/M06_phase_transition/audit6.py
+PASS prior means, SEs, ESS and status 833
+PASS plans, solver integrity and block identities
+     L  metric     delta         z        screen
+2    8       m -0.002305  0.827345          PASS
+17   8   chi_m -0.000775  0.280144          PASS
+20   8  binder -0.021376  1.109633  INCONCLUSIVE
+21   8      Qm  0.004888  0.512668          PASS
+27  12       m -0.003355  0.919713          PASS
+42  12   chi_m  0.004175  0.521329          PASS
+45  12  binder -0.044863  1.349667  INCONCLUSIVE
+46  12      Qm  0.010617  0.815445          PASS
+52  16       m  0.007048  1.563693          PASS
+67  16   chi_m -0.021139  0.598888          PASS
+70  16  binder -0.003457  0.095769  INCONCLUSIVE
+71  16      Qm -0.020425  0.775351          PASS
+
+real	0m2.583s
+user	0m2.173s
+sys	0m0.402s
+exit 0
+
+$ run_octave addpath('simulations/M06_phase_transition'); [p,u,q,b]=indicators([1 2 3],[1 3 2],1,1,1,1,[4 6 8 10],[12 11 10 9],0.63002); assert(p==2 && abs(u-2/3)<1e-12 && q==1 && all(isfinite(b))); assert(isnan(indicators([1 2],[1 3],1,1,1,1))); disp('PASS synthetic peaks, moments, fit')
+PASS synthetic peaks, moments, fit
+
+real	0m0.232s
+user	0m0.109s
+sys	0m0.123s
+exit 0
+
+$ bash -c cd results/M05 && sha256sum -c SHA256SUMS
+raw_L4.zip: OK
+raw_L8.zip: OK
+raw_L12.zip: OK
+raw_L16.zip: OK
+
+real	0m1.911s
+user	0m1.265s
+sys	0m0.562s
+exit 0
+
+$ bash -c cd results/M06 && sha256sum -c SHA256SUMS
+M06_raw.zip: OK
+
+real	0m0.348s
+user	0m0.255s
+sys	0m0.082s
+exit 0
+
+$ python simulations/M07_exchange/base7.py
+A00 1146880000 estimated seconds 95.57333333333334 full bytes 61600000 free 3746951168
+A00 attempts 1146880000 estimate_s_at_5M 229.376 free 3746942976
+compile_s 2.7388038900003266
+71001 16 630 m 0.204158
+71000 16 630 m 0.204559
+A00 wall_s 351.40853793999986 attempts/s 3263665.7228738717
+A02 1146880000 estimated seconds 95.57333333333334 full bytes 61600000 free 3709206528
+A02 attempts 1146880000 estimate_s_at_5M 229.376 free 3709202432
+compile_s 0.0003511000004436937
+71002 16 630 m 0.206713
+71003 16 630 m 0.200777
+A02 wall_s 492.0422549300001 attempts/s 2330856.727260466
+A04 1146880000 estimated seconds 95.57333333333334 full bytes 61600000 free 3668652032
+A04 attempts 1146880000 estimate_s_at_5M 229.376 free 3668647936
+compile_s 0.0007778399995004293
+71004 16 630 m 0.206743
+71005 16 630 m 0.209764
+A04 wall_s 492.964687488 attempts/s 2326495.2421727325
+A06half 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3630944256
+A06half attempts 1120000000 estimate_s_at_5M 224.0 free 3630940160
+compile_s 0.0006295339999269345
+A06half wall_s 666.0700209570005 attempts/s 1681504.8940212007
+A06 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3602493440
+A06 attempts 1120000000 estimate_s_at_5M 224.0 free 3602489344
+compile_s 0.002010107999922184
+71007 20 615 m 0.279001
+71006 20 615 m 0.281032
+A06 wall_s 423.3621184069998 attempts/s 2645489.408013795
+A08half 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3576877056
+A08half attempts 1120000000 estimate_s_at_5M 224.0 free 3576872960
+compile_s 0.00036672399983217474
+A08half wall_s 276.26532881 attempts/s 4054073.686424379
+A08 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3556900864
+A08 attempts 1120000000 estimate_s_at_5M 224.0 free 3556896768
+compile_s 0.0004316559998187586
+71008 20 615 m 0.283682
+71009 20 625 m 0.210165
+A08 wall_s 297.7888714190003 attempts/s 3761053.9126699506
+A10half 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3536932864
+A10half attempts 1120000000 estimate_s_at_5M 224.0 free 3536928768
+compile_s 0.0004146880000917008
+A10half wall_s 309.21389550000004 attempts/s 3622088.192993254
+A10 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3516956672
+A10 attempts 1120000000 estimate_s_at_5M 224.0 free 3516952576
+compile_s 0.00040088900004775496
+71010 20 625 m 0.212001
+71011 20 625 m 0.209579
+A10 wall_s 265.5028537520002 attempts/s 4218410.401894079
+A12half 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3496984576
+A12half attempts 1120000000 estimate_s_at_5M 224.0 free 3496980480
+compile_s 0.0007075499997881707
+A12half wall_s 274.4200729079994 attempts/s 4081334.0953213917
+A12 1120000000 estimated seconds 93.33333333333333 full bytes 61600000 free 3477008384
+A12 attempts 1120000000 estimate_s_at_5M 224.0 free 3477004288
+compile_s 0.0016015029996196972
+71013 20 635 m 0.143978
+71012 20 635 m 0.150251
+A12 wall_s 229.40237554299983 attempts/s 4882251.098529117
+A14 1120000000 estimated seconds 186.66666666666666 full bytes 30800000 free 3457040384
+A14 attempts 1120000000 estimate_s_at_5M 224.0 free 3457036288
+compile_s 0.000314666000122088
+71014 20 635 m 0.14012
+A14 wall_s 277.9932239129994 attempts/s 4028875.179887531
+A15 5760000 estimated seconds 0.48 full bytes 19800000 free 3437056000
+A15 attempts 5760000 estimate_s_at_5M 1.152 free 3437051904
+compile_s 0.0016876700010470813
+71015 4 635 m 0.447843
+71016 4 635 m 0.44938
+71017 4 635 m 0.448278
+A15 wall_s 2.3092898950017116 attempts/s 2494273.2449776432
+
+real	72m46.078s
+user	104m19.527s
+sys	10m36.022s
+exit 0
+
+$ run_octave reference7 EX05 (parallel, working files identified by digest)
+2deb6183a77b3de615f47f9566f33fcc20d9ee47c46a6ae1c6834968f19f0b43  simulations/M07_exchange/exchange7.m
+b226fa3ad29029390a2d3c54981898f05b71f71b49a196bcbc7c2fc5597aa28c  simulations/M07_exchange/reference7.m
+EX05 Octave L=4 attempts 5760000 estimated seconds 274.3 bytes 36000000
+seed 72000 T 635 sampling 723.8132 s
+seed 72001 T 635 sampling 705.3507 s
+seed 72002 T 635 sampling 776.9876 s
+
+real	36m51.997s
+user	24m14.192s
+sys	0m6.853s
+
+$ python simulations/M07_exchange/reduce7.py
+21 chains 13532160000 attempts
+
+real	0m16.595s
+user	0m13.752s
+sys	0m1.891s
+exit 0
+
+$ python simulations/M07_exchange/baseline7.py
+ L metric                                                               nodes  candidate  left  right  low  high     edge       status
+ 8     Cv 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        625 620.0    630  620   635 0.000000         PASS
+12     Cv                 575,600,605,610,615,620,625,630,635,640,645,650,675        615 610.0    620  605   615 0.000000         PASS
+12  chi_m                 575,600,605,610,615,620,625,630,635,640,645,650,675        635 630.0    640  615   635 0.000000         PASS
+16     Cv                                 575,600,615,620,625,630,635,650,675        620 615.0    625  615   625 0.000000         PASS
+16  chi_m                                 575,600,615,620,625,630,635,650,675        625 620.0    630  620   630 0.000000         PASS
+20     Cv                                                         615,625,635        615   NaN    625  615   615 0.987333 INCONCLUSIVE
+20  chi_m                                                         615,625,635        625 615.0    635  625   635 0.302667 INCONCLUSIVE
+ L   T  start metric     mean       se    ess_min  max_pair_z  start_z flags       status
+16 630     fm      m 0.205143 0.002355 172.792475    0.489829 0.174720   NaN         PASS
+16 630     fm     m2 0.045944 0.000916 177.965114    0.663447 0.150948   NaN         PASS
+16 630     fm     m4 0.002726 0.000088 213.017351    0.905657 0.084110   NaN         PASS
+16 630     fm  chi_m 0.291253 0.007919 172.792475    1.183024 0.289920   NaN         PASS
+16 630     fm     Qm 1.291539 0.012260 177.965114    0.589807 0.378072   NaN         PASS
+16 630 random      m 0.205761 0.002640 242.435215    1.987267 0.174720   NaN         PASS
+16 630 random     m2 0.046153 0.001039 261.452552    1.973983 0.150948   NaN         PASS
+16 630 random     m4 0.002737 0.000098 301.919240    1.815646 0.084110   NaN         PASS
+16 630 random  chi_m 0.287871 0.008569 242.435215    0.582658 0.289920   NaN         PASS
+16 630 random     Qm 1.285045 0.012032 261.452552    1.855559 0.378072   NaN         PASS
+20 615     fm      m 0.281238 0.002158 117.362521    0.911487      NaN   NaN         PASS
+20 615     fm     m2 0.081113 0.001128 116.725663    0.813291      NaN   NaN         PASS
+20 615     fm     m4 0.007139 0.000171 146.057140    0.683572      NaN   NaN         PASS
+20 615     fm  chi_m 0.304554 0.026153 116.725663    1.631348      NaN drift INCONCLUSIVE
+20 615     fm     Qm 1.085096 0.005599 116.725663    1.329058      NaN   NaN         PASS
+20 625     fm      m 0.210582 0.001704 189.771948    0.606955      NaN   NaN         PASS
+20 625     fm     m2 0.047084 0.000668 201.642755    0.522058      NaN   NaN         PASS
+20 625     fm     m4 0.002663 0.000063 226.865481    0.612688      NaN   NaN         PASS
+20 625     fm  chi_m 0.406862 0.025754 189.771948    2.031594      NaN   NaN         PASS
+20 625     fm     Qm 1.201440 0.011900 201.642755    1.711572      NaN   NaN         PASS
+20 635     fm      m 0.144783 0.002952 206.850442    2.350208      NaN   NaN         PASS
+20 635     fm     m2 0.023641 0.000884 212.240408    2.521224      NaN   NaN         PASS
+20 635     fm     m4 0.000791 0.000051 253.952072    2.636587      NaN   NaN         PASS
+20 635     fm  chi_m 0.391602 0.013757 206.850442    0.952450      NaN   NaN         PASS
+20 635     fm     Qm 1.415175 0.018803 212.240408    1.505002      NaN   NaN         PASS
+
+real	0m4.354s
+user	0m3.946s
+sys	0m0.375s
+exit 0
+
+$ python simulations/M07_exchange/models7.py
+PASS parent {'dataset': 'nieves2017_tau_mnal', 'DOI': '10.1103/PhysRevB.96.224411', 'hashes': ['c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717', '2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79'], 'J': [34.749, 20.926, 15.089, -7.456, 5.225], 'kB': 0.08617333262, 'ku': 0.2484120611635383, 'Ms': 807776.9511087573, 'mu0': 1.25663706127e-06} cumulative meV [138.996 180.848 241.204 181.556 223.356]
+model     sumJ         FM          A         C         G      gap  minima
+ EX01 138.9960  -69.74641  -69.74641  69.24959  69.24959   0.0000 000|001
+ EX02 180.8480  -90.67241  -48.82041  48.32359  90.17559  41.8520     000
+ EX03 241.2040 -120.85041  -78.99841  18.14559  59.99759  41.8520     000
+ EX04 181.5560  -91.02641 -108.82241 -11.67841  89.82159 -17.7960     001
+ EX05 223.3560 -111.92641  -87.92241 -32.57841 110.72159  24.0040     000
+ J4lo 229.3208 -114.90881  -84.94001 -29.59601 107.73919  29.9688     000
+ J4hi 217.3912 -108.94401  -90.90481 -35.56081 113.70399  18.0392     000
+ J5lo 219.1760 -109.83641  -90.01241 -30.48841 108.63159  19.8240     000
+ J5hi 227.5360 -114.01641  -85.83241 -34.66841 112.81159  28.1840     000
+ J1lo 209.4564 -104.97661  -80.97261 -39.52821 103.77179  24.0040     000
+ J1hi 237.2556 -118.87621  -94.87221 -25.62861 117.67139  24.0040     000
+ J2lo 219.1708 -109.83381  -90.01501 -30.48581 108.62899  19.8188     000
+ J2hi 227.5412 -114.01901  -85.82981 -34.67101 112.81419  28.1892     000
+ J3lo 217.3204 -108.90861  -84.90461 -29.56061 113.73939  24.0040     000
+ J3hi 229.3916 -114.94421  -90.94021 -35.59621 107.70379  24.0040     000
+  B05 202.4560 -101.47641  -98.37241 -22.12841 100.27159   3.1040     000
+ A125 208.4440 -104.47041  -95.37841 -40.03441 118.17759   9.0920     000
+ A150 193.5320  -97.01441 -102.83441 -47.49041 125.63359  -5.8200     001
+thresholds 1.4024275751072959 0.42574162679425853
+
+real	0m3.500s
+user	0m2.822s
+sys	0m0.672s
+exit 0
+
+$ python simulations/M07_exchange/test7.py
+PASS EX01 320000 replayed proposals, layer index, resume, peak gates
+
+real	0m6.419s
+user	0m5.554s
+sys	0m0.698s
+exit 0
+
+$ python simulations/M07_exchange/design7.py cut 4800000
+cut attempts 1084224000 forecast_s 225.88 bytes 640800000 free 3426762752
+compile_s 6.70226912599901
+cut wall 503.53459205200124 rate 2153226.445836773
+
+real	8m34.047s
+user	9m14.499s
+sys	1m49.314s
+exit 0
+
+$ run_octave addpath('simulations/M07_exchange'); reference7('EX04')
+EX04 Octave L=4 attempts 1344000 estimated seconds 64.0 bytes 8400000
+seed 72010 T 550 sampling 168.4614 s
+seed 72011 T 550 sampling 169.8990 s
+seed 72012 T 550 sampling 165.4087 s
+
+real	8m25.831s
+user	5m22.373s
+sys	0m7.359s
+exit 0
+
+$ python simulations/M07_exchange/preview7.py cut
+model   T      m      A      u    chi
+ EX01 400 0.1211 0.1247 0.3539 0.0274
+ EX02 500 0.3642 0.0477 0.3642 0.0690
+ EX03 700 0.3469 0.0565 0.3469 0.0587
+ EX04 600 0.0785 0.3068 0.3068 0.0767
+ EX05 600 0.4070 0.0677 0.4070 0.0715
+T        200    300    400    500    550    600    650    700    800
+model
+EX01   0.007  0.024  0.027  0.014  0.012  0.009  0.007  0.006  0.005
+EX02   0.003  0.005  0.012  0.069  0.057  0.031  0.020  0.014  0.008
+EX03   0.001  0.002  0.004  0.007  0.009  0.014  0.026  0.059  0.031
+EX04   0.005  0.008  0.017  0.029  0.065  0.077  0.054  0.030  0.014
+EX05   0.003  0.004  0.009  0.019  0.024  0.072  0.066  0.039  0.017
+
+real	0m6.900s
+user	0m5.494s
+sys	0m0.964s
+exit 0
+
+$ python simulations/M07_exchange/design7.py refine 2150000
+refine attempts 322560000 forecast_s 150.0279069767442 bytes 189000000 free 3164700672
+compile_s 2.5709562359988922
+refine wall 67.08021753199864 rate 4808571.1684839465
+
+real	1m14.568s
+user	1m59.913s
+sys	0m17.502s
+exit 0
+
+$ python simulations/M07_exchange/design7.py j45 2150000
+j45 attempts 714240000 forecast_s 332.2046511627907 bytes 418500000 free 3085225984
+compile_s 2.7601858119996905
+j45 wall 155.35748250100005 rate 4597396.84566144
+
+real	2m42.465s
+user	4m1.278s
+sys	1m2.521s
+exit 0
+
+$ python simulations/M07_exchange/design7.py j123 2150000
+j123 attempts 967680000 forecast_s 450.0837209302326 bytes 567000000 free 2935083008
+compile_s 2.191119737999543
+j123 wall 161.5814014259995 rate 5988808.064913181
+
+real	2m47.319s
+user	4m12.949s
+sys	1m6.307s
+exit 0
+
+$ python simulations/M07_exchange/preview7.py j45 j123
+model   T      m      A      u    chi
+ EX05 625 0.3333 0.0701 0.3333 0.0742
+ J1hi 650 0.3537 0.0703 0.3537 0.0732
+ J1lo 600 0.3068 0.0695 0.3068 0.0705
+ J2hi 625 0.3858 0.0646 0.3858 0.0652
+ J2lo 600 0.3449 0.0750 0.3449 0.0819
+ J3hi 650 0.3021 0.0722 0.3021 0.0772
+ J3lo 600 0.3543 0.0684 0.3543 0.0733
+ J4hi 575 0.3688 0.0760 0.3688 0.0891
+ J4lo 675 0.2840 0.0654 0.2840 0.0625
+ J5hi 650 0.3218 0.0657 0.3218 0.0733
+ J5lo 575 0.4015 0.0729 0.4015 0.0787
+T        550    575    600    625    650    675    700
+model
+EX05     NaN  0.042    NaN  0.074    NaN  0.055    NaN
+J1hi   0.020  0.031  0.037  0.059  0.073  0.070  0.056
+J1lo   0.043  0.062  0.070  0.065  0.049  0.037  0.029
+J2hi   0.021  0.027  0.039  0.065  0.065  0.057  0.048
+J2lo   0.048  0.076  0.082  0.076  0.057  0.042  0.036
+J3hi   0.026  0.031  0.048  0.059  0.077  0.065  0.050
+J3lo   0.039  0.055  0.073  0.069  0.061  0.042  0.033
+J4hi   0.066  0.089  0.087  0.061  0.053  0.040  0.030
+J4lo   0.017  0.020  0.033  0.045  0.062  0.062  0.053
+J5hi   0.021  0.023  0.038  0.057  0.073  0.062  0.050
+J5lo   0.056  0.079  0.076  0.074  0.054  0.044  0.033
+
+real	0m9.047s
+user	0m7.813s
+sys	0m0.887s
+exit 0
+
+$ python simulations/M07_exchange/design7.py competition 2150000
+competition attempts 969024000 forecast_s 450.7088372093023 bytes 573300000 free 2731663360
+compile_s 2.911336040000606
+competition wall 383.73725110300074 rate 2525227.8667621445
+
+real	6m33.510s
+user	6m39.488s
+sys	1m56.357s
+exit 0
+
+$ python simulations/M07_exchange/preview7.py competition
+model   T      m      A      u    chi
+ A125 500 0.3892 0.0983 0.3892 0.1254
+ A150 400 0.1104 0.5174 0.5174 0.1749
+  B05 300 0.5649 0.1285 0.5649 0.2938
+T        200    300    400    450    500    550    600    650    700
+model
+A125   0.014  0.050  0.063  0.067  0.125  0.091  0.057  0.030  0.020
+A150   0.024  0.106  0.175  0.150  0.129  0.069  0.039  0.026  0.018
+B05    0.055  0.294  0.207  0.157  0.101  0.057  0.036  0.024  0.017
+
+real	0m5.961s
+user	0m4.973s
+sys	0m0.796s
+exit 0
+
+$ run_octave addpath('simulations/M07_exchange'); reference7('B05')
+B05 Octave L=4 attempts 1344000 estimated seconds 64.0 bytes 8400000
+seed 72020 T 500 sampling 131.5666 s
+seed 72021 T 500 sampling 163.8552 s
+seed 72022 T 500 sampling 111.4499 s
+
+real	6m48.308s
+user	4m34.008s
+sys	0m4.513s
+exit 0
+
+$ python simulations/M07_exchange/reduce7.py
+561 chains 17592576000 attempts
+
+real	0m58.176s
+user	0m51.320s
+sys	0m3.780s
+exit 0
+
+$ python simulations/M07_exchange/summary7.py
+model    grid    metric  candidate  low  high     edge       status
+ A125     all     chi_m        500  400   500 0.000000 INCONCLUSIVE
+ A150     all     chi_A        400  300   450 0.000000 INCONCLUSIVE
+  B05     all     chi_m        300  300   400 0.000000 INCONCLUSIVE
+ EX01     all chi_layer        375  325   375 0.000000         PASS
+ EX02     all     chi_m        525  500   525 0.000000         PASS
+ EX03     all     chi_m        725  700   725 0.000000 INCONCLUSIVE
+ EX04     all     chi_A        600  550   625 0.000000 INCONCLUSIVE
+ EX05     all     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ EX05 matched     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ J1hi     all     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1hi matched     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1lo     all     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J1lo matched     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J2hi     all     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2hi matched     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2lo     all     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J2lo matched     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J3hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3lo     all     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J3lo matched     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J4hi     all     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4hi matched     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4lo     all     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J4lo matched     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J5hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5lo     all     chi_m        575  575   625 0.013333 INCONCLUSIVE
+ J5lo matched     chi_m        575  575   625 0.013333 INCONCLUSIVE
+
+real	0m6.753s
+user	0m6.406s
+sys	0m0.320s
+exit 0
+
+$ python simulations/M07_exchange/design7.py long4 4600000
+long4 attempts 1290240000 forecast_s 280.4869565217391 bytes 756000000 free 2510094336
+compile_s 2.1404140639988327
+long4 wall 165.65405126399855 rate 7788762.1229605675
+
+real	2m51.153s
+user	5m25.915s
+sys	0m7.174s
+exit 0
+
+$ python simulations/M07_exchange/design7.py long5 4600000
+long5 attempts 1075200000 forecast_s 233.7391304347826 bytes 630000000 free 2239471616
+compile_s 1.8658066510015487
+long5 wall 134.05290261700065 rate 8020714.054002458
+
+real	2m19.203s
+user	4m24.977s
+sys	0m6.342s
+exit 0
+
+$ python simulations/M07_exchange/reduce7.py
+627 chains 19958016000 attempts
+
+real	1m28.943s
+user	1m19.620s
+sys	0m6.401s
+exit 0
+
+$ python simulations/M07_exchange/follow7.py
+      metric                        nodes  candidate  left  right  low  high      edge status  long_bracket  order_supported  usable
+model
+EX05   chi_m  550,575,600,625,650,675,700        625   600    650  625   625  0.000000   PASS          True             True    True
+EX04   chi_A  550,575,600,625,650,675,700        600   575    625  575   600  0.010667   PASS          True             True    True
+J4lo   chi_m  550,575,600,625,650,675,700        650   625    675  650   675  0.000000   PASS          True             True    True
+J4hi   chi_m  550,575,600,625,650,675,700        600   575    625  575   600  0.000000   PASS          True             True    True
+J5lo   chi_m  550,575,600,625,650,675,700        600   575    625  600   600  0.000000   PASS          True             True    True
+J5hi   chi_m  550,575,600,625,650,675,700        650   625    675  650   650  0.000000   PASS          True             True    True
+             status    S  low  high
+shell
+1      INCONCLUSIVE  NaN  NaN   NaN
+2      INCONCLUSIVE  NaN  NaN   NaN
+3      INCONCLUSIVE  NaN  NaN   NaN
+4              PASS -0.4 -0.8  -0.4
+5              PASS  0.4  0.4   0.4
+
+real	0m4.696s
+user	0m3.703s
+sys	0m0.974s
+exit 0
+
+$ python simulations/M07_exchange/plots7.py
+
+real	0m13.953s
+user	0m13.094s
+sys	0m0.834s
+exit 0
+
+$ python simulations/M07_exchange/archive7.py
+             attempts      seconds
+backend
+Numba    1.994957e+10  5929.741430
+Octave   8.448000e+06  3116.792134
+PASS chain, block and attempt accounting 627
+PASS ZIP members 6060 1671753072 d96d32bca388d08d1abba4a7be1c355b8da75397da44b7e37556ff1a2c4158c5
+
+real	0m25.724s
+user	0m19.366s
+sys	0m5.449s
+exit 0
+
+$ bash -c cd results/M07 && sha256sum -c SHA256SUMS
+M07_raw.zip: OK
+
+real	0m1.521s
+user	0m1.342s
+sys	0m0.176s
+exit 0
+
+$ python simulations/M07_exchange/baseline7.py
+ L metric                                                               nodes  candidate  left  right  low  high     edge       status
+ 8     Cv 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        625 620.0    630  620   635 0.000000         PASS
+12     Cv                 575,600,605,610,615,620,625,630,635,640,645,650,675        615 610.0    620  605   615 0.000000         PASS
+12  chi_m                 575,600,605,610,615,620,625,630,635,640,645,650,675        635 630.0    640  615   635 0.000000         PASS
+16     Cv                                 575,600,615,620,625,630,635,650,675        620 615.0    625  615   625 0.000000         PASS
+16  chi_m                                 575,600,615,620,625,630,635,650,675        625 620.0    630  620   630 0.000000         PASS
+20     Cv                                                         615,625,635        615   NaN    625  615   615 0.987333 INCONCLUSIVE
+20  chi_m                                                         615,625,635        625 615.0    635  625   635 0.302667 INCONCLUSIVE
+ L   T  start metric     mean       se    ess_min  max_pair_z  start_z flags       status
+16 630     fm      m 0.205143 0.002355 172.792475    0.489829 0.174720   NaN         PASS
+16 630     fm     m2 0.045944 0.000916 177.965114    0.663447 0.150948   NaN         PASS
+16 630     fm     m4 0.002726 0.000088 213.017351    0.905657 0.084110   NaN         PASS
+16 630     fm  chi_m 0.291253 0.007919 172.792475    1.183024 0.289920   NaN         PASS
+16 630     fm     Qm 1.291539 0.012260 177.965114    0.589807 0.378072   NaN         PASS
+16 630 random      m 0.205761 0.002640 242.435215    1.987267 0.174720   NaN         PASS
+16 630 random     m2 0.046153 0.001039 261.452552    1.973983 0.150948   NaN         PASS
+16 630 random     m4 0.002737 0.000098 301.919240    1.815646 0.084110   NaN         PASS
+16 630 random  chi_m 0.287871 0.008569 242.435215    0.582658 0.289920   NaN         PASS
+16 630 random     Qm 1.285045 0.012032 261.452552    1.855559 0.378072   NaN         PASS
+20 615     fm      m 0.281238 0.002158 117.362521    0.911487      NaN   NaN         PASS
+20 615     fm     m2 0.081113 0.001128 116.725663    0.813291      NaN   NaN         PASS
+20 615     fm     m4 0.007139 0.000171 146.057140    0.683572      NaN   NaN         PASS
+20 615     fm  chi_m 0.304554 0.026153 116.725663    1.631348      NaN drift INCONCLUSIVE
+20 615     fm     Qm 1.085096 0.005599 116.725663    1.329058      NaN   NaN         PASS
+20 625     fm      m 0.210582 0.001704 189.771948    0.606955      NaN   NaN         PASS
+20 625     fm     m2 0.047084 0.000668 201.642755    0.522058      NaN   NaN         PASS
+20 625     fm     m4 0.002663 0.000063 226.865481    0.612688      NaN   NaN         PASS
+20 625     fm  chi_m 0.406862 0.025754 189.771948    2.031594      NaN   NaN         PASS
+20 625     fm     Qm 1.201440 0.011900 201.642755    1.711572      NaN   NaN         PASS
+20 635     fm      m 0.144783 0.002952 206.850442    2.350208      NaN   NaN         PASS
+20 635     fm     m2 0.023641 0.000884 212.240408    2.521224      NaN   NaN         PASS
+20 635     fm     m4 0.000791 0.000051 253.952072    2.636587      NaN   NaN         PASS
+20 635     fm  chi_m 0.391602 0.013757 206.850442    0.952450      NaN   NaN         PASS
+20 635     fm     Qm 1.415175 0.018803 212.240408    1.505002      NaN   NaN         PASS
+
+real	0m4.514s
+user	0m3.419s
+sys	0m0.924s
+exit 0
+
+$ python simulations/M07_exchange/summary7.py
+model    grid    metric  candidate  low  high     edge       status
+ A125     all     chi_m        500  400   500 0.000000 INCONCLUSIVE
+ A150     all     chi_A        400  300   450 0.000000 INCONCLUSIVE
+  B05     all     chi_m        300  300   400 0.000000 INCONCLUSIVE
+ EX01     all chi_layer        375  325   375 0.000000         PASS
+ EX02     all     chi_m        525  500   525 0.000000         PASS
+ EX03     all     chi_m        725  700   725 0.000000 INCONCLUSIVE
+ EX04     all     chi_A        600  550   625 0.000000 INCONCLUSIVE
+ EX05     all     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ EX05 matched     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ J1hi     all     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1hi matched     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1lo     all     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J1lo matched     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J2hi     all     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2hi matched     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2lo     all     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J2lo matched     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J3hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3lo     all     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J3lo matched     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J4hi     all     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4hi matched     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4lo     all     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J4lo matched     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J5hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5lo     all     chi_m        575  575   625 0.013333 INCONCLUSIVE
+ J5lo matched     chi_m        575  575   625 0.013333 INCONCLUSIVE
+
+real	0m4.839s
+user	0m4.221s
+sys	0m0.598s
+exit 0
+
+$ python simulations/M07_exchange/follow7.py
+      metric                        nodes  candidate  left  right  low  high      edge status  long_bracket  order_supported  usable
+model
+EX05   chi_m  550,575,600,625,650,675,700        625   600    650  625   625  0.000000   PASS          True             True    True
+EX04   chi_A  550,575,600,625,650,675,700        600   575    625  575   600  0.010667   PASS          True             True    True
+J4lo   chi_m  550,575,600,625,650,675,700        650   625    675  650   675  0.000000   PASS          True             True    True
+J4hi   chi_m  550,575,600,625,650,675,700        600   575    625  575   600  0.000000   PASS          True             True    True
+J5lo   chi_m  550,575,600,625,650,675,700        600   575    625  600   600  0.000000   PASS          True             True    True
+J5hi   chi_m  550,575,600,625,650,675,700        650   625    675  650   650  0.000000   PASS          True             True    True
+             status    S  low  high
+shell
+1      INCONCLUSIVE  NaN  NaN   NaN
+2      INCONCLUSIVE  NaN  NaN   NaN
+3      INCONCLUSIVE  NaN  NaN   NaN
+4              PASS -0.4 -0.8  -0.4
+5              PASS  0.4  0.4   0.4
+
+real	0m2.915s
+user	0m2.693s
+sys	0m0.196s
+exit 0
+
+$ python simulations/M07_exchange/plots7.py
+
+real	0m12.495s
+user	0m11.900s
+sys	0m0.553s
+exit 0
+
+$ sha256sum -c /tmp/rebuild7.sha
+results/M07/figures/fig01.png: OK
+results/M07/figures/fig01.svg: OK
+results/M07/figures/fig02.png: OK
+results/M07/figures/fig02.svg: OK
+results/M07/figures/fig03.png: OK
+results/M07/figures/fig03.svg: OK
+results/M07/figures/fig04.png: OK
+results/M07/figures/fig04.svg: OK
+results/M07/figures/fig05.png: OK
+results/M07/figures/fig05.svg: OK
+results/M07/figures/fig06.png: OK
+results/M07/figures/fig06.svg: OK
+results/M07/figures/fig07.png: OK
+results/M07/figures/fig07.svg: OK
+results/M07/figures/fig08.png: OK
+results/M07/figures/fig08.svg: OK
+results/M07/figures/fig09.png: OK
+results/M07/figures/fig09.svg: OK
+results/M07/figures/fig10.png: OK
+results/M07/figures/fig10.svg: OK
+results/M07/figures/fig11.png: OK
+results/M07/figures/fig11.svg: OK
+results/M07/figures/fig12.png: OK
+results/M07/figures/fig12.svg: OK
+results/M07/figures/fig13.png: OK
+results/M07/figures/fig13.svg: OK
+results/M07/figures/fig14.png: OK
+results/M07/figures/fig14.svg: OK
+results/M07/figures/fig15.png: OK
+results/M07/figures/fig15.svg: OK
+results/M07/baseline_completion/confirm.csv: FAILED
+results/M07/baseline_completion/crossings.csv: OK
+results/M07/baseline_completion/grid.csv: FAILED
+results/M07/baseline_completion/peaks.csv: OK
+results/M07/sensitivity/confirmation.csv: OK
+results/M07/sensitivity/confirmation_deltas.csv: OK
+results/M07/sensitivity/contrasts.csv: OK
+results/M07/sensitivity/final_response.csv: OK
+results/M07/sensitivity/final_shifts.csv: OK
+results/M07/sensitivity/response.csv: OK
+results/M07/sensitivity/shifts.csv: OK
+results/M07/sensitivity/updated.csv: OK
+results/M07/exchange_cutoff/energy.csv: OK
+results/M07/exchange_cutoff/peaks.csv: OK
+results/M07/exchange_cutoff/scan.csv: FAILED
+results/M07/competing_exchange/map.csv: OK
+results/M07/competing_exchange/scan.csv: FAILED
+sha256sum: WARNING: 4 computed checksums did NOT match
+
+real	0m0.013s
+user	0m0.008s
+sys	0m0.005s
+
+Interim versus full rerun comparison above used pre-expansion CSVs. Four tables differed only in low/high. M06 joint.analyze uses a seeded stream per model in group order. Newly inserted groups consume draws. Means, SEs, flags, peak tables, crossing estimates and all 30 images unchanged. Use full 627-chain inputs for reproducibility. Rechecking complete snapshot below.
+
+$ python simulations/M07_exchange/baseline7.py
+ L metric                                                               nodes  candidate  left  right  low  high     edge       status
+ 8     Cv 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m 575,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,675        625 620.0    630  620   635 0.000000         PASS
+12     Cv                 575,600,605,610,615,620,625,630,635,640,645,650,675        615 610.0    620  605   615 0.000000         PASS
+12  chi_m                 575,600,605,610,615,620,625,630,635,640,645,650,675        635 630.0    640  615   635 0.000000         PASS
+16     Cv                                 575,600,615,620,625,630,635,650,675        620 615.0    625  615   625 0.000000         PASS
+16  chi_m                                 575,600,615,620,625,630,635,650,675        625 620.0    630  620   630 0.000000         PASS
+20     Cv                                                         615,625,635        615   NaN    625  615   615 0.987333 INCONCLUSIVE
+20  chi_m                                                         615,625,635        625 615.0    635  625   635 0.302667 INCONCLUSIVE
+ L   T  start metric     mean       se    ess_min  max_pair_z  start_z flags       status
+16 630     fm      m 0.205143 0.002355 172.792475    0.489829 0.174720   NaN         PASS
+16 630     fm     m2 0.045944 0.000916 177.965114    0.663447 0.150948   NaN         PASS
+16 630     fm     m4 0.002726 0.000088 213.017351    0.905657 0.084110   NaN         PASS
+16 630     fm  chi_m 0.291253 0.007919 172.792475    1.183024 0.289920   NaN         PASS
+16 630     fm     Qm 1.291539 0.012260 177.965114    0.589807 0.378072   NaN         PASS
+16 630 random      m 0.205761 0.002640 242.435215    1.987267 0.174720   NaN         PASS
+16 630 random     m2 0.046153 0.001039 261.452552    1.973983 0.150948   NaN         PASS
+16 630 random     m4 0.002737 0.000098 301.919240    1.815646 0.084110   NaN         PASS
+16 630 random  chi_m 0.287871 0.008569 242.435215    0.582658 0.289920   NaN         PASS
+16 630 random     Qm 1.285045 0.012032 261.452552    1.855559 0.378072   NaN         PASS
+20 615     fm      m 0.281238 0.002158 117.362521    0.911487      NaN   NaN         PASS
+20 615     fm     m2 0.081113 0.001128 116.725663    0.813291      NaN   NaN         PASS
+20 615     fm     m4 0.007139 0.000171 146.057140    0.683572      NaN   NaN         PASS
+20 615     fm  chi_m 0.304554 0.026153 116.725663    1.631348      NaN drift INCONCLUSIVE
+20 615     fm     Qm 1.085096 0.005599 116.725663    1.329058      NaN   NaN         PASS
+20 625     fm      m 0.210582 0.001704 189.771948    0.606955      NaN   NaN         PASS
+20 625     fm     m2 0.047084 0.000668 201.642755    0.522058      NaN   NaN         PASS
+20 625     fm     m4 0.002663 0.000063 226.865481    0.612688      NaN   NaN         PASS
+20 625     fm  chi_m 0.406862 0.025754 189.771948    2.031594      NaN   NaN         PASS
+20 625     fm     Qm 1.201440 0.011900 201.642755    1.711572      NaN   NaN         PASS
+20 635     fm      m 0.144783 0.002952 206.850442    2.350208      NaN   NaN         PASS
+20 635     fm     m2 0.023641 0.000884 212.240408    2.521224      NaN   NaN         PASS
+20 635     fm     m4 0.000791 0.000051 253.952072    2.636587      NaN   NaN         PASS
+20 635     fm  chi_m 0.391602 0.013757 206.850442    0.952450      NaN   NaN         PASS
+20 635     fm     Qm 1.415175 0.018803 212.240408    1.505002      NaN   NaN         PASS
+
+real	0m5.572s
+user	0m4.452s
+sys	0m1.028s
+exit 0
+
+$ python simulations/M07_exchange/summary7.py
+model    grid    metric  candidate  low  high     edge       status
+ A125     all     chi_m        500  400   500 0.000000 INCONCLUSIVE
+ A150     all     chi_A        400  300   450 0.000000 INCONCLUSIVE
+  B05     all     chi_m        300  300   400 0.000000 INCONCLUSIVE
+ EX01     all chi_layer        375  325   375 0.000000         PASS
+ EX02     all     chi_m        525  500   525 0.000000         PASS
+ EX03     all     chi_m        725  700   725 0.000000 INCONCLUSIVE
+ EX04     all     chi_A        600  550   625 0.000000 INCONCLUSIVE
+ EX05     all     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ EX05 matched     chi_m        625  600   625 0.000000 INCONCLUSIVE
+ J1hi     all     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1hi matched     chi_m        650  625   675 0.000000 INCONCLUSIVE
+ J1lo     all     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J1lo matched     chi_m        600  575   625 0.000000 INCONCLUSIVE
+ J2hi     all     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2hi matched     chi_m        625  625   650 0.000000 INCONCLUSIVE
+ J2lo     all     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J2lo matched     chi_m        600  575   625 0.001333 INCONCLUSIVE
+ J3hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J3lo     all     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J3lo matched     chi_m        600  600   625 0.000000 INCONCLUSIVE
+ J4hi     all     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4hi matched     chi_m        575  550   600 0.033333 INCONCLUSIVE
+ J4lo     all     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J4lo matched     chi_m        675  650   675 0.001333 INCONCLUSIVE
+ J5hi     all     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5hi matched     chi_m        650  650   650 0.000000 INCONCLUSIVE
+ J5lo     all     chi_m        575  575   625 0.013333 INCONCLUSIVE
+ J5lo matched     chi_m        575  575   625 0.013333 INCONCLUSIVE
+
+real	0m5.935s
+user	0m5.460s
+sys	0m0.371s
+exit 0
+
+$ python simulations/M07_exchange/follow7.py
+      metric                        nodes  candidate  left  right  low  high      edge status  long_bracket  order_supported  usable
+model
+EX05   chi_m  550,575,600,625,650,675,700        625   600    650  625   625  0.000000   PASS          True             True    True
+EX04   chi_A  550,575,600,625,650,675,700        600   575    625  575   600  0.010667   PASS          True             True    True
+J4lo   chi_m  550,575,600,625,650,675,700        650   625    675  650   675  0.000000   PASS          True             True    True
+J4hi   chi_m  550,575,600,625,650,675,700        600   575    625  575   600  0.000000   PASS          True             True    True
+J5lo   chi_m  550,575,600,625,650,675,700        600   575    625  600   600  0.000000   PASS          True             True    True
+J5hi   chi_m  550,575,600,625,650,675,700        650   625    675  650   650  0.000000   PASS          True             True    True
+             status    S  low  high
+shell
+1      INCONCLUSIVE  NaN  NaN   NaN
+2      INCONCLUSIVE  NaN  NaN   NaN
+3      INCONCLUSIVE  NaN  NaN   NaN
+4              PASS -0.4 -0.8  -0.4
+5              PASS  0.4  0.4   0.4
+
+real	0m3.711s
+user	0m3.399s
+sys	0m0.296s
+exit 0
+
+$ python simulations/M07_exchange/plots7.py
+
+real	0m11.888s
+user	0m10.993s
+sys	0m0.864s
+exit 0
+
+$ sha256sum -c /tmp/final7.sha
+results/M07/figures/fig01.png: OK
+results/M07/figures/fig01.svg: OK
+results/M07/figures/fig02.png: OK
+results/M07/figures/fig02.svg: OK
+results/M07/figures/fig03.png: OK
+results/M07/figures/fig03.svg: OK
+results/M07/figures/fig04.png: OK
+results/M07/figures/fig04.svg: OK
+results/M07/figures/fig05.png: OK
+results/M07/figures/fig05.svg: OK
+results/M07/figures/fig06.png: OK
+results/M07/figures/fig06.svg: OK
+results/M07/figures/fig07.png: OK
+results/M07/figures/fig07.svg: OK
+results/M07/figures/fig08.png: OK
+results/M07/figures/fig08.svg: OK
+results/M07/figures/fig09.png: OK
+results/M07/figures/fig09.svg: OK
+results/M07/figures/fig10.png: OK
+results/M07/figures/fig10.svg: OK
+results/M07/figures/fig11.png: OK
+results/M07/figures/fig11.svg: OK
+results/M07/figures/fig12.png: OK
+results/M07/figures/fig12.svg: OK
+results/M07/figures/fig13.png: OK
+results/M07/figures/fig13.svg: OK
+results/M07/figures/fig14.png: OK
+results/M07/figures/fig14.svg: OK
+results/M07/figures/fig15.png: OK
+results/M07/figures/fig15.svg: OK
+results/M07/baseline_completion/confirm.csv: OK
+results/M07/baseline_completion/crossings.csv: OK
+results/M07/baseline_completion/grid.csv: OK
+results/M07/baseline_completion/peaks.csv: OK
+results/M07/sensitivity/confirmation.csv: OK
+results/M07/sensitivity/confirmation_deltas.csv: OK
+results/M07/sensitivity/contrasts.csv: OK
+results/M07/sensitivity/final_response.csv: OK
+results/M07/sensitivity/final_shifts.csv: OK
+results/M07/sensitivity/response.csv: OK
+results/M07/sensitivity/shifts.csv: OK
+results/M07/sensitivity/updated.csv: OK
+results/M07/exchange_cutoff/energy.csv: OK
+results/M07/exchange_cutoff/peaks.csv: OK
+results/M07/exchange_cutoff/scan.csv: OK
+results/M07/competing_exchange/map.csv: OK
+results/M07/competing_exchange/scan.csv: OK
+
+real	0m0.014s
+user	0m0.014s
+sys	0m0.000s
+exit 0
+
+$ git diff --exit-code origin/main -- data python matlab results/M02 results/M03 results/M04 results/M05 results/M06
+
+real	0m0.006s
+user	0m0.000s
+sys	0m0.006s
+exit 0
