@@ -1,17 +1,108 @@
-dataset_id,composition,property,value,unit,reference_type,source_location,carbon_at_pct,temperature_K,applied_field_T,provenance_type,DOI_or_article_id,verification_status
-nieves2017_tau_mnal,Mn50Al50,Curie temperature,660,K,theoretical_ASD,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
-nieves2017_tau_mnal,Mn50Al50,Curie temperature,653,K,experimental_cited,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
-nieves2017_tau_mnal,Mn50Al50,Saturation magnetic polarization,1.02,T,theoretical_reported,Section II.A (p. 224411-2),NA,0,NA,A,10.1103/PhysRevB.96.224411,verified
-nieves2017_tau_mnal,Mn50Al50,Published ASD lattice dimensions,40 x 40 x 40,spins per axis,theoretical_ASD,Section III (p. 224411-5),NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified
-javaid2025_tc,Mn100Al100,Curie temperature,600,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
-javaid2025_tc,Mn104Al96,Curie temperature,630,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
-javaid2025_tc,Mn104Al96C2,Curie temperature,610,K,theoretical_Monte_Carlo,Table 1,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,unverified
-choi2023_exchange,MnAl,Aggregate exchange J0,4.88,mRy,theoretical_aggregate,Table IV,NA,NA,NA,A,S0304885323011630,unverified
-choi2023_exchange,MnAl,Curie temperature,685,K,published_reference,Table IV,NA,NA,NA,A,S0304885323011630,unverified
-kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,685,K,theoretical_mean_field,Table 3,0,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
-kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,642,K,theoretical_mean_field,Table 3,0.78,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
-kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,614,K,theoretical_mean_field,Table 3,1.54,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
-kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,590,K,theoretical_mean_field,Table 3,2.33,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
-kim2022_tc,(Mn0.5Al0.5)100-xCx,Curie temperature,572,K,theoretical_mean_field,Table 3,3.03,NA,NA,A,10.1016/j.jallcom.2022.165773,unverified
-pasko2013_temperatures,Mn54Al44C2,Ferromagnetic-side Curie temperature,592,K,experimental,Figures 4 and 5,NA,NA,1.4,A,10.1051/epjconf/20134006008,unverified
-pasko2013_temperatures,Mn54Al44C2,Paramagnetic Curie-Weiss temperature,610,K,experimental,Figures 4 and 5,NA,NA,1.4,A,10.1051/epjconf/20134006008,unverified
+dataset_id,composition,property,value,unit,reference_type,source_location,carbon_at_pct,temperature_K,applied_field_T,provenance_type,DOI_or_article_id,verification_status,page,source,standardized_value,standardized_unit,limitations
+nieves2017_tau_mnal,Mn50Al50,J1,34.749,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,34.749,meV,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,z1,4,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,4,neighbors,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,J2,20.926,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,20.926,meV,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,z2,2,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2,neighbors,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,J3,15.089,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,15.089,meV,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,z3,4,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,4,neighbors,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,J4,-7.456,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,-7.456,meV,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,z4,8,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,8,neighbors,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,J5,5.225,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,5.225,meV,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,z5,8,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,8,neighbors,Mn lattice; do not rescale by moment
+nieves2017_tau_mnal,Mn50Al50,a,2.755,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.755,Å,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,b,2.755,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.755,Å,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,c,3.473,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,3.473,Å,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,Mn site,2.352,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.352,μB,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,Al site,-0.056,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,-0.056,μB,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,effective Mn,2.296,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.296,μB,ideal equiatomic
+nieves2017_tau_mnal,Mn50Al50,atomic anisotropy,39,1e-24 J/atom,DFT model,Table I,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,0.2434188539039697,meV/spin,Section III selected; discrepancy retained
+nieves2017_tau_mnal,Mn50Al50,atomic anisotropy,39.8,1e-24 J/atom,DFT model,Section III,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-5,Nieves 2017,0.24841206116353828,meV/spin,Section III selected; discrepancy retained
+nieves2017_tau_mnal,Mn50Al50,Ku,1.51,MJ/m3,DFT,Section II.A,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-2,Nieves 2017,1510000.0,J/m3,bulk uniaxial
+nieves2017_tau_mnal,Mn50Al50,μ0Ms,1.02,T,DFT,Section II.A,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-2,Nieves 2017,1.02,T,reported rounded
+nieves2017_tau_mnal,Mn50Al50,Tc,660,K,ASD,Section III and Fig 8,0,NA,0,A,10.1103/PhysRevB.96.224411,verified,224411-5,Nieves 2017,660,K,40³ spins
+nieves2017_tau_mnal,Mn50Al50,lattice,40 x 40 x 40,spins per axis,ASD,Section III,0,NA,0,A,10.1103/PhysRevB.96.224411,verified,224411-5,Nieves 2017,40 x 40 x 40,spins per axis,finite simulation
+nieves2017_tau_mnal,MnAl; exact Tc sample NA,Tc,653,K,experiment cited,Section III ref 2,NA,NA,NA,A,10.1103/PhysRevB.96.224411,verified citation only,224411-5,Nieves 2017,653,K,Reported by Nieves; Koch abstract lacks this number; sample not verified
+koch1960,Mn1.11Al0.89,approximate tau composition,1.11:0.89,Mn:Al,experiment metadata,Crossref abstract,NA,NA,NA,A,10.1063/1.1984610,abstract only,abstract,Koch 1960,1.11:0.89,Mn:Al,Cannot assign to specific 653 K measurement
+javaid2025_tc,Mn100Al100,Tc,600,K,published MC,Table 1,0,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,600,K,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,μ0Ms,1.02,T,DFT,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,1.02,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,μ0Ms,0.81,T,DFT + published MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,0.81,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,Ku,1.65,MJ/m3,DFT SOC,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,1650000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,Ku,0.83,MJ/m3,Callen-Callen from MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,830000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,BHmax,102.1,kJ/m3,ideal estimate from DFT,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,102100.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn100Al100,BHmax,64.69,kJ/m3,ideal estimate from MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,64690.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_exchange,Mn100Al100,Mn(N),2.37,μB,DFT site moment,Table S1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,2.37,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_tc,Mn104Al96,Tc,630,K,published MC,Table 1,0,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,630,K,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,μ0Ms,0.96,T,DFT,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,0.96,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,μ0Ms,0.8,T,DFT + published MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,0.8,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,Ku,1.77,MJ/m3,DFT SOC,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,1770000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,Ku,1.02,MJ/m3,Callen-Callen from MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,1020000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,BHmax,90.32,kJ/m3,ideal estimate from DFT,Table 1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,90320.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96,BHmax,62.94,kJ/m3,ideal estimate from MC,Table 1,0,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,62940.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_exchange,Mn104Al96,Mn(N),2.37,μB,DFT site moment,Table S1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,2.37,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_exchange,Mn104Al96,Mn(Anti),-3.01,μB,DFT site moment,Table S1,0,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,-3.01,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_tc,Mn104Al96C2,Tc,610,K,published MC,Table 1,0.9900990099009901,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,610,K,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,μ0Ms,0.95,T,DFT,Table 1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,0.95,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,μ0Ms,0.78,T,DFT + published MC,Table 1,0.9900990099009901,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,0.78,T,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,Ku,1.75,MJ/m3,DFT SOC,Table 1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,1750000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,Ku,0.95,MJ/m3,Callen-Callen from MC,Table 1,0.9900990099009901,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,950000.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,BHmax,89.28,kJ/m3,ideal estimate from DFT,Table 1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,89280.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_tc,Mn104Al96C2,BHmax,59.36,kJ/m3,ideal estimate from MC,Table 1,0.9900990099009901,300,NA,A,10.1016/j.jmmm.2025.172921,verified,3,Javaid 2025,59360.0,J/m3,model only; n≈3; BH assumes 0.7 Ms
+javaid2025_exchange,Mn104Al96C2,Mn(N),2.37,μB,DFT site moment,Table S1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,2.37,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_exchange,Mn104Al96C2,Mn(Anti),-3.01,μB,DFT site moment,Table S1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,-3.01,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_exchange,Mn104Al96C2,Mn(C),-2.02,μB,DFT site moment,Table S1,0.9900990099009901,0,NA,A,10.1016/j.jmmm.2025.172921,verified,SI 2,Javaid 2025 SI,-2.02,μB,Signed projection; Mn(C) nearest to C; not a separate negative spin magnitude
+javaid2025_tc,Javaid parent,a,2.75,Å,DFT geometry or scaling,Section 2,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,2,Javaid 2025,2.75,Å,Parent cell; n approximate
+javaid2025_tc,Javaid parent,c,3.474,Å,DFT geometry or scaling,Section 2,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,2,Javaid 2025,3.474,Å,Parent cell; n approximate
+javaid2025_tc,Javaid parent,supercell,5 x 5 x 4,primitive cells,DFT geometry or scaling,Section 2,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,2,Javaid 2025,5 x 5 x 4,primitive cells,Parent cell; n approximate
+javaid2025_tc,Javaid parent,n,3,dimensionless,DFT geometry or scaling,Section 2,NA,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,2,Javaid 2025,3,dimensionless,Parent cell; n approximate
+javaid2025_tc,Mn104Al96C2,C to Mn antisite distance,1.87,Å,DFT geometry,Section 3,0.9900990099009901,NA,NA,A,10.1016/j.jmmm.2025.172921,verified,2,Javaid 2025,1.87,Å,approximate; positions unavailable
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Tc,685,K,MFA,Table 3; methods pp 5-7,0,NA,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,685,K,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,σs,137.96,emu/g,Brillouin model,Table 3; methods pp 5-7,0,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,137.96,A m2/kg,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Ku,1.11,MJ/m3,thermal scaling Eq 4,Table 3; methods pp 5-7,0,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,1110000.0,J/m3,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Tc,642,K,MFA,Table 3; methods pp 5-7,0.78,NA,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,642,K,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,σs,135.5,emu/g,Brillouin model,Table 3; methods pp 5-7,0.78,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,135.5,A m2/kg,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Ku,1.07,MJ/m3,thermal scaling Eq 4,Table 3; methods pp 5-7,0.78,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,1070000.0,J/m3,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Tc,614,K,MFA,Table 3; methods pp 5-7,1.54,NA,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,614,K,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,σs,132.64,emu/g,Brillouin model,Table 3; methods pp 5-7,1.54,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,132.64,A m2/kg,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Ku,1.05,MJ/m3,thermal scaling Eq 4,Table 3; methods pp 5-7,1.54,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,1050000.0,J/m3,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Tc,590,K,MFA,Table 3; methods pp 5-7,2.33,NA,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,590,K,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,σs,129.14,emu/g,Brillouin model,Table 3; methods pp 5-7,2.33,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,129.14,A m2/kg,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Ku,1.02,MJ/m3,thermal scaling Eq 4,Table 3; methods pp 5-7,2.33,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,1020000.0,J/m3,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Tc,572,K,MFA,Table 3; methods pp 5-7,3.03,NA,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,572,K,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,σs,126.42,emu/g,Brillouin model,Table 3; methods pp 5-7,3.03,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,126.42,A m2/kg,Nominal x at.%; no density conversion
+kim2022_tc,(Mn0.5Al0.5)100-xCx,Ku,1.01,MJ/m3,thermal scaling Eq 4,Table 3; methods pp 5-7,3.03,300,NA,A,10.1016/j.jallcom.2022.165773,verified,20,Kim 2022,1010000.0,J/m3,Nominal x at.%; no density conversion
+choi2023_exchange,MnAl,J0,4.88,mRy,aggregate exchange,Table IV,0,NA,NA,A,10.1016/j.jmmm.2023.171513,verified,14,Choi 2023,4.88,mRy,J0 summed; not a pair
+choi2023_exchange,MnAl,Tc,685,K,MFA,Table IV,0,NA,NA,A,10.1016/j.jmmm.2023.171513,verified,14,Choi 2023,685,K,J0 summed; not a pair
+edstrom2014_exchange,Mn1.14Al0.86,Tc,670,K,published MC,Table I,0,NA,NA,A,10.1103/PhysRevB.90.014402,verified,014402-2,Edström 2014,670,K,Mn-rich; no numerical equiatomic MnAl Tc in that column
+anand2014_exchange,Mn0.54Al0.46,J_R1,4.423,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,4.423,meV,n=8; R=(1/2 1/2 1/2); d=2.659 Å; spin down; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R1,-0.612,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,-0.612,meV,n=8; R=(1/2 1/2 1/2); d=2.659 Å; spin down; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R2,3.498,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,3.498,meV,n=4; R=(1 0 0); d=2.771 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R2,0.601,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,0.601,meV,n=4; R=(1 0 0); d=2.771 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R3,6.746,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,6.746,meV,n=2; R=(0 0 1); d=3.597 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R3,1.158,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,1.158,meV,n=2; R=(0 0 1); d=3.597 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R4,5.107,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,5.107,meV,n=4; R=(1 1 0); d=3.919 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R4,0.877,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,0.877,meV,n=4; R=(1 1 0); d=3.919 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R5,-2.978,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,-2.978,meV,n=8; R=(1 0 1); d=4.541 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R5,-0.511,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,-0.511,meV,n=8; R=(1 0 1); d=4.541 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R6,3.679,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,3.679,meV,n=16; R=(3/2 1/2 1/2); d=4.736 Å; spin down; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R6,-0.509,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,-0.509,meV,n=16; R=(3/2 1/2 1/2); d=4.736 Å; spin down; different normalization
+anand2014_exchange,Mn0.54Al0.46,J_R7,1.763,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,1.763,meV,n=8; R=(1 1 1); d=5.319 Å; spin up; different normalization
+anand2014_exchange,Mn0.54Al0.46,JH_R7,0.3023,meV,DFT linear response,Table 1,0,NA,NA,A,10.1016/j.jallcom.2014.01.251,verified,236,Anand 2014,0.3023,meV,n=8; R=(1 1 1); d=5.319 Å; spin up; different normalization
+pasko2013_temperatures,Mn54Al44C2,Tc,592,K,experiment VSM,Fig 5,2,NA,1.4,A,10.1051/epjconf/20134006008,verified,3,Pasko 2013,592,K,cooling J² ferro-side intercept
+pasko2013_temperatures,Mn54Al44C2,Tp,610,K,experiment VSM,Fig 5,2,NA,1.4,A,10.1051/epjconf/20134006008,verified,3,Pasko 2013,610,K,cooling inverse J paramagnetic intercept
+pasko2013_temperatures,Mn54Al44C2,epsilon to tau,786,K,experiment VSM,Fig 4 inset,2,NA,1.4,A,10.1051/epjconf/20134006008,verified,3,Pasko 2013,786,K,structural on heating
+pasko2013_temperatures,Mn54Al44C2,μ0Hc,0.19,T,experiment VSM,Conclusion,2,300,NA,A,10.1051/epjconf/20134006008,verified,4,Pasko 2013,0.19,T,both anneals
+pasko2013_temperatures,Mn54Al44C2,μ0Hc,0.23,T,experiment VSM,Conclusion,2,100,NA,A,10.1051/epjconf/20134006008,verified,4,Pasko 2013,0.23,T,in situ then cooled
+pasko2013_temperatures,Mn54Al44C2,tau fraction,100,wt.%,experiment XRD,Table 1 HT,2,NA,NA,A,10.1051/epjconf/20134006008,verified,2,Pasko 2013,100,wt.%,XRD after 823 K furnace anneal
+pasko2013_temperatures,Mn54Al44C2,epsilon fraction,100,wt.%,experiment XRD,Table 1 AQ,2,NA,NA,A,10.1051/epjconf/20134006008,verified,2,Pasko 2013,100,wt.%,XRD before heating
+pasko2013_temperatures,Mn54Al44C2,ramp,5,K/min,experiment VSM,Fig 4 discussion,2,NA,1.4,A,10.1051/epjconf/20134006008,verified,3,Pasko 2013,5,K/min,300 to 900 K then cooling; not furnace ramp
+kuo1992,Mn55Al45,Tc,635,K,experiment,Fig 3 discussion,0,NA,0.8,A,10.1016/0304-8853(92)90053-Q,verified,185,Kuo 1992,635,K,near; resistivity and M(T); composition per Nieves ref 34
+crew1995,Mn70.7Al28.2C1.1 wt.%,Ms,442,kA/m,experiment VSM,Alloy B discussion; Fig 2; Table 1 p316,NA,NA,NA,A,10.1016/S0956-716X(99)80057-0,verified,317,Crew 1995,442000.0,A/m,24 h milling; compact; ageing 600 °C 10 min; not atomic %
+crew1995,Mn70.7Al28.2C1.1 wt.%,Mr,203,kA/m,experiment VSM,Alloy B discussion; Fig 2; Table 1 p316,NA,NA,NA,A,10.1016/S0956-716X(99)80057-0,verified,317,Crew 1995,203000.0,A/m,24 h milling; compact; ageing 600 °C 10 min; not atomic %
+crew1995,Mn70.7Al28.2C1.1 wt.%,Hc,271,kA/m,experiment VSM,Alloy B discussion; Fig 2; Table 1 p316,NA,NA,NA,A,10.1016/S0956-716X(99)80057-0,verified,317,Crew 1995,271000.0,A/m,24 h milling; compact; ageing 600 °C 10 min; not atomic %
+crew1995,Mn70.7Al28.2C1.1 wt.%,BHmax,10.3,kJ/m3,experiment VSM,Alloy B discussion; Fig 2; Table 1 p316,NA,NA,NA,A,10.1016/S0956-716X(99)80057-0,verified,317,Crew 1995,10300.0,J/m3,24 h milling; compact; ageing 600 °C 10 min; not atomic %
+kohmoto2011,Mn55Al45C0,σs,66,emu/g,experiment VSM,Fig 5 and discussion (PDF 5),0,NA,NA,A,10.1088/1742-6596/266/1/012016,verified,4,Kohmoto 2011,66,A m2/kg,10 h milling; σ16 at 16 kOe; σs extrapolation; thermal protocol differs by section
+kohmoto2011,Mn53Al43C4,σs,52,emu/g,experiment VSM,Fig 5 and discussion (PDF 5),4,NA,NA,A,10.1088/1742-6596/266/1/012016,verified,4,Kohmoto 2011,52,A m2/kg,10 h milling; σ16 at 16 kOe; σs extrapolation; thermal protocol differs by section
+kohmoto2011,Mn53Al43C4,σ16,40,emu/g,experiment VSM,Fig 5 and discussion (PDF 5),4,NA,NA,A,10.1088/1742-6596/266/1/012016,verified,4,Kohmoto 2011,40,A m2/kg,10 h milling; σ16 at 16 kOe; σs extrapolation; thermal protocol differs by section
+kohmoto2011,Mn53Al43C4,Hc,2.6,kOe,experiment VSM,Fig 5 and discussion (PDF 5),4,NA,NA,A,10.1088/1742-6596/266/1/012016,verified,4,Kohmoto 2011,206901.42601946395,A/m,10 h milling; σ16 at 16 kOe; σs extrapolation; thermal protocol differs by section
+jian2015,Mn53.3Al45C1.7,Mr,54.8,A m2/kg,experiment VSM,Figs 7-8 discussion,1.7,RT,NA,A,10.1016/j.jallcom.2014.10.138,verified,526,Jian 2015,54.8,A m2/kg,5 h milled; 773 K 30 min; aligned; field sweep up to 2 T
+jian2015,Mn53.3Al45C1.7,μ0iHc,0.28,T,experiment VSM,Figs 7-8 discussion,1.7,RT,NA,A,10.1016/j.jallcom.2014.10.138,verified,526,Jian 2015,0.28,T,5 h milled; 773 K 30 min; aligned; field sweep up to 2 T

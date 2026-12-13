@@ -1,0 +1,16 @@
+dataset_id,source,doi,examined,local_alias,sha256
+nieves2017_tau_mnal,Nieves 2017,10.1103/PhysRevB.96.224411,II.A; Table I; III Eq 3; Fig 8; references 2 34 35,4.pdf,aee7d0e68e40937287452d135cea08ad882eb0c9b5487cf09a5c222b8284566b
+javaid2025_tc,Javaid 2025,10.1016/j.jmmm.2025.172921,Sections 2 and 3; Table 1; Fig 1 and 2; availability,37.pdf,75313bd5a00adface71216d029638d8085af8bea83c25faca66f680704a29a0d
+javaid2025_exchange,Javaid 2025 SI,10.1016/j.jmmm.2025.172921,Table S1 and Fig S2; DOCX cached pagination,1.docx,19b2d0be49d8b076eb0c7f0f5e8ee7c4d87ac6da7a8e2f80a68a39bc053ea784
+kim2022_tc,Kim 2022,10.1016/j.jallcom.2022.165773,Accepted manuscript S0925838822021648 pp 5-7 and 20 Table 3; Crossref PII,33.pdf,5bffde368c23b9462c3d25121114bf7975d07d46ed3047e23b7b50040ab80bc1
+pasko2013_temperatures,Pasko 2013,10.1051/epjconf/20134006008,pp 1-4 Table 1 Figs 3-5; no Fig 6,18.pdf,d427c1c598cea05d276ec502d4cc89d83e961fa279b1dbc7982a789b571dbcea
+edstrom2014_exchange,Edström 2014,10.1103/PhysRevB.90.014402,014402-2 Table I; -3 Fig 4,2.pdf,53e1029004c320a4a432c53b784d6af16b7fcbef5e16ebee29260d35b9a50158
+anand2014_exchange,Anand 2014,10.1016/j.jallcom.2014.01.251,pp 235-236 Sec 3.3 Table 1,41.pdf,66d4d61fd6a2f9a52176a6c7c63dfa1fbbf71b8a8fa062ca70609d4ca7ff2d6a
+adhikary2025_exchange,Adhikary 2025,10.1007/s00339-025-08777-4,p 3 Eq 1 and p 9 Fig 4,30.pdf,dd4c05c2c9a2ecc827400339e27eb752740a3db74cde3dcb59ac0d9d2f9fc30b
+choi2023_exchange,Choi 2023,10.1016/j.jmmm.2023.171513,Accepted manuscript S0304885323011630 pp 7 and 14 Table IV,34.pdf,b48ba9d23545b7f4c7a8a0f3172365e561323d39fb90066e783ce1055683fe14
+kuo1992,Kuo 1992,10.1016/0304-8853(92)90053-Q,pp 183-185 experiment and Fig 3,6.pdf,5e641438c083694c44f5ade187623dbcc948421c4f40bbff937be95d8bb9dd77
+pareti1986,Pareti 1986,10.1063/1.336723,pp 3825 and 3827 Sec II and Fig 7,8.pdf,2174e2f2e2cdd14772b515bc05380f206b7bfbdd0eec95c9ec7e9adda744918c
+crew1995,Crew 1995,10.1016/S0956-716X(99)80057-0,pp 315-317 Table 1 Fig 2,10.pdf,48208ba2e1a8b202daa08e2eeb2bfb4a157e06925dd608082b98e06d593446e1
+kohmoto2011,Kohmoto 2011,10.1088/1742-6596/266/1/012016,printed pp 2-5 Figs 4-5,16.pdf,ca1b3277b37717c69231d55778de9bf12c89cabd1d348b0868c378e20df09123
+jian2015,Jian 2015,10.1016/j.jallcom.2014.10.138,pp 524-528 Figs 7-8,21.pdf,585e36c73863e403f18e489b2ae2116a384ebdddbbaf8f0c76391f916bc3e46c
+koch1960,Koch 1960,10.1063/1.1984610,Crossref abstract only; no direct Tc verification,NA,NA

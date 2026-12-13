@@ -1,0 +1,8 @@
+item,needed_for,available,decision
+relaxed cell and coordinates,positions and PBC,schematic and parent lattice only,request
+site species and spin map,active moment counts and disorder,examples of local moments only,request
+exchange.out plus pair indices and R,reciprocal graph,Fig S2 only,request
+cutoff and retained bonds,completeness and neighbor counts,unverified,request
+vampire.UCF and mapping,sign and energy normalization,default exporter code only,request
+vampire.mat and input,anisotropy and initial moments,bulk Ku only,request
+simulation details,benchmark equivalence,three Tc and room temperature properties,request

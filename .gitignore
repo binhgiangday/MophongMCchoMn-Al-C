@@ -40,3 +40,7 @@ __pycache__/
 !/results/M07/
 /results/M07/raw/
 /results/M07/*.zip
+
+!/results/M08/
+/results/M08/raw/
+/results/M08/*.zip
