@@ -1,0 +1,7 @@
+model,nu,sizes,intercept_K,residuals,status,reason
+constant,NA,"8,12",NA,NA,NOT RUN,fewer than four comparable bracketed sizes
+Ising,0.63002,"8,12",NA,NA,NOT RUN,fewer than four comparable bracketed sizes
+Heisenberg,0.7112,"8,12",NA,NA,NOT RUN,fewer than four comparable bracketed sizes
+constant,NA,12,NA,NA,NOT RUN,fewer than four comparable bracketed sizes
+Ising,0.63002,12,NA,NA,NOT RUN,fewer than four comparable bracketed sizes
+Heisenberg,0.7112,12,NA,NA,NOT RUN,fewer than four comparable bracketed sizes
