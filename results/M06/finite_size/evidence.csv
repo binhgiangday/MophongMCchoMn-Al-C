@@ -1,0 +1,10 @@
+source,L,T_K,low,high,status,meaning
+Numba grid,6.0,625.0,625.0,650.0,PASS,finite-size chi_m maximum
+Numba grid,8.0,625.0,620.0,635.0,PASS,finite-size chi_m maximum
+Numba grid,12.0,635.0,615.0,635.0,PASS,finite-size chi_m maximum
+Numba grid,16.0,625.0,620.0,630.0,INCONCLUSIVE,finite-size chi_m maximum
+Numba pilot,20.0,NA,NA,NA,INCONCLUSIVE,single temperature
+Numba pilot,24.0,NA,NA,NA,INCONCLUSIVE,single temperature
+finite-size scaling,NA,NA,NA,NA,INCONCLUSIVE,thermodynamic limit
+Nieves 2017,NA,660.0,NA,NA,published,ASD simulation
+Nieves 2017,NA,653.0,NA,NA,cited,experiment

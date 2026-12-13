@@ -1,0 +1,9 @@
+backend,L,other,metric,common,eligible,method,roots,candidate,bracket,unique,missing,multiple,low,high,status
+Numba,8,12,binder,13,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE
+Numba,8,12,Qm,13,11,linear difference,1,625.8460906968295,625-630,1139,0,361,622.6947318247892,628.2235234239319,INCONCLUSIVE
+Numba,12,16,binder,9,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE
+Numba,12,16,Qm,9,8,linear difference,1,623.0255515803049,620-625,928,0,572,619.1550902148117,635.7529550438348,INCONCLUSIVE
+Numba,16,20,binder,1,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE
+Numba,16,20,Qm,1,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE
+Numba,20,24,binder,1,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE
+Numba,20,24,Qm,1,0,linear difference,0,,,0,1500,0,,,INCONCLUSIVE

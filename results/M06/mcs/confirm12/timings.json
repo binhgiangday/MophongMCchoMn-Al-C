@@ -1,0 +1,48 @@
+{
+  "wall": 70.92812034898088,
+  "attempts": 725760000,
+  "chains": [
+    {
+      "L": 12,
+      "T": 625,
+      "start": "fm",
+      "seed": 60000,
+      "equil": 40000,
+      "measure": 100000,
+      "init": 0.010055830993223935,
+      "npz_io": 0.867939212010242,
+      "sampling": 44.71437021988095,
+      "checkpoint_other": 0.1359165001194924,
+      "analysis": 0.0579235159966629,
+      "status": "complete"
+    },
+    {
+      "L": 12,
+      "T": 625,
+      "start": "random",
+      "seed": 60001,
+      "equil": 40000,
+      "measure": 100000,
+      "init": 0.008985919994302094,
+      "npz_io": 0.9242200550797861,
+      "sampling": 45.05379944940796,
+      "checkpoint_other": 0.1384566395136062,
+      "analysis": 0.06430244300281629,
+      "status": "complete"
+    },
+    {
+      "L": 12,
+      "T": 625,
+      "start": "a-afm",
+      "seed": 60002,
+      "equil": 40000,
+      "measure": 100000,
+      "init": 0.002684225997654721,
+      "npz_io": 0.573586805985542,
+      "sampling": 24.43369148307829,
+      "checkpoint_other": 0.0881523669231683,
+      "analysis": 0.020406238007126376,
+      "status": "complete"
+    }
+  ]
+}
