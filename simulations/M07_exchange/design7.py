@@ -15,6 +15,8 @@ def groups(models,temps,start="fm",schedule=2):
 def designs():
     # Range includes ordered and weakly polarized samples. Follow up observed maxima separately.
     return {
+        "refine":(73500,groups(["EX01"],[325,350,375,425])+groups(["EX02"],[450,475,525])+
+                  groups(["EX03"],[675,725,750])+groups(["EX04"],[525,575,625,675])),
         "cut":(73000,groups(CUT,[200,300,400,500,550,600,650,700,800])+
                groups(["EX04"],[300,550],"a-afm")+
                [["EX04",4,1,"fm",[550]]]),
