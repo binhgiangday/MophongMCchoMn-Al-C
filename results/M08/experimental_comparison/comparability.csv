@@ -1,0 +1,14 @@
+source,observable,class,limits
+MC L20 S5 vs S6,chi_m at 615 K,direct,same Hamiltonian and size; independent seeds; S5 drift
+MC across sizes,m(T) and T*(L),limited,different L and grid spacing; bootstrap conditional on nodes
+Nieves Fig 8 ASD,m(T) and 660 K,limited,40 cubed ASD at 0 T; finite L and criteria differ
+Nieves via Koch,653 K,context,cited experimental number only; measurement details unknown
+Nieves via Kuo and Pareti,M(T)/M(0),context,Mn excess; phase and measurement fields; secondary normalization
+Javaid Mn100Al100,MC ratio and polarization,limited,same nominal composition; different exchange and scale; no joint error model
+Javaid defect cells and Edström,Tc and M,context,antisites; C; different exchange
+Kim and Choi,Tc,context,MFA instead of finite grid MC; chemistry differs across series
+Kim and Kohmoto,mass moment vs J,incompatible,matched density unavailable
+Pasko cooling,J(T) and Tc,context,Mn54Al44C2 ribbon after transformation; 1.4 T
+Pasko heating and Tp,fixed-phase Tc,incompatible,structural change or paramagnetic intercept
+Crew; Kohmoto; Jian,hysteresis vs equilibrium,incompatible,microstructure; phase fractions; demagnetization protocol
+M07 J perturbations,carbon calibration,incompatible,D hypothetical only

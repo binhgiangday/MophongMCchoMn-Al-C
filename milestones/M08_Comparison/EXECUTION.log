@@ -1,0 +1,668 @@
+
+$ git diff --exit-code 7f61f5d -- python matlab data
+
+real	0m0.006s
+user	0m0.000s
+sys	0m0.007s
+exit 0
+
+$ run_octave run_m04_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+PASS: batch resume and rejection of changed kernel
+PASS: synthetic one-spin energy for both Octave chains
+
+real	0m7.858s
+user	0m7.418s
+sys	0m0.359s
+exit 0
+
+$ python simulations/M03_validation/statistics_mc.py
+PASS: synthetic IID, AR(1), constants, short traces, block means, nonlinear jackknife and independent differences
+
+real	0m2.827s
+user	0m2.262s
+sys	0m0.523s
+exit 0
+
+$ python tests/test_m04.py
+PASS geometry, energies, anisotropy, 216 decisions, sums, spin vectors, ACF and observables
+max dE error 0.0 accepted 134.0 first call s 2.4146443080007884
+PASS bitwise replay across segment boundary, changed T and damaged archive rejected
+Synthetic rows 14 max |z| 1.9339695082373578
+PASS free spins, reciprocal pair, uniaxial quadrature and independent chain comparisons
+
+real	0m5.926s
+user	0m4.805s
+sys	0m0.805s
+exit 0
+
+$ python simulations/M04_pilot/verify.py
+PASS equilibration 63 chains 288 segments 1260 blocks from compact records
+PASS temperature_scan 94 chains 326 segments 1880 blocks from compact records
+PASS extended8 9 chains 126 segments 180 blocks from compact records
+
+real	0m2.882s
+user	0m2.632s
+sys	0m0.226s
+exit 0
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+PASS local 5 K and 10 K step continuity
+
+real	0m3.483s
+user	0m3.130s
+sys	0m0.311s
+exit 0
+
+$ python simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m4.366s
+user	0m3.745s
+sys	0m0.581s
+exit 0
+
+$ python simulations/M06_phase_transition/test6.py
+PASS Qm, U, staggered variance, single, multiple, missing and exact-node roots
+
+real	0m2.702s
+user	0m2.487s
+sys	0m0.204s
+exit 0
+
+$ python simulations/M06_phase_transition/audit6.py
+PASS prior means, SEs, ESS and status 833
+PASS plans, solver integrity and block identities
+     L  metric     delta         z        screen
+2    8       m -0.002305  0.827345          PASS
+17   8   chi_m -0.000775  0.280144          PASS
+20   8  binder -0.021376  1.109633  INCONCLUSIVE
+21   8      Qm  0.004888  0.512668          PASS
+27  12       m -0.003355  0.919713          PASS
+42  12   chi_m  0.004175  0.521329          PASS
+45  12  binder -0.044863  1.349667  INCONCLUSIVE
+46  12      Qm  0.010617  0.815445          PASS
+52  16       m  0.007048  1.563693          PASS
+67  16   chi_m -0.021139  0.598888          PASS
+70  16  binder -0.003457  0.095769  INCONCLUSIVE
+71  16      Qm -0.020425  0.775351          PASS
+
+real	0m2.620s
+user	0m2.352s
+sys	0m0.254s
+exit 0
+
+$ run_octave addpath('simulations/M06_phase_transition'); [p,u,q,b]=indicators([1 2 3],[1 3 2],1,1,1,1,[4 6 8 10],[12 11 10 9],0.63002); assert(p==2 && abs(u-2/3)<1e-12 && q==1 && all(isfinite(b))); assert(isnan(indicators([1 2],[1 3],1,1,1,1))); disp('PASS synthetic peaks, moments, fit')
+PASS synthetic peaks, moments, fit
+
+real	0m0.174s
+user	0m0.135s
+sys	0m0.036s
+exit 0
+
+$ bash -c cd results/M05 && sha256sum -c SHA256SUMS
+raw_L4.zip: OK
+raw_L8.zip: OK
+raw_L12.zip: OK
+raw_L16.zip: OK
+
+real	0m2.534s
+user	0m1.606s
+sys	0m0.871s
+exit 0
+
+$ bash -c cd results/M06 && sha256sum -c SHA256SUMS
+M06_raw.zip: OK
+
+real	0m0.749s
+user	0m0.361s
+sys	0m0.319s
+exit 0
+
+$ bash -c cd results/M07 && sha256sum -c SHA256SUMS
+M07_raw.zip: OK
+
+real	0m2.244s
+user	0m1.759s
+sys	0m0.463s
+exit 0
+
+$ python simulations/M07_exchange/test7.py
+PASS EX01 320000 replayed proposals, layer index, resume, peak gates
+
+real	0m7.175s
+user	0m6.227s
+sys	0m0.744s
+exit 0
+
+$ run_octave addpath('simulations/M07_exchange'); [g,b,u]=exchange7([34.749 20.926 15.089 -7.456 5.225],1,1,[90 100 110]);assert(abs(g-24.004)<1e-9 && abs(u-1)<1e-9); disp('PASS M07 gap and response')
+PASS M07 gap and response
+
+real	0m0.152s
+user	0m0.081s
+sys	0m0.067s
+exit 0
+
+$ python simulations/M08_comparison/audit8.py
+PASS parent {'dataset': 'nieves2017_tau_mnal', 'DOI': '10.1103/PhysRevB.96.224411', 'hashes': ['c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717', '2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79'], 'J': [34.749, 20.926, 15.089, -7.456, 5.225], 'kB': 0.08617333262, 'ku': 0.2484120611635383, 'Ms': 807776.9511087573, 'mu0': 1.25663706127e-06} cumulative meV [138.996 180.848 241.204 181.556 223.356]
+PASS equilibration.zip e491ffb75f92b8eb10ed3fa74af8d173b161df8930ded0fade734112fddc3292
+PASS temperature_scan.zip 64e814d1c6db9f2aa37c1e624140ea6487a6141f5af3becc74974cad62eea41c
+PASS extended8.zip 7fe1317d5cfb5437d8ebc30c485de62a95cf98aa2831a06a0158ac5a11bb7715
+PASS M07 totals, peaks, drift, provisional crossing and hypothetical responses
+
+real	0m5.273s
+user	0m3.353s
+sys	0m1.364s
+exit 0
+
+$ python simulations/M08_comparison/run8.py
+compile_s 2.5626920190006786
+70000 attempts 1680000000 forecast s 350.0 bytes 35000000 free 327036928
+wall_s 320.593708851 attempts/s 5240277.502702966
+140000 attempts 1680000000 forecast s 350.0 bytes 35000000 free 297086976
+wall_s 304.3849600129997 attempts/s 5519326.578843614
+210000 attempts 1680000000 forecast s 350.0 bytes 35000000 free 267026432
+wall_s 306.6670759339995 attempts/s 5478253.558466665
+280000 attempts 1680000000 forecast s 350.0 bytes 35000000 free 237072384
+81001 20 615 m 0.280806
+81002 20 615 m 0.286083
+81003 20 615 m 0.280782
+wall_s 309.5386459759993 attempts/s 5427432.153755244
+
+real	20m46.917s
+user	28m1.593s
+sys	2m58.896s
+exit 0
+
+$ python simulations/M08_comparison/baseline8.py --raw --archive
+PASS M08 integrity and attempts 6720000000 wall 1241.1843907739985
+metric     mean       se     ess_min  half_mean  max_pair_z    flags       status
+     m 0.282557 0.001763  312.476818   0.281298    1.885483                  PASS
+    m2 0.081711 0.000919  348.317097   0.080984    1.850210                  PASS
+    m4 0.007207 0.000139  424.967518   0.007087    1.715270                  PASS
+    Cv 0.224407 0.003202 1248.435215   0.223107    1.816154                  PASS
+ chi_m 0.282658 0.015911  312.476818   0.280121    1.431741                  PASS
+binder 0.465248 0.017750   18.532389   0.468888    1.430429 channels INCONCLUSIVE
+    Qm 1.079429 0.004237  348.317097   1.080568    1.822804                  PASS
+backend  L  other metric  common  eligible            method  roots  candidate bracket  unique  missing  multiple        low       high       status
+  Numba  8     12     Qm      13        11 linear difference      1 625.846091 625-630    1149        0       351 622.912836 628.234378 INCONCLUSIVE
+  Numba 12     16     Qm       9         8 linear difference      1 622.273262 620-625    1042        0       458 618.721846 628.935494 INCONCLUSIVE
+  Numba 16     20     Qm       3         2 linear difference      1 627.223936 625-635    1491        6         3 619.129908 631.557322  provisional
+  Numba 20     24     Qm       0         0 linear difference      0        NaN               0     1500         0        NaN        NaN INCONCLUSIVE
+ L metric  candidate  left  right  low  high     edge       status
+ 8     Cv        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m        625 620.0    630  620   635 0.000000         PASS
+12     Cv        615 610.0    620  605   615 0.000000         PASS
+12  chi_m        635 630.0    640  615   635 0.000000         PASS
+16     Cv        620 615.0    625  615   625 0.000000         PASS
+16  chi_m        625 620.0    630  620   630 0.000000         PASS
+20     Cv        615   NaN    625  615   625 0.906667 INCONCLUSIVE
+20  chi_m        625 615.0    635  625   635 0.298667         PASS
+PASS all ZIP members 336 118200100 e66f2e2fbebdc936c9ccfc2768185b7846432bb3214123af35b64b6429c8edf4
+
+real	0m9.659s
+user	0m6.966s
+sys	0m2.407s
+exit 0
+
+$ bash -c cd results/M08 && sha256sum -c SHA256SUMS
+M08_raw.zip: OK
+
+real	0m0.130s
+user	0m0.087s
+sys	0m0.042s
+exit 0
+
+$ python simulations/M08_comparison/catalog8.py /dev/shm/m08
+verified and scoped records 107 sources 15
+
+real	0m0.787s
+user	0m0.641s
+sys	0m0.142s
+exit 0
+
+$ python simulations/M08_comparison/qualify8.py
+
+real	0m0.577s
+user	0m0.503s
+sys	0m0.071s
+exit 0
+
+$ python simulations/M08_comparison/digitize8.py /dev/shm/m08
+
+real	0m1.434s
+user	0m1.284s
+sys	0m0.147s
+exit 0
+
+$ python simulations/M08_comparison/compare8.py
+ T_K     case        m          M_Am      J_T  Javaid_T   delta_T       Ku_Jm3        HA_Am  mu0HA_T  ideal_BH_Jm3  required_H_Am provenance             source    interval
+   0  aligned 1.000000 807776.951109 1.015082      1.02 -0.004918 1.510000e+06 2.975128e+06 3.738656 204990.052455  403888.475554          C   Nieves + aligned          NA
+ 300 estimate 0.810708 654870.965718 0.822935      0.81  0.012935 8.045810e+05 1.955394e+06 2.457220 134729.080151  327435.482859          C Nieves + M05 L8 FM M05 MC only
+ 300      low 0.810023 654317.740382 0.822240      0.81  0.012240 8.025436e+05 1.952091e+06 2.453070 134501.542021  327158.870191          C Nieves + M05 L8 FM M05 MC only
+ 300     high 0.811459 655478.228510 0.823698      0.81  0.013698 8.068214e+05 1.959022e+06 2.461779 134979.064944  327739.114255          C Nieves + M05 L8 FM M05 MC only
+               points      min_T      max_T  min_J_mT   max_J_mT     dT_K    dJ_mT
+branch  panel
+cooling inset      39  704.84063  895.08594   4.56068   14.15128  2.37727  0.18378
+        main      118  309.69041  895.00901   4.65927  460.23293  3.52547  3.05586
+heating inset      40  700.28643  895.26470   2.41795    6.52592  2.37727  0.18378
+        main      118  309.69041  895.00901   2.44566    6.68599  3.52547  3.05586
+
+real	0m1.339s
+user	0m1.202s
+sys	0m0.133s
+exit 0
+
+$ python simulations/M08_comparison/plots8.py
+13 figures in PNG + SVG
+
+real	0m11.777s
+user	0m11.279s
+sys	0m0.444s
+exit 0
+
+$ python simulations/M08_comparison/test8.py
+PASS M08 trajectory summaries, gates, reported numbers, calibrations, SI scales and 13 figure pairs
+
+real	0m1.047s
+user	0m0.932s
+sys	0m0.113s
+exit 0
+
+$ run_octave run_m04_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+PASS: batch resume and rejection of changed kernel
+PASS: synthetic one-spin energy for both Octave chains
+
+real	0m9.129s
+user	0m8.718s
+sys	0m0.350s
+exit 0
+
+$ python tests/test_m04.py
+PASS geometry, energies, anisotropy, 216 decisions, sums, spin vectors, ACF and observables
+max dE error 0.0 accepted 134.0 first call s 2.6074297330014815
+PASS bitwise replay across segment boundary, changed T and damaged archive rejected
+Synthetic rows 14 max |z| 1.9339695082373578
+PASS free spins, reciprocal pair, uniaxial quadrature and independent chain comparisons
+
+real	0m5.719s
+user	0m5.044s
+sys	0m0.563s
+exit 0
+
+$ python simulations/M08_comparison/catalog8.py /dev/shm/m08
+verified and scoped records 107 sources 15
+
+real	0m1.136s
+user	0m0.711s
+sys	0m0.422s
+exit 0
+
+$ python simulations/M08_comparison/qualify8.py
+
+real	0m0.905s
+user	0m0.649s
+sys	0m0.255s
+exit 0
+
+$ python simulations/M08_comparison/plots8.py
+13 figures in PNG + SVG
+
+real	0m10.898s
+user	0m9.878s
+sys	0m0.863s
+exit 0
+
+$ python simulations/M08_comparison/baseline8.py --raw
+PASS M08 integrity and attempts 6720000000 wall 1241.1843907739985
+metric     mean       se     ess_min  half_mean  max_pair_z    flags       status
+     m 0.282557 0.001763  312.476818   0.281298    1.885483                  PASS
+    m2 0.081711 0.000919  348.317097   0.080984    1.850210                  PASS
+    m4 0.007207 0.000139  424.967518   0.007087    1.715270                  PASS
+    Cv 0.224407 0.003202 1248.435215   0.223107    1.816154                  PASS
+ chi_m 0.282658 0.015911  312.476818   0.280121    1.431741                  PASS
+binder 0.465248 0.017750   18.532389   0.468888    1.430429 channels INCONCLUSIVE
+    Qm 1.079429 0.004237  348.317097   1.080568    1.822804                  PASS
+backend  L  other metric  common  eligible            method  roots  candidate bracket  unique  missing  multiple        low       high       status
+  Numba  8     12     Qm      13        11 linear difference      1 625.846091 625-630    1149        0       351 622.912836 628.234378 INCONCLUSIVE
+  Numba 12     16     Qm       9         8 linear difference      1 622.273262 620-625    1042        0       458 618.721846 628.935494 INCONCLUSIVE
+  Numba 16     20     Qm       3         2 linear difference      1 627.223936 625-635    1491        6         3 619.129908 631.557322  provisional
+  Numba 20     24     Qm       0         0 linear difference      0        NaN               0     1500         0        NaN        NaN INCONCLUSIVE
+ L metric  candidate  left  right  low  high     edge       status
+ 8     Cv        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m        625 620.0    630  620   635 0.000000         PASS
+12     Cv        615 610.0    620  605   615 0.000000         PASS
+12  chi_m        635 630.0    640  615   635 0.000000         PASS
+16     Cv        620 615.0    625  615   625 0.000000         PASS
+16  chi_m        625 620.0    630  620   630 0.000000         PASS
+20     Cv        615   NaN    625  615   625 0.906667 INCONCLUSIVE
+20  chi_m        625 615.0    635  625   635 0.298667         PASS
+
+real	0m6.090s
+user	0m5.391s
+sys	0m0.587s
+exit 0
+
+$ python simulations/M08_comparison/catalog8.py /dev/shm/m08
+verified and scoped records 107 sources 15
+
+real	0m0.693s
+user	0m0.585s
+sys	0m0.108s
+exit 0
+
+$ python simulations/M08_comparison/qualify8.py
+
+real	0m0.844s
+user	0m0.663s
+sys	0m0.166s
+exit 0
+
+$ python simulations/M08_comparison/digitize8.py /dev/shm/m08
+
+real	0m1.788s
+user	0m1.600s
+sys	0m0.183s
+exit 0
+
+$ python simulations/M08_comparison/compare8.py
+ T_K     case        m          M_Am      J_T  Javaid_T   delta_T       Ku_Jm3        HA_Am  mu0HA_T  ideal_BH_Jm3  required_H_Am provenance             source    interval
+   0  aligned 1.000000 807776.951109 1.015082      1.02 -0.004918 1.510000e+06 2.975128e+06 3.738656 204990.052455  403888.475554          C   Nieves + aligned          NA
+ 300 estimate 0.810708 654870.965718 0.822935      0.81  0.012935 8.045810e+05 1.955394e+06 2.457220 134729.080151  327435.482859          C Nieves + M05 L8 FM M05 MC only
+ 300      low 0.810023 654317.740382 0.822240      0.81  0.012240 8.025436e+05 1.952091e+06 2.453070 134501.542021  327158.870191          C Nieves + M05 L8 FM M05 MC only
+ 300     high 0.811459 655478.228510 0.823698      0.81  0.013698 8.068214e+05 1.959022e+06 2.461779 134979.064944  327739.114255          C Nieves + M05 L8 FM M05 MC only
+               points      min_T      max_T  min_J_mT   max_J_mT     dT_K    dJ_mT
+branch  panel
+cooling inset      39  704.84063  895.08594   4.56068   14.15128  2.37727  0.18378
+        main      118  309.69041  895.00901   4.65927  460.23293  3.52547  3.05586
+heating inset      40  700.28643  895.26470   2.41795    6.52592  2.37727  0.18378
+        main      118  309.69041  895.00901   2.44566    6.68599  3.52547  3.05586
+
+real	0m0.907s
+user	0m0.801s
+sys	0m0.101s
+exit 0
+
+$ python simulations/M08_comparison/plots8.py
+13 figures in PNG + SVG
+
+real	0m9.625s
+user	0m9.141s
+sys	0m0.436s
+exit 0
+
+$ python simulations/M08_comparison/test8.py
+PASS M08 trajectory summaries, gates, reported numbers, calibrations, SI scales and 13 figure pairs
+
+real	0m1.073s
+user	0m0.948s
+sys	0m0.118s
+exit 0
+
+$ sha256sum -c /tmp/m8-reprod
+results/M08/baseline_completion/crossings.csv: OK
+results/M08/baseline_completion/decisions.csv: OK
+results/M08/baseline_completion/fits.csv: OK
+results/M08/baseline_completion/grid.csv: OK
+results/M08/baseline_completion/peaks.csv: OK
+results/M08/statistics/blocks.csv: OK
+results/M08/statistics/bootstrap_nodes.csv: OK
+results/M08/statistics/chains.csv: OK
+results/M08/statistics/checks.csv: OK
+results/M08/statistics/manifest.csv: OK
+results/M08/figures/01_current.png: OK
+results/M08/figures/01_current.svg: OK
+results/M08/figures/02_normalized.png: OK
+results/M08/figures/02_normalized.svg: OK
+results/M08/figures/03_room_temperature.png: OK
+results/M08/figures/03_room_temperature.svg: OK
+results/M08/figures/04_finite_size.png: OK
+results/M08/figures/04_finite_size.svg: OK
+results/M08/figures/05_composition.png: OK
+results/M08/figures/05_composition.svg: OK
+results/M08/figures/06_javaid.png: OK
+results/M08/figures/06_javaid.svg: OK
+results/M08/figures/07_kim_tc.png: OK
+results/M08/figures/07_kim_tc.svg: OK
+results/M08/figures/08_kim_properties.png: OK
+results/M08/figures/08_kim_properties.svg: OK
+results/M08/figures/09_pasko.png: OK
+results/M08/figures/09_pasko.svg: OK
+results/M08/figures/10_exchange.png: OK
+results/M08/figures/10_exchange.svg: OK
+results/M08/figures/11_eligibility.png: OK
+results/M08/figures/11_eligibility.svg: OK
+results/M08/figures/12_drift.png: OK
+results/M08/figures/12_drift.svg: OK
+results/M08/figures/13_uncertainty.png: OK
+results/M08/figures/13_uncertainty.svg: OK
+results/M08/experimental_comparison/branch_windows.csv: OK
+results/M08/experimental_comparison/comparability.csv: OK
+results/M08/theoretical_comparison/composition.csv: OK
+results/M08/theoretical_comparison/derived.csv: OK
+results/M08/theoretical_comparison/project_mc.csv: OK
+data/digitized/javaid_S2.csv: OK
+data/digitized/normalized.csv: OK
+data/digitized/pasko_F4.csv: OK
+data/reference_values.csv: OK
+data/source_registry.csv: OK
+data/experimental/measurements.csv: OK
+data/experimental/samples.csv: OK
+data/literature/M00_reference_values.csv: OK
+data/literature/M00_source_registry.csv: OK
+data/literature/published.csv: OK
+
+real	0m0.012s
+user	0m0.004s
+sys	0m0.008s
+exit 0
+
+$ python simulations/M08_comparison/baseline8.py
+metric     mean       se     ess_min  half_mean  max_pair_z    flags       status
+     m 0.282557 0.001763  312.476818   0.281298    1.885483                  PASS
+    m2 0.081711 0.000919  348.317097   0.080984    1.850210                  PASS
+    m4 0.007207 0.000139  424.967518   0.007087    1.715270                  PASS
+    Cv 0.224407 0.003202 1248.435215   0.223107    1.816154                  PASS
+ chi_m 0.282658 0.015911  312.476818   0.280121    1.431741                  PASS
+binder 0.465248 0.017750   18.532389   0.468888    1.430429 channels INCONCLUSIVE
+    Qm 1.079429 0.004237  348.317097   1.080568    1.822804                  PASS
+backend  L  other metric  common  eligible            method  roots  candidate bracket  unique  missing  multiple        low       high       status
+  Numba  8     12     Qm      13        11 linear difference      1 625.846091 625-630    1149        0       351 622.912836 628.234378 INCONCLUSIVE
+  Numba 12     16     Qm       9         8 linear difference      1 622.273262 620-625    1042        0       458 618.721846 628.935494 INCONCLUSIVE
+  Numba 16     20     Qm       3         2 linear difference      1 627.223936 625-635    1491        6         3 619.129908 631.557322  provisional
+  Numba 20     24     Qm       0         0 linear difference      0        NaN               0     1500         0        NaN        NaN INCONCLUSIVE
+ L metric  candidate  left  right  low  high     edge       status
+ 8     Cv        590 585.0    595  585   610 0.000000 INCONCLUSIVE
+ 8  chi_m        625 620.0    630  620   635 0.000000         PASS
+12     Cv        615 610.0    620  605   615 0.000000         PASS
+12  chi_m        635 630.0    640  615   635 0.000000         PASS
+16     Cv        620 615.0    625  615   625 0.000000         PASS
+16  chi_m        625 620.0    630  620   630 0.000000         PASS
+20     Cv        615   NaN    625  615   625 0.906667 INCONCLUSIVE
+20  chi_m        625 615.0    635  625   635 0.298667         PASS
+
+real	0m4.295s
+user	0m3.311s
+sys	0m0.968s
+exit 0
+
+$ python simulations/M08_comparison/compare8.py
+ T_K     case        m          M_Am      J_T  Javaid_T   delta_T       Ku_Jm3        HA_Am  mu0HA_T  ideal_BH_Jm3  required_H_Am provenance             source    interval
+   0  aligned 1.000000 807776.951109 1.015082      1.02 -0.004918 1.510000e+06 2.975128e+06 3.738656 204990.052455  403888.475554          C   Nieves + aligned          NA
+ 300 estimate 0.810708 654870.965718 0.822935      0.81  0.012935 8.045810e+05 1.955394e+06 2.457220 134729.080151  327435.482859          C Nieves + M05 L8 FM M05 MC only
+ 300      low 0.810023 654317.740382 0.822240      0.81  0.012240 8.025436e+05 1.952091e+06 2.453070 134501.542021  327158.870191          C Nieves + M05 L8 FM M05 MC only
+ 300     high 0.811459 655478.228510 0.823698      0.81  0.013698 8.068214e+05 1.959022e+06 2.461779 134979.064944  327739.114255          C Nieves + M05 L8 FM M05 MC only
+               points      min_T      max_T  min_J_mT   max_J_mT     dT_K    dJ_mT
+branch  panel
+cooling inset      39  704.84063  895.08594   4.56068   14.15128  2.37727  0.18378
+        main      118  309.69041  895.00901   4.65927  460.23293  3.52547  3.05586
+heating inset      40  700.28643  895.26470   2.41795    6.52592  2.37727  0.18378
+        main      118  309.69041  895.00901   2.44566    6.68599  3.52547  3.05586
+
+real	0m0.894s
+user	0m0.807s
+sys	0m0.087s
+exit 0
+
+$ python simulations/M08_comparison/plots8.py
+13 figures in PNG + SVG
+
+real	0m11.832s
+user	0m11.212s
+sys	0m0.568s
+exit 0
+
+$ python simulations/M08_comparison/test8.py
+PASS M08 trajectory summaries, gates, reported numbers, calibrations, SI scales and 13 figure pairs
+
+real	0m1.498s
+user	0m1.270s
+sys	0m0.227s
+exit 0
+
+$ sha256sum -c results/M08/analysis.sha256
+results/M08/baseline_completion/crossings.csv: OK
+results/M08/baseline_completion/decisions.csv: OK
+results/M08/baseline_completion/fits.csv: OK
+results/M08/baseline_completion/grid.csv: OK
+results/M08/baseline_completion/peaks.csv: OK
+results/M08/statistics/blocks.csv: OK
+results/M08/statistics/bootstrap_nodes.csv: OK
+results/M08/statistics/chains.csv: OK
+results/M08/statistics/checks.csv: OK
+results/M08/statistics/manifest.csv: OK
+results/M08/figures/01_current.png: OK
+results/M08/figures/01_current.svg: OK
+results/M08/figures/02_normalized.png: OK
+results/M08/figures/02_normalized.svg: OK
+results/M08/figures/03_room_temperature.png: OK
+results/M08/figures/03_room_temperature.svg: OK
+results/M08/figures/04_finite_size.png: OK
+results/M08/figures/04_finite_size.svg: OK
+results/M08/figures/05_composition.png: OK
+results/M08/figures/05_composition.svg: OK
+results/M08/figures/06_javaid.png: OK
+results/M08/figures/06_javaid.svg: OK
+results/M08/figures/07_kim_tc.png: OK
+results/M08/figures/07_kim_tc.svg: OK
+results/M08/figures/08_kim_properties.png: OK
+results/M08/figures/08_kim_properties.svg: OK
+results/M08/figures/09_pasko.png: OK
+results/M08/figures/09_pasko.svg: OK
+results/M08/figures/10_exchange.png: OK
+results/M08/figures/10_exchange.svg: OK
+results/M08/figures/11_eligibility.png: OK
+results/M08/figures/11_eligibility.svg: OK
+results/M08/figures/12_drift.png: OK
+results/M08/figures/12_drift.svg: OK
+results/M08/figures/13_uncertainty.png: OK
+results/M08/figures/13_uncertainty.svg: OK
+results/M08/experimental_comparison/branch_windows.csv: OK
+results/M08/experimental_comparison/comparability.csv: OK
+results/M08/theoretical_comparison/composition.csv: OK
+results/M08/theoretical_comparison/derived.csv: OK
+results/M08/theoretical_comparison/project_mc.csv: OK
+data/digitized/javaid_S2.csv: OK
+data/digitized/normalized.csv: OK
+data/digitized/pasko_F4.csv: OK
+data/reference_values.csv: OK
+data/source_registry.csv: OK
+data/experimental/measurements.csv: OK
+data/experimental/samples.csv: OK
+data/literature/M00_reference_values.csv: OK
+data/literature/M00_source_registry.csv: OK
+data/literature/published.csv: OK
+
+real	0m0.021s
+user	0m0.012s
+sys	0m0.008s
+exit 0
+
+$ git diff --exit-code origin/main -- python matlab data/standardized
+
+real	0m0.009s
+user	0m0.000s
+sys	0m0.007s
+exit 0
+
+$ git diff --exit-code origin/main -- results/M00 results/M01 results/M02 results/M03 results/M04 results/M05 results/M06 results/M07
+
+real	0m0.007s
+user	0m0.003s
+sys	0m0.004s
+exit 0

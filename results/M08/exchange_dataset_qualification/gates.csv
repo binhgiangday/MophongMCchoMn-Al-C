@@ -1,0 +1,11 @@
+dataset_id,sample,doi,composition,geometry,moments,pairs,connectivity,cutoff,Hamiltonian,normalization,anisotropy,provenance,simulation_eligible,reason
+nieves2017_tau_mnal,Mn50Al50,10.1103/PhysRevB.96.224411,V,V,V,V,V,V,V,V,V,V,True,Verified five-shell effective Mn spin lattice and directed pair sum; Section III anisotropy
+javaid2025_exchange,Mn100Al100,10.1016/j.jmmm.2025.172921,V,V,P,P,U,U,P,P,P,V,False,Only three resolved plot marks; no complete numerical list or cutoff; runtime UCF and anisotropy needed
+javaid2025_exchange,Mn104Al96,10.1016/j.jmmm.2025.172921,V,P,P,P,U,U,P,P,P,V,False,Missing relaxed positions and identities of four antisites; overlapping exchange clouds
+javaid2025_exchange,Mn104Al96C2,10.1016/j.jmmm.2025.172921,V,P,P,P,U,U,P,P,P,V,False,Missing coordinates including C and displaced Mn; no indexed bonds or actual input files
+edstrom2014_exchange,MnAl / Mn1.14Al0.86,10.1103/PhysRevB.90.014402,V,P,P,P,U,U,P,P,P,V,False,Fig 4 and Table I give trends and sublattice evidence; no validated complete transfer
+anand2014_exchange,Mn0.54Al0.46,10.1016/j.jallcom.2014.01.251,V,P,P,V,P,P,P,P,U,V,False,Seven pairs; occupancy and reference-spin mapping unresolved; no justified terminal cutoff or matching anisotropy
+adhikary2025_exchange,MnAl,10.1007/s00339-025-08777-4,V,P,P,P,U,U,V,P,P,V,False,Eq 1 and plot only; pair mapping missing; Fe variants out of scope
+choi2023_exchange,MnAl,10.1016/j.jmmm.2023.171513,V,P,P,U,P,U,P,P,P,V,False,J0 aggregate; neighbor counts do not split the sum
+kim2022_tc,(Mn0.5Al0.5)100-xCx,10.1016/j.jallcom.2022.165773,V,P,P,U,U,U,P,P,P,V,False,MFA and property model; no pair matrix
+pasko2013_temperatures,Mn54Al44C2,10.1051/epjconf/20134006008,V,P,U,U,U,U,U,U,U,V,False,Measured properties and phase structure only

@@ -1,0 +1,20 @@
+service,query_or_target,result,interpretation
+Drive,Javaid / Mn104Al96C2 / 172921,Main article and matching DOCX S0304885325001520-mmc1 found,No pair-specific file in inspected folder
+Drive,exchange.out / TB2J / VAMPIRE,References in papers or project report only,No exchange.out UCF MAT or indexed structures located
+Drive,Koch / New Material for Permanent Magnets,Citing papers only,Original article not located
+Drive,Anand / 165773,Anand article and Kim accepted manuscript found,Read Table 1 and Table 3 respectively
+Crossref,10.1016/j.jmmm.2025.172921,S0304885325001520; no linked relation returned,Paper p6 data on request
+Crossref,10.1016/j.jallcom.2022.165773,S0925838822021648 verified title and PII,Kim 2022
+Crossref,Choi title,10.1016/j.jmmm.2023.171513 matched S0304885323011630,Table IV is aggregate
+Crossref,10.1016/j.jallcom.2014.01.251,S0925838814004563,Anand Table 1
+Crossref,10.1063/1.1984610,Abstract identifies approximate Mn1.11Al0.89,653 K absent from abstract
+AIP,10.1063/1.1984610 publisher landing and PDF,403,Full paper inaccessible
+OpenAlex,DOIs for Koch and Javaid,Closed with no repository full text listed,Not proof of absence
+ScienceDirect / Elsevier,S0304885325001520 and S0925838822021648,403 at publisher; used Drive copies,No additional files from publisher
+Zenodo API,records?q=Mn104Al96C2 and quoted Javaid DOI,0 records for both queries,No dataset located
+DataCite API,dois?query=Mn104Al96C2 and Javaid DOI,0 records for both queries,No dataset located
+Figshare API,articles?resource_doi=10.1016/j.jmmm.2025.172921,empty list,No dataset located
+GitHub repository search,MnAl TB2J / MnAl Javaid / Mn104Al96C2 / MnAl exchange.out,empty results for each,Scope limited to connector results
+TB2J docs,readthedocs convention page,403,Checked exact wheel source instead
+PyPI,TB2J 0.7.6 wheel,digest verified; checked io_vampire.py,Default exporter is not evidence of actual author settings
+GitHub,richard-evans/vampire v6.0,energy and exchange source checked,Actual author interactions unknown

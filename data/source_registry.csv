@@ -1,10 +1,16 @@
 dataset_id,DOI_or_article_id,composition,source_location,dataset_type,verification_status,simulation_eligible,notes
 nieves2017_tau_mnal,10.1103/PhysRevB.96.224411,Mn50Al50,Section II.A; Table I (p. 224411-3); Section III and Equation (3),pair_exchange,verified,true,Research assistant verified the supervisor-supplied PDF; see docs/source_verification_nieves2017.md
-javaid2025_exchange,10.1016/j.jmmm.2025.172921,Mn100Al100,Supplement Figure S2,pair_exchange,unverified,false,Verify Hamiltonian cutoff and completeness; J4/J5 missing
-javaid2025_tc,10.1016/j.jmmm.2025.172921,Mn100Al100; Mn104Al96; Mn104Al96C2,Table 1,reference,unverified,false,Monte Carlo reference temperatures
-edstrom2014_exchange,10.1103/PhysRevB.90.014402,MnAl; Mn-rich MnAl,Figure 4,pair_exchange,unverified,false,Pending digitization and Hamiltonian verification
-anand2014_exchange,10.1016/j.jallcom.2014.01.251,MnAl,Table 1 and exchange Hamiltonian definitions,pair_exchange,unverified,false,Verify numerical values spin normalization and inter-sublattice convention
-adhikary2025_exchange,10.1007/s00339-025-08777-4,MnAl; Fe-containing materials outside scope,Figure 4,pair_exchange,unverified,false,Pending digitization and energy normalization verification
-choi2023_exchange,S0304885323011630,MnAl,Table IV,aggregate_exchange,unverified,false,Aggregate J0 only
-kim2022_tc,10.1016/j.jallcom.2022.165773,(Mn0.5Al0.5)100-xCx,Table 3,reference,unverified,false,Theoretical mean-field results
-pasko2013_temperatures,10.1051/epjconf/20134006008,Mn54Al44C2,Figures 4 and 5,reference,unverified,false,Experimental temperatures under a 1.4 T measurement field
+javaid2025_exchange,10.1016/j.jmmm.2025.172921,Mn100Al100; Mn104Al96; Mn104Al96C2,Supplement Figure S2,pair_exchange,partial,false,Verified Fig S2; category B only; missing complete indexed exchange
+javaid2025_tc,10.1016/j.jmmm.2025.172921,Mn100Al100; Mn104Al96; Mn104Al96C2,Table 1,reference,verified,false,Table 1 theoretical reference; see methods
+edstrom2014_exchange,10.1103/PhysRevB.90.014402,MnAl; Mn-rich MnAl,Figure 4,pair_exchange,partial,false,Table I and Fig 4 inspected; atom mapping incomplete
+anand2014_exchange,10.1016/j.jallcom.2014.01.251,Mn0.54Al0.46,Table 1 and exchange Hamiltonian definitions,pair_exchange,partial,false,Table 1 verified; distinct J_R and JH_R; occupancy unresolved
+adhikary2025_exchange,10.1007/s00339-025-08777-4,MnAl; Fe-containing materials outside scope,Figure 4,pair_exchange,partial,false,Eq 1 and Fig 4 inspected; no validated pair list
+choi2023_exchange,S0304885323011630,MnAl,Table IV,aggregate_exchange,verified,false,Sum J0 only; no unique pairs; DOI 10.1016/j.jmmm.2023.171513
+kim2022_tc,10.1016/j.jallcom.2022.165773,(Mn0.5Al0.5)100-xCx,Table 3,reference,verified,false,MFA Table 3; PII S0925838822021648
+pasko2013_temperatures,10.1051/epjconf/20134006008,Mn54Al44C2,Figures 4 and 5,reference,verified,false,Measured heating and cooling; no Fig 6 in this edition
+kuo1992,10.1016/0304-8853(92)90053-Q,Mn55Al45,Fig 3 p185,reference,verified,false,Cast; near 635 K; finite field
+pareti1986,10.1063/1.336723,Mn70.5Al29.5 wt.% series,Fig 7 p3827,reference,verified,false,Different composition units; secondary curve in Nieves
+koch1960,10.1063/1.1984610,Mn1.11Al0.89 approximate,Crossref abstract,reference,unverified,false,Abstract inspected; full Tc protocol unavailable
+crew1995,10.1016/S0956-716X(99)80057-0,Mn70.7Al28.2C1.1 wt.%,Table 1 and Fig 2,reference,verified,false,Mechanical alloying; mass fractions
+kohmoto2011,10.1088/1742-6596/266/1/012016,C(x)Mn(55-0.5x) balance Al,Fig 5 and discussion,reference,verified,false,Methods and discussion differ on heat treatment
+jian2015,10.1016/j.jallcom.2014.10.138,Mn53.3Al45C1.7,Figs 7 and 8,reference,verified,false,Oriented ball milled powder
