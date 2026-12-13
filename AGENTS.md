@@ -1,6 +1,6 @@
 # Scientific and engineering requirements
 
-The project studies temperature-dependent magnetism in τ-MnAl and, once sufficient validated exchange data exist, MnAlC. Complete only the milestone explicitly requested. M00 and M01 completed data and theory. M08 authorizes targeted ideal MnAl confirmation, literature and experimental comparisons, and only a fully qualified published extension to MnAlC. Later milestones require separate authorization.
+The project studies temperature-dependent magnetism in τ-MnAl and, once sufficient validated exchange data exist, MnAlC. Complete only the milestone explicitly requested. M00 and M01 completed data and theory. M09 authorizes targeted transition checks, shell and ordering analysis for ideal τ-MnAl, isolated category D sensitivity tests, published MnAlC discussion and readiness assessment only. No author requests, direct MnAlC simulations or M10. Later milestones require separate authorization.
 
 - Use a MATLAB-compatible primary implementation and GNU Octave for free execution. Python/Numba may accelerate later work. Check the installed tools and never install proprietary MATLAB.
 - Use published material parameters. Perform no new DFT calculations. Never invent exchange constants, other material parameters, citations, experimental results, or simulation output. Treat hypothetical sensitivity parameters as D and keep them outside production simulations.
