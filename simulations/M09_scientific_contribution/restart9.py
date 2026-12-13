@@ -19,6 +19,10 @@ with tempfile.TemporaryDirectory() as td:
     with np.load(root/'10000/data.npz') as data:
         for key,arr in [('x',x[5000:]),('y',y[200:]),('s',z[0]),('sums',z[1])]:
             np.testing.assert_array_equal(data[key],arr)
+    extra = run9.spec(4,625,'EX05',90112,2000,5000)
+    run9.task((extra,7000))
+    assert np.load(Path(td)/'90112/7000/data.npz')['x'].shape==(2000,14)
+    print('PASS partial segment 5000+2000')
     (root/'5000/data.npz').write_bytes(b'fixture')
     try:
         run9.task((j,10000))

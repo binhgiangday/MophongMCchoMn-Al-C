@@ -44,7 +44,8 @@ def task(args):
     s,sums,graph,rng = create(L,job['start'],job['seed'],mat)
     previous = ''
     duration = 0.
-    for end in range(UNITS,stop+1,UNITS):
+    for start in range(0,stop,UNITS):
+        end = min(start+UNITS,stop)
         part = folder/str(end)
         if part.exists():
             info = json.loads((part/'meta.json').read_text())
@@ -55,7 +56,7 @@ def task(args):
                 rng.bit_generator.state = json.loads(str(f['rng']))
         else:
             tick = time.perf_counter()
-            x,y = chunk(s,sums,graph,rng,mat,L,job['T'],UNITS)
+            x,y = chunk(s,sums,graph,rng,mat,L,job['T'],end-start)
             with tempfile.TemporaryDirectory(dir=folder) as tmp:
                 p = Path(tmp)
                 np.savez(p/'data.npz',x=x,y=y,s=s,sums=sums,rng=json.dumps(rng.bit_generator.state))
@@ -83,7 +84,7 @@ def batch(name,jobs):
     count = jobs[0]['equil']+jobs[0]['measure']
     assert all(j['equil']+j['measure']==count and j['L']==jobs[0]['L'] for j in jobs)
     total = len(jobs)*count*jobs[0]['L']**3
-    size = count*len(jobs)*125+len(jobs)*count//UNITS*jobs[0]['L']**3*24
+    size = count*len(jobs)*125+len(jobs)*((count+UNITS-1)//UNITS)*jobs[0]['L']**3*24
     hist = [json.loads(p.read_text()) for p in folder.glob('*.timing')]
     rate = sum(h['attempts'] for h in hist)/sum(h['wall'] for h in hist) if hist else 5.41e6
     print('plan',name,jobs[0]['L']**3,'sites',len(jobs),'chains',jobs[0]['equil'],jobs[0]['measure'],
