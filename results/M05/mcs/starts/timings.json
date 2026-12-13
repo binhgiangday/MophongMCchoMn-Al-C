@@ -1,0 +1,90 @@
+{
+  "wall": 12.94863622399862,
+  "attempts": 215040000,
+  "chains": [
+    {
+      "L": 8,
+      "T": 625,
+      "start": "random",
+      "seed": 50030,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.0020069799793418497,
+      "npz_io": 0.2895156600570772,
+      "sampling": 4.190542648255359,
+      "checkpoint_other": 0.03447587072150782,
+      "analysis": 0.012210257002152503,
+      "status": "complete"
+    },
+    {
+      "L": 8,
+      "T": 625,
+      "start": "random",
+      "seed": 50031,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.00183875800576061,
+      "npz_io": 0.2871505540970247,
+      "sampling": 3.968784469849197,
+      "checkpoint_other": 0.03647664905292913,
+      "analysis": 0.011888584005646408,
+      "status": "complete"
+    },
+    {
+      "L": 8,
+      "T": 625,
+      "start": "random",
+      "seed": 50032,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.0009420930000487715,
+      "npz_io": 0.2731021130166482,
+      "sampling": 3.2364716306328773,
+      "checkpoint_other": 0.026931311353109777,
+      "analysis": 0.010340361972339451,
+      "status": "complete"
+    },
+    {
+      "L": 8,
+      "T": 625,
+      "start": "a-afm",
+      "seed": 50033,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.0009109259990509599,
+      "npz_io": 0.2701108439650852,
+      "sampling": 3.286568481416907,
+      "checkpoint_other": 0.028225189627846703,
+      "analysis": 0.010568614001385868,
+      "status": "complete"
+    },
+    {
+      "L": 8,
+      "T": 625,
+      "start": "a-afm",
+      "seed": 50034,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.0009205809910781682,
+      "npz_io": 0.275045423040865,
+      "sampling": 4.4606123198755085,
+      "checkpoint_other": 0.06443324609426782,
+      "analysis": 0.010739258985267952,
+      "status": "complete"
+    },
+    {
+      "L": 8,
+      "T": 625,
+      "start": "a-afm",
+      "seed": 50035,
+      "equil": 20000,
+      "measure": 50000,
+      "init": 0.0009203110239468515,
+      "npz_io": 0.4230129540374037,
+      "sampling": 4.317005415214226,
+      "checkpoint_other": 0.05730425473302603,
+      "analysis": 0.010581893991911784,
+      "status": "complete"
+    }
+  ]
+}

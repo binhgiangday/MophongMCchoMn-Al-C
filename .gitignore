@@ -29,3 +29,6 @@ __pycache__/
 # M04 complete raw segments are distributed as separate checked ZIPs.
 /results/M04/*.zip
 /results/M04/*/*/seed*/
+!/results/M05/
+/results/M05/raw/
+/results/M05/*.zip

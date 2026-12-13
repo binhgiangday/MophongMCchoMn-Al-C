@@ -1,0 +1,106 @@
+{
+  "revision": "72970a2699f41f7a1f2e51fa5741a1b87fa7dbbd",
+  "material": {
+    "dataset": "nieves2017_tau_mnal",
+    "DOI": "10.1103/PhysRevB.96.224411",
+    "hashes": [
+      "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+      "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+    ],
+    "J": [
+      34.749,
+      20.926,
+      15.089,
+      -7.456,
+      5.225
+    ],
+    "kB": 0.08617333262,
+    "ku": 0.2484120611635383,
+    "Ms": 807776.9511087573,
+    "mu0": 1.25663706127e-06
+  },
+  "backend": "numba-sequential-pcg64",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "numba": "0.68.1",
+  "hashes": {
+    "python/solver.py": "f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f",
+    "python/observables.py": "44b5541e9ad389d3024d6b359543ac883a1c5c281ca206ede66dfb5b86b02311",
+    "python/simulation.py": "6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6"
+  },
+  "jobs": [
+    {
+      "L": 8,
+      "T": 900,
+      "start": "fm",
+      "seed": 50040,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "fm",
+      "seed": 50041,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "fm",
+      "seed": 50042,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "random",
+      "seed": 50043,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "random",
+      "seed": 50044,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "random",
+      "seed": 50045,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "a-afm",
+      "seed": 50046,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "a-afm",
+      "seed": 50047,
+      "equil": 10000,
+      "measure": 20000
+    },
+    {
+      "L": 8,
+      "T": 900,
+      "start": "a-afm",
+      "seed": 50048,
+      "equil": 10000,
+      "measure": 20000
+    }
+  ],
+  "stop": null
+}
