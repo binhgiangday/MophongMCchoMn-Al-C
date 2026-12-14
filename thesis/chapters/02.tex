@@ -1,0 +1,133 @@
+\chapter{MÔ HÌNH VÀ PHƯƠNG PHÁP MONTE CARLO}
+\section{Hamiltonian và hệ đơn vị}
+Mạng có $N=L^3$ ô, biên tuần hoàn theo ba hướng. Vì $a\ne c$, ba cạnh bằng nhau theo số ô nhưng khác nhau theo độ dài vật lý. Spin cổ điển $\mathbf s_i$ là vectơ đơn vị ba thành phần. Năng lượng tính theo meV, khoảng cách theo Å, nhiệt độ theo K. Theo quy ước tổng có hướng của dự án \cite{nieves,repo},
+\begin{equation}\label{eq:H}
+ H=-\frac{1}{2}\sum_i\sum_{j\in\mathcal N(i)}
+ J_{ij}\mathbf s_i\cdot\mathbf s_j-k_u\sum_i s_{iz}^2 .
+\end{equation}
+Mỗi liên kết xuất hiện hai lần. Với dấu trừ ở phương trình~\eqref{eq:H}, $J>0$ ưu tiên song song, $J<0$ ưu tiên đối song. Hệ có $k_u>0$ nên cả hai chiều $\pm z$ đều thuận lợi. Không có trường ngoài hoặc tương tác lưỡng cực. Bộ năm lớp được ký hiệu EX05.
+
+\begin{table}[H]\bang
+\caption{Hình học và trao đổi trong EX05}\label{t:j}
+\begin{tabular}{ccrrr}\toprule
+Lớp & Độ dời đại diện & $z_n$ & $J_n$ (meV) & $z_nJ_n$ (meV)\\\midrule
+1 & $(1,0,0)$ &4& 34,749 &138,996\\
+2 & $(0,0,1)$ &2& 20,926 &41,852\\
+3 & $(1,1,0)$ &4& 15,089 &60,356\\
+4 & $(1,0,1)$ &8& $-7{,}456$ & $-59{,}648$\\
+5 & $(1,1,1)$ &8& 5,225 &41,800\\\midrule
+Tổng &&26&&223,356\\\bottomrule\end{tabular}
+\src{Nguồn số liệu gốc ở Bảng I của Nieves và cộng sự \cite{nieves}. Cột cuối tính theo bội.}
+\end{table}
+Mục III của Nieves báo thể tích 26,358 Å$^3$. Tích ba cạnh đã làm tròn trong Bảng I cho 26,360156825 Å$^3$. M00 lưu cả hai và dùng tích ba cạnh khi đổi đơn vị. Bảng I của bài gốc in $39\times10^{-24}$ J/nguyên tử, còn mục III dùng $39{,}8\times10^{-24}$ J/nguyên tử. Mô hình giữ lựa chọn mục III của M00. Chia cho $1{,}602176634\times10^{-22}$ J/meV được $k_u=0{,}248412061$ meV/spin. Không nhân thêm bình phương mômen vào $J_n$, vì các hệ số đã gắn với spin đơn vị.
+
+\section{Năng lượng cấu hình và biến thiên cục bộ}
+Nếu mọi spin dọc $+z$, tích vô hướng của mỗi cặp bằng một. Do đó $e_{\mathrm{FM}}=H/N=-223{,}356/2-k_u=-111{,}926412061$ meV/spin. Quay đồng thời toàn mạng sang $x$ giữ nguyên trao đổi và làm tăng năng lượng mỗi spin đúng $k_u$. Phép quay toàn mạng kiểm tra riêng dấu dị hướng.
+
+Khi chỉ quay spin $i$ từ $\mathbf s$ thành $\mathbf s'$, phần năng lượng thay đổi là
+\begin{equation}\label{eq:dE}
+ \Delta H=-(\mathbf s'-\mathbf s)\cdot\underbrace{\sum_{j\in\mathcal N(i)}J_{ij}\mathbf s_j}_{\mathbf h_i}
+ -k_u[(s'_z)^2-s_z^2].
+\end{equation}
+Hai tổng con khi $i$ là đầu và khi $i$ là cuối của liên kết thay đổi như nhau. Chúng triệt tiêu hệ số $1/2$. Vectơ $\mathbf h_i$ có đơn vị năng lượng. Ở nền FM dọc $z$, quay riêng một spin sang $x$ tốn $223{,}604412061$ meV. Nhầm phép quay này với phép quay cả hệ sẽ làm sai kiểm thử năng lượng.
+
+\section{Từ phân bố chính tắc đến bước Metropolis}
+Ở $T>0$, cấu hình $X$ có mật độ xác suất $\pi(X)\propto\exp[-H(X)/(k_BT)]$ với $k_B=0{,}08617333262$ meV/K. Thuật toán Metropolis \cite{metro} chọn một vị trí ngẫu nhiên và đề xuất hướng mới trên mặt cầu. Đặt $u$ đều trên $[-1,1]$, $\phi$ đều trên $[0,2\pi)$, độc lập, rồi tính
+\begin{equation}
+ \mathbf s'=(\sqrt{1-u^2}\cos\phi,\sqrt{1-u^2}\sin\phi,u).
+\end{equation}
+Vì $u=\cos\theta$, phần tử góc khối có độ lớn $d\phi\,du$. Lấy đều $\theta$ sẽ cho quá nhiều điểm gần hai cực. Đề xuất đối xứng giữa hai cấu hình, nên chọn
+\begin{equation}
+ A(X\to X')=\min\{1,\exp[-\Delta H/(k_BT)]\}.
+\end{equation}
+Tỉ số xác suất chấp nhận thuận và ngược bằng $\pi(X')/\pi(X)$. Đây là điều kiện cân bằng chi tiết. Cho phép các bước tăng năng lượng là cần thiết để mô tả dao động nhiệt. Nếu chỉ nhận bước hạ năng lượng, chuỗi có thể bị kẹt trong một cực tiểu.
+
+Một lượt quét (sweep) gồm $N$ lần thử có hoàn lại. Một spin có thể được chọn nhiều lần trong khi một spin khác chưa được chọn. Các cấu hình bị từ chối vẫn góp vào thời gian lưu của trạng thái cũ. Chỉ ghi nhận các thay đổi được chấp nhận sẽ thiên lệch phân bố quan sát. Số sweep đo công sức lấy mẫu, không phải thời gian động lực học tính bằng giây.
+
+\section{Các phép đối chứng có thể giải bằng tay}
+\subsection{Đặc trưng của đề xuất đẳng hướng}
+Theo đối xứng quay của phép đề xuất, ba thành phần có trung bình bằng không và phương sai bằng nhau. Với $u=s_z$ phân bố đều trên đoạn $[-1,1]$, tích phân trực tiếp cho
+\begin{equation}
+ \langle u^{2p}\rangle=\frac12\int_{-1}^1 u^{2p}\,du
+ =\frac{1}{2p+1},\qquad \langle u^{2p+1}\rangle=0.
+\end{equation}
+Suy ra mômen bậc hai bằng $1/3$ và bậc bốn bằng $1/5$. Nếu chọn $\theta$ đều thay vì chọn $u$ đều thì trung bình $\cos^2\theta$ lại là $1/2$. Phép kiểm chuẩn vectơ sẽ không phân biệt được hai thuật toán, trong khi phép kiểm mômen sẽ phát hiện sai lệch này.
+
+Khi tắt cả trao đổi và dị hướng trong bài toán kiểm thử, mọi đề xuất đều được nhận. Một sweep chọn vị trí có hoàn lại nên ngay cả ở giới hạn này chưa chắc đã thay hết cấu hình ban đầu. Sau $s$ sweep, xác suất một vị trí vẫn chưa được chọn bằng $(1-1/N)^{Ns}$. Đây là một nguồn tương quan thời gian chỉ do cách chọn vị trí, tồn tại ngay cả khi năng lượng không có rào thế.
+
+\subsection{Phân bố tương đối của hai spin}
+Đối với hai spin liên kết bởi năng lượng $-Ju$, $u$ là cosin của góc giữa chúng. Tích phân góc phương vị và hướng của spin thứ nhất cho mật độ chuẩn hóa
+\begin{equation}
+ p(u\mid x)=\frac{x\,e^{xu}}{2\sinh x},\quad
+ x=\frac{J}{k_BT},\quad -1\le u\le 1 .
+\end{equation}
+Khi $x$ tiến tới không, mật độ tiến tới $1/2$. Lấy đạo hàm logarit hàm phân hoạch theo $x$ lần thứ nhất và lần thứ hai cho
+\begin{equation}
+ C(x)=\coth x-\frac{1}{x},\qquad
+ {\rm Var}(u)=\frac{1}{x^2}-\frac{1}{\sinh^2 x}.
+\end{equation}
+Ở $x$ rất nhỏ, hai số hạng riêng đều lớn, phép trừ có thể mất chữ số có nghĩa. Khai triển $C=x/3-x^3/45+\cdots$ cho phép kiểm giới hạn $C(0)=0$. Tương quan đổi dấu khi đổi dấu $J$, còn tích $-JC$ vẫn không dương. Như vậy một liên kết phản sắt từ cô lập có thể hạ nội năng. Dấu dương của năng lượng lớp bốn trong mạng nhiều liên kết là hệ quả của môi trường cạnh tranh.
+
+\subsection{Vòng kiểm tra tính thuận nghịch}
+Xét một đường đi gồm ba cấu hình $X_1$, $X_2$, $X_3$ và quay lại $X_1$. Tổng ba hiệu năng lượng phải bằng không. Tích các tỉ số xác suất chuyển thuận và ngược dọc vòng theo quy tắc Metropolis cũng bằng một vì các thừa số Boltzmann triệt tiêu. Đây là một cách suy luận về cân bằng chi tiết. Trong triển khai số, có thể kiểm tra đơn giản hơn bằng cách quay một spin rồi tính chi phí khôi phục từ đúng cấu hình mới. Hai hiệu phải trái dấu và cùng độ lớn trong sai số số học.
+
+Xét trường hợp thay một spin đơn vị trên nền FM thành hướng ngược lại dọc $z$. Dị hướng không đổi vì hai hình chiếu có cùng bình phương. Năng lượng tăng $2\sum_nz_nJ_n=446{,}712$ meV. Nếu quay ngược cả mạng thì tích mọi cặp và mọi bình phương đều giữ nguyên. Hai thao tác có cùng điểm cuối cho spin được chọn nhưng khác nhau về môi trường. Đây cũng là lý do phải cập nhật láng giềng theo cấu hình hiện hành.
+
+\section{Các đại lượng nhiệt động}
+Với $e=H/N$, $\mathbf m=N^{-1}\sum_i\mathbf s_i$ và $m=\|\mathbf m\|$, ta tính
+\begin{align}
+ M_{\mathrm{amp}}&=\frac{\mu_{\mathrm{eff}}}{a^2c}\langle m\rangle,&
+ P_{\mathrm{amp}}&=\mu_0 M_{\mathrm{amp}},\\
+ \chi_m&=\frac{N}{k_BT}(\langle m^2\rangle-\langle m\rangle^2),&
+ C_V&=\frac{N}{k_BT^2}(\langle e^2\rangle-\langle e\rangle^2).
+ \label{eq:obs}
+\end{align}
+Thể tích trong phép quy đổi từ độ dùng m$^3$ và mômen dùng A\,m$^2$. Giá trị $\mu_0\mu_{\mathrm{eff}}/(a^2c)$ xấp xỉ 1,01508 T. $C_V$ là phần nhiệt dung từ trên mỗi spin, chưa bao gồm dao động mạng. $\chi_m$ có đơn vị meV$^{-1}$ và đo dao động biên độ. Đáp ứng với trường năng lượng liên hợp theo $z$ sử dụng phương sai của $m_z$. Thay $m_z$ bằng $|m_z|$ lại cho chỉ báo thứ ba.
+
+Ví dụ, một chuỗi dành nửa thời gian ở $+z$, nửa còn lại ở $-z$ và luôn có mômen tổng bão hòa sẽ cho $\langle m_z\rangle=0$, $\langle m\rangle=1$ và $\chi_m=0$. Phương sai $m_z$ khi đó bằng một. Ví dụ này giải thích tại sao kiểm tra hội tụ phải gắn với từng đại lượng.
+
+\section{Trật tự so le và tương quan theo lớp}
+Với tọa độ nguyên $(x_i,y_i,z_i)$ ta gán các trọng số $\eta_i^A=(-1)^{z_i}$, $\eta_i^C=(-1)^{x_i+y_i}$, $\eta_i^G=(-1)^{x_i+y_i+z_i}$. Vectơ $\mathbf m_p=N^{-1}\sum_i\eta_i^p\mathbf s_i$ đạt độ lớn một trong cấu hình lý tưởng tương ứng. Kênh A phát hiện các mặt ngược chiều. Kênh C phát hiện các chuỗi dọc $z$ xen kẽ trong mặt, còn G đổi dấu theo cả ba hướng.
+
+Gọi $\mathcal N_n(i)$ là lớp thứ $n$ của spin $i$. Trung bình tích vô hướng có hướng và năng lượng trao đổi tương ứng là
+\begin{equation}\label{eq:C}
+ C_n=\frac{\sum_i\sum_{j\in\mathcal N_n(i)}\mathbf s_i\cdot\mathbf s_j}{Nz_n},
+ \qquad e_n=-\tfrac12 z_n J_n C_n .
+\end{equation}
+Đại lượng $C_n$ đo cách các spin sắp xếp, còn $J_n$ là tham số năng lượng. Một lớp có $J_n<0$ vẫn có thể cho $C_n>0$ nếu những liên kết khác giữ các spin gần song song. Tổng $\sum_ne_n-k_u\langle s_{iz}^2\rangle_i$ phải khớp $H/N$ trên cùng cấu hình.
+
+Để so các chu kỳ khác nhau, với $\mathbf q$ tính bằng radian trên ô và $\mathbf r_i$ theo tọa độ nguyên, dùng
+\begin{equation}
+ S(\mathbf q)=\frac1N\left\|\sum_i\mathbf s_i e^{\mathrm i\mathbf q\cdot\mathbf r_i}\right\|^2,\qquad
+ J(\mathbf q)=\sum_{\boldsymbol\delta}J_{\boldsymbol\delta}\cos(\mathbf q\cdot\boldsymbol\delta).
+\end{equation}
+$J(\mathbf q)$ chỉ phụ thuộc các liên kết. $S(\mathbf q)$ phụ thuộc cấu hình nhiệt. Tại $\mathbf q=0$ có $S/N=m^2$, tại $(0,0,\pi)$ có $S/N=\|\mathbf m_A\|^2$. Biên tuần hoàn yêu cầu $q_\alpha L_\alpha/(2\pi)$ nguyên.
+
+\section{Sai số thống kê và lựa chọn đỉnh}
+\subsection{Tương quan thời gian}
+Các phép đo liên tiếp chia sẻ nhiều spin nên thường tương quan. Với $n$ mẫu, hệ số tự tương quan chuẩn hóa $\rho(t)$ và cửa sổ cắt $W$, định nghĩa
+\begin{equation}
+ \tau_{\mathrm{int}}=\tfrac12+\sum_{t=1}^W\rho(t),\qquad
+ N_{\mathrm{eff}}\simeq\frac{n}{2\tau_{\mathrm{int}}}.
+\end{equation}
+Chẳng hạn với 50.000 mẫu và $\tau_{\mathrm{int}}=250$ khoảng lấy mẫu, chỉ còn xấp xỉ 100 mẫu độc lập tương đương. Với phép đo cách nhau 25 sweep, phải đổi cả thời gian tương quan và độ rộng khối về cùng đơn vị.
+
+Mỗi chuỗi được chia thành 20 khối liên tiếp. Quy trình M05–M09 \cite{repo} yêu cầu ít nhất 100 mẫu hiệu dụng và độ rộng khối ít nhất $5\tau_{\mathrm{int}}$ cho kênh cần kiểm tra. Tỉ số sai số chuẩn khi chia 20 và 40 khối được xét trong khoảng 0,6–1,6. Các kiểm tra bổ sung so hai nửa, trung bình tích lũy, các hạt giống ngẫu nhiên (seed) và trạng thái đầu.
+
+Với $B$ khối và ước lượng $\theta_{(-b)}$ khi bỏ khối $b$, sai số chuẩn jackknife là
+\begin{equation}
+ \mathrm{SE}_{\mathrm{JK}}=\sqrt{\frac{B-1}{B}\sum_b(\theta_{(-b)}-\bar\theta)^2}.
+\end{equation}
+Mỗi lần bỏ khối, chương trình tính lại cả tổ hợp phi tuyến từ các mômen. Dự án dùng giá trị lớn hơn giữa sai số jackknife và sai số từ biến thiên giữa các seed. Đây là cách hạn chế đánh giá thấp sai số khi các chuỗi có trung bình khác nhau.
+
+\subsection{Đỉnh rời rạc và ngoại suy}
+Trên tập nhiệt độ $\mathcal G_L$, ký hiệu $T^*(L)=\arg\max_{T\in\mathcal G_L}\chi_m(T,L)$. Một đỉnh bên trong lưới cần cả nút cực đại và hai nút kề đạt kiểm tra. Quy trình lấy mẫu lại (bootstrap) chọn seed rồi khối theo seed, giữ đồng bộ các đại lượng cùng nguồn, chọn lại đỉnh trong 1.500 lượt. Hai phân vị 2,5 và 97,5 phần trăm mô tả bất định do lấy mẫu trên lưới. Nửa bước nhiệt được báo riêng.
+
+Khi khảo sát quy luật kích thước hữu hạn, ta thử $T^*(L)=T_\infty+bL^{-1/\nu}$ và so với mô hình hằng. Hai số mũ tham chiếu $\nu=0{,}63002$ và $0{,}7112$ được lấy theo hồ sơ M06 \cite{hasen,campo,repo}. Không ước lượng đồng thời $\nu$ và $T_\infty$ từ bốn điểm. So sánh thêm hai tỉ số mômen \cite{binder,repo}
+\begin{equation}
+ U_{4,z}=1-\frac{\langle m_z^4\rangle}{3\langle m_z^2\rangle^2},\qquad
+ Q_m=\frac{\langle m^4\rangle}{\langle m^2\rangle^2}.
+\end{equation}
+Một giao điểm chỉ được xét sơ bộ khi ít nhất 80\% lượt lấy mẫu lại cho đúng một nghiệm. Sự ổn định khi bỏ cỡ nhỏ nhất là một phép kiểm riêng. Chọn một số mũ chỉ vì giao trục gần số đo công bố sẽ làm mất tính độc lập của phép đối chiếu.
+
+\input{chapters/thongke}

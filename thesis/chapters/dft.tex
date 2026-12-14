@@ -1,0 +1,66 @@
+\section{Từ cấu trúc điện tử đến tương tác trao đổi}
+\subsection{Các mức gần đúng trong bài toán nhiều hạt}
+Một ô mạng gồm Mn và Al có các electron hóa trị chuyển động trong thế do hạt nhân và do các electron khác tạo ra. Tính chất từ phụ thuộc độ lấp đầy vùng năng lượng, lai hóa và phân cực spin. Thay đổi vị trí C hoặc tạo sai vị trí Mn làm thay đổi thế này. Vì vậy không thể suy ra độ lớn các liên kết quanh C chỉ từ khoảng cách hình học.
+
+Trong gần đúng Born–Oppenheimer, xét các vị trí hạt nhân $\{\mathbf R_I\}$ cố định khi giải bài toán điện tử. Với mỗi cấu trúc, năng lượng trạng thái cơ bản điện tử cộng lực đẩy hạt nhân xác định năng lượng để so các cấu hình nguyên tử. Tối ưu vị trí nguyên tử và khảo sát đồng thời trật tự từ có thể làm đổi kết quả so với giữ cố định cấu trúc. Các công trình dùng cấu trúc khác nhau cần được đọc trong điều kiện đó \cite{sakuma,edstrom,javaid}.
+
+Hai định lý Hohenberg–Kohn đặt cơ sở cho việc dùng mật độ electron trạng thái cơ bản làm biến trung tâm và tìm năng lượng bằng nguyên lý biến phân. Theo cách biểu diễn Kohn–Sham, trong đơn vị nguyên tử và khi chưa viết tường minh tương tác spin–quỹ đạo, có thể mô tả phiếm hàm ở trường hợp đồng trục dưới dạng
+\begin{align}
+ E[n_\uparrow,n_\downarrow]={}&T_s+\int v_{\rm ext}(\mathbf r)n(\mathbf r)\,d^3r
+ +E_{\rm H}[n]\notag\\
+ &+E_{\rm xc}[n_\uparrow,n_\downarrow]+E_{\rm ion}.
+\end{align}
+Ở đây $n=n_\uparrow+n_\downarrow$, $T_s$ là động năng hệ phụ không tương tác, $E_{\rm H}$ là năng lượng Coulomb cổ điển, $E_{\rm ion}$ là năng lượng đẩy giữa hạt nhân. Thành phần trao đổi và tương quan $E_{\rm xc}$ còn chứa phần chênh động năng so với hệ phụ. Tên gọi trao đổi trong phiếm hàm không có nghĩa có thể đọc trực tiếp $J_{ij}$ từ giá trị $E_{\rm xc}$.
+
+\subsection{Tự hợp và phân cực spin}
+Với mỗi kênh spin $\sigma$, biến phân có ràng buộc trực chuẩn cho hệ phương trình một hạt
+\begin{equation}
+ \left[-\tfrac12\nabla^2+v_{\rm ext}+v_{\rm H}
+ +\frac{\delta E_{\rm xc}}{\delta n_\sigma}\right]\psi_{\ell\sigma}
+ =\epsilon_{\ell\sigma}\psi_{\ell\sigma}.
+\end{equation}
+Thế phụ thuộc vào mật độ chưa biết. Trong tính toán tự hợp, mật độ đầu tạo thế, các trạng thái thu được cho mật độ mới $n_\sigma=\sum_\ell f_{\ell\sigma}|\psi_{\ell\sigma}|^2$ với $f_{\ell\sigma}$ là độ chiếm. Sau trộn mật độ, quá trình lặp tiếp tục đến khi đạt ngưỡng hội tụ. Sự chênh lệch mật độ hai kênh quyết định thành phần spin của mômen. Khi lấy tích phân theo từng miền nguyên tử, mômen cục bộ còn phụ thuộc cách chia miền.
+
+Xấp xỉ mật độ địa phương dùng mật độ tại điểm đang xét. Gần đúng gradient suy rộng còn sử dụng biến thiên mật độ. Wei và cộng sự \cite{wei} dùng phương pháp tính vùng với GGA-PBE để khảo sát ảnh hưởng thể tích ô. Các đường mật độ trạng thái và mômen theo thể tích trong Hình 9–10 của họ giải thích vì sao một thay đổi mạng có thể tác động lên mômen. Đồ án chỉ dùng kết quả công bố và không thực hiện vòng lặp tự hợp mới.
+
+\subsection{Tương tác spin–quỹ đạo và năng lượng dị hướng}
+Nếu chỉ có trao đổi đẳng hướng thì quay đồng thời mọi spin giữ nguyên mọi tích vô hướng. Để năng lượng phụ thuộc hướng từ hóa so với tinh thể phải có cơ chế gắn spin với mạng. Tương tác spin–quỹ đạo dạng $\xi\,\mathbf L\cdot\mathbf S$ cung cấp một cơ chế như vậy. Mạng làm các trạng thái quỹ đạo theo các hướng khác nhau có môi trường đối xứng khác nhau. Thay đổi hướng từ hóa khi có SOC có thể làm đổi năng lượng.
+
+Chọn quy ước $\mathrm{MAE}=E_{[100]}-E_{[001]}$. MAE dương ưu tiên trục $c$ trong cặp phương đem so. Nếu báo năng lượng trên ô có hai đơn vị công thức, phải chia hai trước khi đối chiếu với ô một spin. Nếu chỉ có một số hạng dị hướng, phép chia năng lượng cho thể tích cùng ô cho $K_u$. Vì MAE thường là hiệu nhỏ giữa hai năng lượng lớn, cần kiểm tra lưới điểm $\mathbf k$, độ hội tụ điện tử, cấu trúc và quy ước dấu trong từng bài. Mô hình nhiệt giữ $k_u$ cố định trong Hamiltonian. Một hằng số hiệu dụng suy từ năng lượng tự do ở nhiệt độ hữu hạn có thể thay đổi do dao động spin.
+
+\subsection{Hai con đường xác định hệ số cặp}
+Với cách tính xoắn spin tĩnh thường gọi là frozen magnon, xét cấu hình thử
+\begin{equation}
+ \mathbf s_i=(\sin\theta\cos\varphi_i,\sin\theta\sin\varphi_i,\cos\theta),
+ \qquad \varphi_i=\mathbf q\cdot\mathbf r_i .
+\end{equation}
+Thế vào mô hình cặp đẳng hướng có đối xứng tịnh tiến, hiệu năng lượng trao đổi trên spin so với $\mathbf q=0$ ở cùng góc nón là
+\begin{equation}
+ \Delta e(\mathbf q,\theta)=\tfrac12\sin^2\theta
+ \left[J(\mathbf 0)-J(\mathbf q)\right].
+\end{equation}
+Khi có đủ vectơ sóng và mô hình cặp thích hợp, có thể khớp các hệ số Fourier để suy ra trao đổi trong không gian thực. Nếu chỉ biết năng lượng FM và A-AFM, một hiệu năng lượng chỉ cho một tổ hợp hệ số. Trong mô hình năm lớp, phép so đó không tách riêng được ba lớp nối mặt.
+
+Phương pháp Liechtenstein–Katsnelson–Antropov–Gubanov (LKAG) sử dụng biến thiên năng lượng do những phép quay nhỏ của các mômen quanh trạng thái tham chiếu. Theo định lý lực từ, biến thiên được ước lượng từ cấu trúc điện tử trong gần đúng thế cố định. Tích các độ tách spin cục bộ và hàm Green truyền giữa hai vị trí cho thông tin theo cặp. Trạng thái tham chiếu, cách định nghĩa mômen và quy ước Hamiltonian có thể làm các con số trích dẫn khác nhau. Đây là mô tả phương pháp, không phải khẳng định tất cả bài trong thư viện dùng cùng một triển khai.
+
+\subsection{Kiểm tra khả năng chuyển tham số}
+Giả sử một tài liệu ghi $H'=-\sum_{i<j}\mathcal J_{ij}\boldsymbol\mu_i\cdot\boldsymbol\mu_j$ với mômen có độ lớn cố định. Khi thay $\boldsymbol\mu_i=\mu_i\mathbf s_i$, hệ số trên spin đơn vị là $\mathcal J_{ij}\mu_i\mu_j$. Nếu tài liệu ban đầu đã dùng spin đơn vị thì không còn phép nhân này. Nếu tổng chạy trên cả hai chiều mà thiếu hệ số một nửa, phải kiểm tra thêm hệ số hai. Hai phép đổi là độc lập. Chỉ một trong hai thao tác sai cũng có thể làm sai toàn bộ thang nhiệt.
+
+\begin{table}[H]\bang\caption{Mức thông tin về trao đổi và phạm vi sử dụng}
+\begin{tabularx}{\linewidth}{@{}p{31mm}XX@{}}\toprule
+Nguồn & Dữ liệu có thể nhận biết & Quyết định\\\midrule
+Nieves \cite{nieves}&Năm lớp có bội và hình học cho MnAl lý tưởng& Bộ đầu vào duy nhất của tính toán chính\\
+Edström \cite{edstrom}& So sánh hợp kim L1$_0$, kể cả lệch hợp thức& Đối chiếu ảnh hưởng thành phần\\
+Choi \cite{choi}& Tổng trao đổi trong Bảng IV, bản thảo& Không đảo tổng thành từng lớp\\
+Javaid \cite{javaid}& Hình S2 theo khoảng cách cho các siêu ô khác nhau& Thiếu ánh xạ cặp và độ dời tuần hoàn\\
+Kim \cite{kim}& Nhiệt độ theo trường trung bình, Bảng 3& So xu hướng theo C trong cùng nghiên cứu\\
+Adhikary \cite{adhikary}& Cấu hình có pha tạp và thay đổi môi trường& Không ghép vào bộ năm lớp\\\bottomrule
+\end{tabularx}
+\end{table}
+\hinh{810}{Các điểm trao đổi theo khoảng cách của Javaid}{M08 số hóa Hình S2 \cite{javaid}. Các nhóm điểm gần nhau chưa phân giải được từng liên kết.}
+Trong Hình~\ref{f:810}, hoành độ là khoảng cách vô hướng. Đối với một siêu ô có nhiều loại vị trí, hai cặp cùng khoảng cách có thể thuộc hai môi trường hóa học khác nhau. Ngay cả khi đọc chính xác độ cao mọi điểm, vẫn cần chỉ số hai nguyên tử, vectơ dịch ô và bội để lập ma trận láng giềng. Việc xem một điểm không đọc được là liên kết bằng không sẽ thay đổi cả năng lượng và phổ trao đổi.
+
+Với trường hợp Mn$_{104}$Al$_{96}$C$_2$, Bảng S1 của Javaid và cộng sự cho mômen Mn thông thường 2,37, Mn sai vị trí $-3{,}01$ và Mn ở gần C $-2{,}02$ theo đơn vị $\mu_B$. Không thể biểu diễn đồng thời những giá trị này bằng cách nhân mọi spin của mô hình nền với một hằng số. Hướng nghiên cứu hợp lý là lập bảng môi trường cục bộ trước, sau đó mới xây dựng mô hình đa phân mạng khi dữ liệu đủ.
+
+\duong{data/digitized/javaid_S2.csv}
+

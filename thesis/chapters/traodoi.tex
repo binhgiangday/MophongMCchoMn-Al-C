@@ -1,0 +1,206 @@
+\section{Vì sao lớp thứ năm quyết định thứ tự giữa các mặt?}
+\subsection{Sự khác nhau giữa trọng số và khả năng nối mặt}
+\hinh{704}{Trọng số trao đổi và cạnh tranh giữa các cấu hình thẳng hàng}{M07, tổng theo bội và so sánh năng lượng trên spin ở giới hạn cấu hình lý tưởng.}
+Lớp một có $J_1$ lớn nhất và đóng góp 138,996 meV vào tổng trao đổi của các láng giềng trong cấu hình FM. Nhưng mọi độ dời của lớp này nằm trong mặt đáy. Đảo đồng thời tất cả spin của một mặt không làm thay đổi một tích vô hướng nào của lớp một. Lớp ba cũng có tính chất đó. Chính các lớp hai, bốn và năm mới phân biệt hai mặt liên tiếp cùng chiều hay ngược chiều.
+
+\begin{table}[H]\bang\caption{Ảnh hưởng của giới hạn lớp trong M07}
+\begin{tabular}{lrrrl}\toprule
+Mô hình & $\sum z_nJ_n$ & $e_{\rm FM}$ & $e_{\rm A}$ & Chỉ báo, nút (K)\\\midrule
+EX01&138,996&$-69{,}746$&$-69{,}746$&Từng mặt, 375\\
+EX02&180,848&$-90{,}672$&$-48{,}820$&FM, 525\\
+EX03&241,204&$-120{,}850$&$-78{,}998$&FM, 725 chưa đạt\\
+EX04&181,556&$-91{,}026$&$-108{,}822$&A, 600\\
+EX05&223,356&$-111{,}926$&$-87{,}922$&FM, 625\\\bottomrule
+\end{tabular}\src{Tổng theo meV, năng lượng meV/spin. Quét Numba $L=8$ bước 25 K, mô hình cắt lớp thuộc nhóm D.}
+\end{table}
+EX02 và EX04 có tổng thuận chênh nhau chỉ 0,708 meV. Tuy nhiên cấu hình A ở EX02 cao hơn FM 41,852 meV/spin, còn ở EX04 thấp hơn 17,796 meV/spin. Hai ví dụ gần cùng tổng nhưng khác trật tự cho thấy vì sao không thể dùng một giá trị $J_0$ duy nhất để xác định mô hình.
+
+\subsection{Các mặt độc lập trong EX01}
+\hinh{705}{Từ độ toàn mạng và biên độ trong từng mặt}{M07, $L=8$. EX01 giữ liên kết trong mặt và không có trao đổi qua mặt.}
+Tại 200 K, biên độ trung bình từng mặt trong EX01 là 0,777, còn từ độ toàn mạng chỉ khoảng 0,264. Khi các mặt không tương tác, hướng của mỗi tổng mặt có thể khác nhau. Với các mặt độc lập có trung bình vectơ bằng không và cùng bình phương độ lớn trung bình $u^2$, bình phương độ lớn từ độ toàn mạng có kỳ vọng $u^2/L$. Lấy 0,777 làm thang biên độ cho ước lượng $0{,}777/\sqrt8\simeq0{,}275$. Đây chỉ là thang so sánh vì căn trung bình bình phương và trung bình độ lớn khác nhau.
+
+\hinh{707}{Dao động của đại lượng trật tự thích hợp theo mức cắt}{M07. Kênh từng mặt được dùng cho EX01, kênh A cho EX04.}
+Đỉnh 375 K của EX01 có khoảng lấy mẫu 325–375 K trên lưới thô. Nó mô tả sự thay đổi trong mặt của hệ hữu hạn. EX02 có liên kết dọc $c$ và đỉnh FM 525 K [500,525]. Thêm lớp thứ ba nâng năng lượng cần thiết để phá liên kết trong mặt. Tuy nhiên ứng viên 725 K [700,725] của EX03 chưa đủ kiểm định. Không suy ra một quy luật đơn điệu của nhiệt độ theo số lớp.
+
+\subsection{Đổi kênh trật tự khi khôi phục lớp năm}
+\hinh{709}{Thay đổi nhiệt của trật tự đều và so le}{M07 so EX04 với EX05 trên cùng kích thước $8^3$.}
+Tại 500 K, EX04 cho $m=0{,}0665$ và biên độ A bằng 0,5618. Hai con số của EX05 lần lượt là 0,6113 và 0,0564. Nếu chỉ xem đường $m$ của EX04, có thể nhầm hệ đã chuyển sang thuận từ. Thành phần so le lớn cho thấy các mặt còn giữ tương quan ngược chiều.
+
+\begin{table}[H]\bang\caption{Hệ số cấu trúc chưa chia thêm cho $N$ tại 500 K}
+\begin{tabular}{lrrrr}\toprule
+Mô hình&$S(0)$&$S({\rm A})$&$S({\rm C})$&$S({\rm G})$\\\midrule
+EX04&2,71&162,86&0,52&0,28\\
+EX05&192,15&1,95&0,60&0,25\\\bottomrule
+\end{tabular}\src{M07, $L=8$, số trung tâm để đối chiếu kênh.}
+\end{table}
+Chia 162,86 cho 512 được khoảng 0,3181. Đây là trung bình bình phương biên độ A. Bình phương của 0,5618 chỉ bằng 0,3156. Chênh lệch dương tương ứng phương sai của biên độ, ngoài phần do làm tròn. Kiểm tra này tránh nhầm $S/N$ với bình phương của giá trị đã trung bình.
+
+Trong lần kiểm ngắn EX04 ở 550 K, đối chiếu $m$ và $\chi_m$ đạt nhưng chênh năng lượng 0,528 meV/spin vượt ngưỡng và dao động A chưa đạt. Sau kiểm tra bổ sung, M07 báo đỉnh A ở 600 K [575,600]. Mức này có ý nghĩa đối với trật tự so le hữu hạn. Nó không thay thế đỉnh FM của mô hình năm lớp.
+
+\subsection{So sánh giải tích hai cấu hình}
+Đặt $\alpha$ và $\beta$ lần lượt là hệ số nhân $J_4$ và $J_5$. Trong cấu hình A, các liên kết dọc $c$ và chéo sang mặt kế tiếp đều đổi dấu tích vô hướng so với FM. Dị hướng bằng nhau do hướng spin chỉ đổi dấu. Vì vậy
+\begin{align}
+ \Delta e&=e_{\mathrm A}-e_{\mathrm{FM}}=2J_2+8\alpha J_4+8\beta J_5\notag\\
+ &=41{,}852-59{,}648\alpha+41{,}800\beta\quad{\rm meV/spin}.
+\end{align}
+Khi $\alpha=1$, đặt $\beta=0$ cho $-17{,}796$ meV/spin, còn đặt $\beta=1$ cho $+24{,}004$ meV/spin. Lớp năm chỉ có hệ số trên cặp 5,225 meV nhưng có tám láng giềng. Tổng đóng góp vào hiệu hai cấu hình bằng 41,800 meV/spin, đủ đảo dấu ưu thế. Kết quả tái hiện cơ chế cắt lớp đã được Nieves và cộng sự thảo luận \cite{nieves}.
+
+\hinh{17}{Điều kiện bằng năng lượng và phổ trao đổi theo trục $c$}{M09, phép tính giải tích tại cấu hình lý tưởng. Các trục hệ số nhân không biểu diễn nồng độ C.}
+Đặt $\Delta e=0$ cho $\alpha=1{,}40243$ nếu giữ $\beta=1$, hoặc $\beta=0{,}42574$ nếu giữ $\alpha=1$. Trong miền thay đổi một hệ số 10\% quanh EX05, cả bốn khe vẫn dương. Vì vậy có thể so chiều dịch đỉnh FM mà không cần giả thiết đã vượt qua ranh giới giữa hai cấu hình thẳng hàng.
+
+\duong{results/M09/magnetic_order/gaps.csv}
+
+\section{Đáp ứng khi thay một tương tác}
+\subsection{Thiết kế phép so sánh}
+Trong mỗi họ thí nghiệm số, bốn hệ số khác, dị hướng và cấu trúc được giữ cố định. Ba giá trị của số nhân là 0,9, 1 và 1,1. Hệ số ở giữa luôn là EX05. Năm nút nhiệt cách 10 K của lưới chính được dịch theo dự kiến từ quét thăm dò M07, để tránh phải so một cực đại bên trong với một cực đại bị chặn bởi biên.
+
+\begin{table}[H]\bang\caption{Các can thiệp trên Hamiltonian và khe A trừ FM}
+\begin{tabular}{lrrr}\toprule
+Mô hình & $J_4$ (meV)& $J_5$ (meV)& $\Delta e$ (meV/spin)\\\midrule
+J4lo&$-6{,}7104$&5,2250&29,9688\\
+EX05&$-7{,}4560$&5,2250&24,0040\\
+J4hi&$-8{,}2016$&5,2250&18,0392\\
+J5lo&$-7{,}4560$&4,7025&19,8240\\
+J5hi&$-7{,}4560$&5,7475&28,1840\\\bottomrule
+\end{tabular}\src{M09, hệ số nhóm D trừ mô hình nền. Khe tính giải tích từ hệ số đầu vào.}
+\end{table}
+Các phép quét chính dùng khởi tạo FM, S4 và ba seed. Một số nút tương thích ở $L=8$ từ M07 và đường nền M08 được dùng lại. Do đó các phép so có cùng nền không hoàn toàn độc lập. Trong mỗi lượt bootstrap phải dùng nhất quán đỉnh nền cho các đáp ứng liên quan.
+
+\hinh{711}{Các ứng viên từ khảo sát thăm dò theo lớp}{M07, $L=8$. Kết quả với ba lớp đầu dùng lịch ngắn, chưa xác nhận để xếp hạng.}
+Trọng số thuận lớn của lớp một là tính chất của cấu hình đồng hướng hoàn toàn. Độ dịch đỉnh lại phụ thuộc cách dao động nhiệt phân bố giữa những liên kết. Không có cơ sở lấy thứ tự $z_nJ_n$ làm thứ tự độ nhạy khi chưa kiểm định từng đáp ứng.
+
+\subsection{Tăng tương tác cạnh tranh ở lớp bốn}
+\hinh{06}{Đáp ứng với lớp bốn trên mạng $8^3$}{M09, số nhân 0,9 làm liên kết bớt âm. Các nút bổ sung lưới 5 K được phân biệt trên hình.}
+Trên lưới chính, ba đỉnh theo thứ tự tăng số nhân là 655, 625 và 595 K. Thay vào phương trình~\eqref{eq:response}, tử số là $595-655=-60$ K, mẫu số bằng 125 K. Đáp ứng bằng $-0{,}480$. Giá trị âm gắn với sự tăng độ lớn của hệ số phản sắt từ. Khi lớp bốn mạnh hơn, chi phí duy trì các mặt song song tăng tương đối so với cấu hình so le.
+
+\hinh{07}{Đáp ứng với lớp bốn trên mạng $12^3$}{M09, lưới chính 10 K. Đỉnh của từng đường được chọn lại trong từng lần bootstrap.}
+Tại $L=12$, thứ tự là 665, 635 và 595 K. Độ chênh hai đầu bằng $-70$ K và số chuẩn hóa bằng 127 K. Kết quả $-0{,}551$ cùng dấu với cỡ nhỏ. Dấu nhất quán này là thông tin được cả hai cỡ hỗ trợ. Chênh lệch giữa hai ước lượng điểm chỉ khoảng 0,071, cần so với phân bố của chính hiệu hai đáp ứng.
+
+\subsection{Tăng tương tác thuận ở lớp năm}
+\hinh{08}{Đáp ứng với lớp năm trên mạng $8^3$}{M09. Các đường được đo tại các tập nút có vị trí phù hợp với từng mô hình.}
+Hệ số lớp năm dương ưu tiên hướng song song giữa những vị trí nằm trên hai mặt kề. Khi đổi từ 4,7025 lên 5,7475 meV, đỉnh ở $L=8$ dịch từ 605 đến 645 K. Sai phân 40 K trên mẫu số 125 K cho $S_5=0{,}320$. Vị trí của đỉnh ở mô hình nền nằm giữa hai đầu trong phạm vi phân giải của lưới.
+
+\hinh{09}{Đáp ứng với lớp năm trên mạng $12^3$}{M09, ba đỉnh tại 605, 635 và 655 K.}
+Tại $L=12$, sai phân 50 K cho $S_5=0{,}394$. Đỉnh nền cách hai đỉnh còn lại 30 và 20 K. Sự bất đối xứng ở mức một bước nhiệt chưa đủ để kết luận đáp ứng phi tuyến. Muốn kiểm độ cong cần giảm bước tham số và tăng độ phân giải nhiệt trong cùng một thiết kế.
+
+\duong{results/M09/exchange_sensitivity/grid.csv}
+
+\subsection{Độ bất định của dấu và thứ tự}
+\begin{table}[H]\bang\caption{Đáp ứng tương đối theo lưới và khoảng bootstrap 95\%}
+\begin{tabular}{rrcrrr}\toprule
+$L$&Bước (K)&Lớp&Đỉnh hai đầu (K)&$S_i$&Khoảng 95\%\\\midrule
+8&10&4&655, 595&$-0{,}480$&$[-0{,}720,-0{,}400]$\\
+8&10&5&605, 645&0,320&$[0{,}240,0{,}560]$\\
+12&10&4&665, 595&$-0{,}551$&$[-0{,}650,-0{,}394]$\\
+12&10&5&605, 655&0,394&$[0{,}244,0{,}488]$\\\midrule
+8&5&4&655, 590&$-0{,}520$&$[-0{,}605,-0{,}512]$\\
+8&5&5&605, 645&0,320&$[0{,}240,0{,}480]$\\\bottomrule
+\end{tabular}\src{M09, khoảng có điều kiện trên lưới. Hai hàng cuối là kiểm tra bổ sung có dùng lại dữ liệu.}
+\end{table}
+\hinh{10}{Dấu và độ lớn đáp ứng tương đối}{M09. Khoảng cho từng đáp ứng tách khỏi 0. Phép so hai độ lớn dùng phân bố hiệu riêng.}
+Với $L=8$, giả thiết mỗi đỉnh sai lệch tối đa nửa bước quanh giá trị ghi cho miền kịch bản của $S_4$ từ $-0{,}565$ đến $-0{,}397$ và của $S_5$ từ 0,238 đến 0,403 ở bước 10 K. Các khoảng này đánh giá riêng độ phân giải. Chúng không phải một lần ước lượng sai số chuẩn độc lập để cộng theo bình phương với bootstrap.
+
+\duong{results/M09/tables/04_models.csv}
+
+\subsection{Phân tích độ nhạy của kết luận}
+Để kiểm tra sự khác biệt theo cỡ, xét $S_i(12)-S_i(8)$ trong từng lần lấy mẫu lại. Để kiểm tra xếp hạng, lấy $|S_4|-|S_5|$ trên cùng cỡ với chung đỉnh nền. Nếu chỉ so hai trị trung tâm sẽ bỏ qua khả năng một nút cực đại thay đổi giữa các lần lấy mẫu.
+
+\begin{table}[H]\bang\caption{Khoảng của các hiệu đáp ứng trên lưới 10 K}
+\begin{tabular}{lrr}\toprule
+Hiệu & Cận dưới & Cận trên\\\midrule
+$S_4(12)-S_4(8)$&$-0{,}170$&0,226\\
+$S_5(12)-S_5(8)$&$-0{,}231$&0,173\\
+$|S_4|-|S_5|$ tại $L=8$&$-0{,}080$&0,320\\
+$|S_4|-|S_5|$ tại $L=12$&$-0{,}080$&0,320\\\bottomrule
+\end{tabular}\src{M09, cả bốn phép so đều INCONCLUSIVE.}
+\end{table}
+Cả bốn khoảng chứa 0. Dữ liệu hiện có chưa giải quyết thứ tự giữa hai độ lớn và chưa phát hiện chắc chắn biến thiên theo cỡ. Để kết luận tương đương còn cần xác định trước ngưỡng khác biệt có ý nghĩa và chứng minh khoảng của hiệu nằm trong ngưỡng đó.
+
+\phan{Xử lý nút không đạt trên lưới phụ}
+Tại 600 K, mô hình J5lo có seed 95021 trượt kiểm hai nửa của $m$. Việc chỉ xóa một seed có thể làm chệch nhóm về các chuỗi gần nhau. Dự án giữ hồ sơ cũ và thay toàn nút bằng năm seed độc lập 96000–04 theo S5. Nhóm mới cho $\chi_m=0{,}07855\pm0{,}00126$ meV$^{-1}$, ESS tối thiểu 785 và 10/10 kênh đạt.
+
+Cửa sổ 5 K được chọn dựa vào đỉnh thô. Xác suất chọn đầu cửa sổ của J5lo đạt 39,27\%. Vì thế kết quả bước nhỏ kiểm tra tính nhất quán về dấu nhưng chưa loại được mọi thiên lệch chọn lưới. Các số nhân không phải là đại diện cho lượng C trong hợp kim.
+
+\duong{results/M09/exchange_sensitivity/contrasts.csv}
+\duong{results/M09/exchange_sensitivity/response_before_S5.csv}
+
+\section{Tương quan và đóng góp năng lượng từng lớp}
+\subsection{Từ cấu hình nhiệt đến năm tương quan}
+\hinh{11}{Tương quan các lớp và hiệu ghép cặp lớp bốn trừ lớp năm}{M09, EX05 ở trái và các biến thể ở phải. Mỗi cấu hình được đo cách nhau 25 sweep.}
+Ở $L=8$ đầu FM, từ 100 đến 900 K, $C_1$ giảm từ khoảng 0,925 xuống 0,194, còn $C_4$ giảm từ 0,897 về 0,010. Tương quan gần còn khác không ngay khi từ độ toàn hệ nhỏ. Hai spin gần nhau có thể cùng hướng trong một vùng mà các vùng khác không định hướng tương quan ở quy mô toàn mạng.
+
+\begin{table}[H]\bang\caption{Năm lớp tại 625 K trong EX05 trên mạng $8^3$}\label{t:cn}
+\begin{tabular}{crrc}\toprule
+$n$ & $C_n\pm{\rm SE}$ & $e_n\pm{\rm SE}$ (meV/spin)& Cờ\\\midrule
+1&$0{,}37884\pm0{,}00058$&$-26{,}329\pm0{,}040$&PASS\\
+2&$0{,}21929\pm0{,}00100$&$-4{,}589\pm0{,}021$&PASS\\
+3&$0{,}31823\pm0{,}00064$&$-9{,}603\pm0{,}019$&PASS\\
+4&$0{,}15988\pm0{,}00105$&$+4{,}768\pm0{,}031$&PASS\\
+5&$0{,}17424\pm0{,}00104$&$-3{,}642\pm0{,}022$&PASS\\\bottomrule
+\end{tabular}\src{M09, FM, Numba, S4, seed 93000–02. Cùng 2.000 lần đo mỗi seed.}
+\end{table}
+Trong 62 nhóm có 307 trên 310 giá trị tương quan đạt. Ba trường hợp còn lại là $C_2$, $C_4$ và $C_5$ của EX04 ở 600 K, $L=8$. Đây là vùng gần đỉnh của mode A, nơi cần đặc biệt thận trọng khi so các biến thể.
+
+\duong{results/M09/tables/05_correlations.csv}
+
+\subsection{Vì sao một tương tác âm cho tương quan dương?}
+\hinh{12}{Đóng góp vào năng lượng trao đổi theo lớp}{M09, EX05. Dấu dương của lớp bốn biểu thị chi phí năng lượng trong cấu hình có tương quan thuận.}
+Hệ số âm mô tả ưu tiên của một liên kết riêng lẻ. Trong mạng ba chiều, cùng một spin tham gia nhiều liên kết. Khi các lớp khác duy trì xu hướng cùng hướng, lớp bốn có thể chưa thỏa ưu tiên phản song song của riêng nó. Tại 625 K, từ Bảng~\ref{t:cn} thu được
+\begin{equation}
+ e_4=-\tfrac12(8)(-7{,}456)(0{,}15988)\simeq+4{,}768\ {\rm meV/spin}.
+\end{equation}
+Với hệ số cố định, sai số chuẩn của $e_4$ bằng $29{,}824$ lần sai số chuẩn của $C_4$, xấp xỉ 0,031 meV/spin. Dấu và sai số trong bảng phù hợp phép tính tay. Giá trị $e_4$ dương là đóng góp vào nội năng trung bình. Không thể xem nó bằng biến thiên năng lượng tự do khi bỏ tương tác vì hệ sẽ tái sắp xếp.
+
+Hiệu $C_4-C_5=-0{,}014363\pm0{,}000125$ được tính ngay trên các cấu hình ghép cặp. Cộng phương sai riêng như hai phép đo độc lập cho sai số khoảng 0,00148, lớn hơn đáng kể. Hai lớp cùng phản ánh mức độ mất trật tự của một cấu hình nên có tương quan thống kê dương. Chính việc đo đồng thời giúp phân giải chênh lệch nhỏ giữa chúng.
+
+\duong{results/M09/tables/06_energies.csv}
+
+\subsection{Kiểm tra tổng năng lượng}
+\hinh{13}{Năng lượng tổng và phần dị hướng}{M09, EX05. Hai cách cộng được đối chiếu trên cùng cấu hình đã lưu.}
+Cộng các lớp trước khi làm tròn cho $e_{\rm ex}=-39{,}39457\pm0{,}06844$ meV/spin. Dị hướng trung bình bằng $-0{,}082895\pm0{,}000289$ meV/spin. Tổng trực tiếp $-39{,}47747\pm0{,}06847$ meV/spin phù hợp đến độ chính xác ghi. Không cộng thẳng năm sai số chuẩn vì các tích vô hướng có hiệp phương sai.
+
+Trên các cấu hình được kiểm tra, sai khác trao đổi tối đa không vượt $3{,}96\times10^{-12}$ meV/spin, còn sai khác với $H/N$ dưới $4{,}85\times10^{-11}$ meV/spin. Phép kiểm yêu cầu cả hai vế được lấy tại cùng thời điểm. Nếu so năng lượng đo từng sweep với tổng phân rã đo mỗi 25 sweep thì tập cấu hình khác nhau và hai trung bình có thể lệch nhẹ.
+
+Trong giới hạn hướng đẳng xác suất, $\langle s_z^2\rangle=1/3$ nên năng lượng dị hướng tiến tới $-k_u/3\simeq-0{,}082804$ meV/spin. Sự gần nhau ở 625 K với giá trị này không chứng minh spin độc lập. Bảng~\ref{t:cn} cho thấy tương quan láng giềng vẫn rõ. Ở các điểm thấp nhiệt từ 100 đến 600 K, kiểm tổng số học cũng không giải quyết được sự hội tụ của phần dị hướng.
+
+\subsection{Đối chiếu ở cùng nhiệt độ}
+\begin{table}[H]\bang\caption{Các tương quan lớp bốn và năm khi thay tham số ở $L=8$}
+\begin{tabular}{rlrr}\toprule
+$T$ (K)&Mô hình&$C_4$&$C_5$\\\midrule
+600&EX05&0,213&0,226\\
+600&J4hi&0,137&0,155\\
+600&J5lo&0,163&0,176\\\midrule
+650&EX05&0,115&0,131\\
+650&J4lo&0,174&0,186\\
+650&J5hi&0,152&0,168\\\bottomrule
+\end{tabular}\src{M09, FM, nhóm độc lập. Số trung tâm làm tròn, sai số của hiệu lưu trong common\_T.csv.}
+\end{table}
+Tại 600 K, tăng cạnh tranh hoặc làm yếu liên kết thuận đều làm giảm cả hai tương quan. Tại 650 K, hai thay đổi theo chiều ngược lại cùng làm tăng các tương quan. So tại cùng nhiệt độ giúp tránh quy mọi thay đổi cho việc lấy mẫu các hệ tại những vị trí tương đối khác nhau trên đường cong nhiệt.
+
+\hinh{14}{Tương quan của EX04 và EX05 khi bỏ hay giữ lớp năm}{M09. Ở EX04, lớp năm chỉ là tập cặp dùng để quan sát hình học.}
+Ở 300 K, EX04 cho $C_4\simeq-0{,}657$ và $C_5\simeq-0{,}653$ mặc dù $e_5=0$. Tích vô hướng giữa hai vị trí vẫn xác định được khi chúng không có số hạng trao đổi trực tiếp trong mô hình cắt. EX05 cho hai tương quan dương, khoảng 0,676 và 0,682. Vì hai nhóm khởi tạo khác nhau, diễn giải dấu cần dựa thêm vào khe giải tích và các kênh trật tự.
+
+\duong{results/M09/shell_correlations/common_T.csv}
+
+\section{Phổ trao đổi và giới hạn của phân loại trật tự}
+\subsection{Các góc của miền vectơ sóng}
+Đặt $x=\cos q_x$, $y=\cos q_y$, $z=\cos q_z$ trong quy ước radian trên ô. Cộng hai độ dời đối nhau triệt tiêu phần ảo. Cộng các tổ hợp dấu trên đường chéo cho tích các cosin. Với năm lớp,
+\begin{equation}
+ J(\mathbf q)=2J_1(x+y)+2J_2z+4J_3xy+4J_4(x+y)z+8J_5xyz.
+\end{equation}
+Giữ hai biến cố định, hàm là bậc nhất hoặc hằng theo biến còn lại. Có thể lần lượt đẩy mỗi biến về một đầu mút mà không làm giảm giá trị lớn nhất. Như vậy ít nhất một cực đại của đa thức nằm ở một trong tám đỉnh khối $[-1,1]^3$. Trường hợp hệ số bằng không theo một hướng có thể suy biến. Kết luận đại số này áp dụng cho phổ trao đổi với đúng các lớp đã chọn.
+
+Trên trục $q_x=q_y=0$, EX05 có $J(0)=223{,}356$, $J(0,0,\pi/3)=211{,}354$ và $J(0,0,\pi)=175{,}348$ meV. Hiệu giữa đầu và cuối chia hai cho 24,004 meV/spin, đúng khe giữa FM và A. Ở đây sự phụ thuộc theo $q_z$ chỉ gồm một hài cosin nên không cho một đỉnh cô lập ở $\pi/3$ trên trục đó.
+
+\hinh{15}{Biên độ của bốn kênh FM, A, C và G}{M09, so các trạng thái đã chọn trong EX05 và EX04. Không bao phủ mọi cấu hình có thể có.}
+\duong{results/M09/magnetic_order/fourier.csv}
+
+\subsection{Thử tín hiệu điều biến sáu ô}
+\hinh{16}{Cường độ tại các vectơ sóng tương thích mạng}{M09, $L=12$. Hài $k=2$ dọc trục $c$ có chu kỳ sáu ô.}
+Với J4hi ở 595 K, các hệ số cấu trúc tại FM, A, C, G và chu kỳ sáu ô lần lượt là 122,99, 3,87, 0,89, 0,32 và 13,65. Khi chia cho 1.728 spin, nhận $0{,}07118\pm0{,}00139$ cho mode đều và $0{,}00790\pm0{,}00010$ cho hài sáu ô. Tại điểm này kênh đều lớn hơn. Kết quả không loại trừ khả năng xuất hiện điều biến ở một Hamiltonian khác.
+
+\hinh{18}{Phân loại trật tự ở những điểm đã đo}{M09 dùng dữ liệu M07. Dấu chưa rõ là thiếu cơ sở phân loại tại chính điểm đó.}
+Đường nối tưởng tượng giữa hai điểm có nhãn khác nhau không cho biết ranh giới pha. Cần các phép quét dày, khảo sát nhiều kích thước và, nếu nghi ngờ chuyển bậc một, cần kiểm phân bố đồng tồn tại cùng sự ổn định theo cỡ. Bản đồ điểm hiện tại không cung cấp các bằng chứng đó.
+
+\duong{results/M09/magnetic_order/map_M07.csv}
+
