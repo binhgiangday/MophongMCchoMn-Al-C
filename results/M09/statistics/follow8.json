@@ -1,0 +1,47 @@
+[
+  {
+    "L": 8,
+    "T": 600,
+    "model": "J5lo",
+    "seed": 96000,
+    "equil": 40000,
+    "measure": 100000,
+    "start": "fm"
+  },
+  {
+    "L": 8,
+    "T": 600,
+    "model": "J5lo",
+    "seed": 96001,
+    "equil": 40000,
+    "measure": 100000,
+    "start": "fm"
+  },
+  {
+    "L": 8,
+    "T": 600,
+    "model": "J5lo",
+    "seed": 96002,
+    "equil": 40000,
+    "measure": 100000,
+    "start": "fm"
+  },
+  {
+    "L": 8,
+    "T": 600,
+    "model": "J5lo",
+    "seed": 96003,
+    "equil": 40000,
+    "measure": 100000,
+    "start": "fm"
+  },
+  {
+    "L": 8,
+    "T": 600,
+    "model": "J5lo",
+    "seed": 96004,
+    "equil": 40000,
+    "measure": 100000,
+    "start": "fm"
+  }
+]
