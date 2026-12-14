@@ -1,0 +1,1127 @@
+
+$ git diff --exit-code 7f61f5d -- python matlab data/standardized
+
+real	0m0.003s
+user	0m0.000s
+sys	0m0.003s
+exit 0
+
+$ run_octave run_m04_tests
+PASS: five shells; coordination 26; Table I values and J4 sign
+PASS: cell volume 26.360156825 angstrom^3; derived shell distances
+PASS: weighted exchange 223.356 meV
+PASS: default anisotropy 0.248412061 meV/spin
+PASS: aligned FM energy -111.926412061 meV/spin
+PASS: registry and eligibility metadata (1 enabled datasets)
+PASS: all M00 input-data checks completed
+PASS: 6 x 6 x 6 periodic lattice, 26 reciprocal neighbors per site
+PASS: weighted exchange sum 223.356 meV
+PASS: FM z -111.926412061 meV/spin
+PASS: FM x -111.678000000 meV/spin
+PASS: A-AFM z -87.922412061 meV/spin
+PASS: C-AFM z -32.578412061 meV/spin
+PASS: G-AFM z 110.721587939 meV/spin
+PASS: A-AFM minus FM, shells 1-5, 24.004 meV/spin
+PASS: A-AFM minus FM, shells 1-4, -17.796 meV/spin
+PASS: single-spin z-to-x energy change 223.604412061 meV
+PASS: all M01 analytic configuration checks completed
+PASS: lattice, distances, 26 reciprocal unique neighbors, wrapping and invalid dimensions
+PASS: initialization, AFM parity, random unit-vector means and second moments
+PASS: five reference energies, both cutoff gaps, 120 local updates (max error 3.41e-11 meV)
+PASS: Metropolis replay, normalization, counters (6/48 accepted) and incremental sums
+PASS: synthetic observable moments, reduced estimators, SI conversion and insufficient data
+PASS: synthetic interior peak, Binder crossing, boundary, missing data and resolution flags
+PASS: end-to-end files, equilibration/stride, fixed seed and exact restart at sweeps 3 and 7
+PASS: complete M02 test suite
+PASS: sequential batch-draw replay with full H and direct Boltzmann probability
+PASS: malformed registry flag and non-real exchange rejected in temporary copies
+PASS: batch resume and rejection of changed kernel
+PASS: synthetic one-spin energy for both Octave chains
+
+real	0m6.853s
+user	0m6.537s
+sys	0m0.278s
+exit 0
+
+$ python simulations/M03_validation/statistics_mc.py
+PASS: synthetic IID, AR(1), constants, short traces, block means, nonlinear jackknife and independent differences
+
+real	0m1.764s
+user	0m1.305s
+sys	0m0.454s
+exit 0
+
+$ python tests/test_m04.py
+PASS geometry, energies, anisotropy, 216 decisions, sums, spin vectors, ACF and observables
+max dE error 0.0 accepted 134.0 first call s 2.717360422000638
+PASS bitwise replay across segment boundary, changed T and damaged archive rejected
+Synthetic rows 14 max |z| 1.9339695082373578
+PASS free spins, reciprocal pair, uniaxial quadrature and independent chain comparisons
+
+real	0m6.405s
+user	0m4.818s
+sys	0m1.013s
+exit 0
+
+$ python simulations/M04_pilot/verify.py
+PASS equilibration 63 chains 288 segments 1260 blocks from compact records
+PASS temperature_scan 94 chains 326 segments 1880 blocks from compact records
+PASS extended8 9 chains 126 segments 180 blocks from compact records
+
+real	0m2.588s
+user	0m2.301s
+sys	0m0.259s
+exit 0
+
+$ python tests/test_m05.py
+PASS nonlinear normalization, stratified jackknife, hierarchical resampling, windows, slow modes, boundary peaks
+PASS local 5 K and 10 K step continuity
+
+real	0m2.817s
+user	0m2.622s
+sys	0m0.189s
+exit 0
+
+$ python simulations/M05_convergence/audit.py
+new chains and attempts          size          sum
+backend
+Numba     150  14212608000
+Octave      6      2688000
+Numba wall without JIT, summed worker times attempts            1.421261e+10
+complete            1.500000e+02
+wall                1.010707e+03
+init                4.079854e-01
+sampling            1.872856e+03
+npz_io              5.011352e+01
+checkpoint_other    7.582217e+00
+analysis            1.955573e+00
+dtype: float64
+Numba batches by L       attempts        wall
+L
+4      2688000    0.282914
+8   3471360000  213.146154
+12  4717440000  324.208266
+16  6021120000  473.069976
+PASS solver hashes, plans, counts, both phases, estimates, uncertainty and peak resampling
+
+real	0m4.616s
+user	0m4.238s
+sys	0m0.326s
+exit 0
+
+$ python simulations/M06_phase_transition/test6.py
+PASS Qm, U, staggered variance, single, multiple, missing and exact-node roots
+
+real	0m2.698s
+user	0m2.359s
+sys	0m0.320s
+exit 0
+
+$ python simulations/M06_phase_transition/audit6.py
+PASS prior means, SEs, ESS and status 833
+PASS plans, solver integrity and block identities
+     L  metric     delta         z        screen
+2    8       m -0.002305  0.827345          PASS
+17   8   chi_m -0.000775  0.280144          PASS
+20   8  binder -0.021376  1.109633  INCONCLUSIVE
+21   8      Qm  0.004888  0.512668          PASS
+27  12       m -0.003355  0.919713          PASS
+42  12   chi_m  0.004175  0.521329          PASS
+45  12  binder -0.044863  1.349667  INCONCLUSIVE
+46  12      Qm  0.010617  0.815445          PASS
+52  16       m  0.007048  1.563693          PASS
+67  16   chi_m -0.021139  0.598888          PASS
+70  16  binder -0.003457  0.095769  INCONCLUSIVE
+71  16      Qm -0.020425  0.775351          PASS
+
+real	0m3.127s
+user	0m2.779s
+sys	0m0.298s
+exit 0
+
+$ run_octave addpath('simulations/M06_phase_transition'); [p,u,q,b]=indicators([1 2 3],[1 3 2],1,1,1,1,[4 6 8 10],[12 11 10 9],0.63002); assert(p==2 && abs(u-2/3)<1e-12 && q==1 && all(isfinite(b))); assert(isnan(indicators([1 2],[1 3],1,1,1,1))); disp('PASS synthetic peaks, moments, fit')
+PASS synthetic peaks, moments, fit
+
+real	0m0.214s
+user	0m0.098s
+sys	0m0.115s
+exit 0
+
+$ bash -c cd results/M05 && sha256sum -c SHA256SUMS
+raw_L4.zip: OK
+raw_L8.zip: OK
+raw_L12.zip: OK
+raw_L16.zip: OK
+
+real	0m1.900s
+user	0m1.229s
+sys	0m0.532s
+exit 0
+
+$ bash -c cd results/M06 && sha256sum -c SHA256SUMS
+M06_raw.zip: OK
+
+real	0m0.374s
+user	0m0.237s
+sys	0m0.087s
+exit 0
+
+$ bash -c cd results/M07 && sha256sum -c SHA256SUMS
+M07_raw.zip: OK
+
+real	0m2.294s
+user	0m1.751s
+sys	0m0.496s
+exit 0
+
+$ bash -c cd results/M08 && sha256sum -c SHA256SUMS
+M08_raw.zip: OK
+
+real	0m0.273s
+user	0m0.126s
+sys	0m0.135s
+exit 0
+
+$ python simulations/M07_exchange/test7.py
+PASS EX01 320000 replayed proposals, layer index, resume, peak gates
+
+real	0m6.391s
+user	0m5.710s
+sys	0m0.670s
+exit 0
+
+$ run_octave addpath('simulations/M07_exchange'); [g,b,u]=exchange7([34.749 20.926 15.089 -7.456 5.225],1,1,[90 100 110]);assert(abs(g-24.004)<1e-9 && abs(u-1)<1e-9); disp('PASS M07 gap and response')
+PASS M07 gap and response
+
+real	0m0.307s
+user	0m0.177s
+sys	0m0.126s
+exit 0
+
+$ python simulations/M08_comparison/audit8.py
+PASS parent {'dataset': 'nieves2017_tau_mnal', 'DOI': '10.1103/PhysRevB.96.224411', 'hashes': ['c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717', '2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79'], 'J': [34.749, 20.926, 15.089, -7.456, 5.225], 'kB': 0.08617333262, 'ku': 0.2484120611635383, 'Ms': 807776.9511087573, 'mu0': 1.25663706127e-06} cumulative meV [138.996 180.848 241.204 181.556 223.356]
+PASS equilibration.zip e491ffb75f92b8eb10ed3fa74af8d173b161df8930ded0fade734112fddc3292
+PASS temperature_scan.zip 64e814d1c6db9f2aa37c1e624140ea6487a6141f5af3becc74974cad62eea41c
+PASS extended8.zip 7fe1317d5cfb5437d8ebc30c485de62a95cf98aa2831a06a0158ac5a11bb7715
+PASS M07 totals, peaks, drift, provisional crossing and hypothetical responses
+
+real	0m3.573s
+user	0m2.761s
+sys	0m0.608s
+exit 0
+
+$ python simulations/M08_comparison/test8.py
+PASS M08 trajectory summaries, gates, reported numbers, calibrations, SI scales and 13 figure pairs
+
+real	0m1.580s
+user	0m1.353s
+sys	0m0.213s
+exit 0
+
+$ sha256sum -c results/M08/analysis.sha256
+results/M08/baseline_completion/crossings.csv: OK
+results/M08/baseline_completion/decisions.csv: OK
+results/M08/baseline_completion/fits.csv: OK
+results/M08/baseline_completion/grid.csv: OK
+results/M08/baseline_completion/peaks.csv: OK
+results/M08/statistics/blocks.csv: OK
+results/M08/statistics/bootstrap_nodes.csv: OK
+results/M08/statistics/chains.csv: OK
+results/M08/statistics/checks.csv: OK
+results/M08/statistics/manifest.csv: OK
+results/M08/figures/01_current.png: OK
+results/M08/figures/01_current.svg: OK
+results/M08/figures/02_normalized.png: OK
+results/M08/figures/02_normalized.svg: OK
+results/M08/figures/03_room_temperature.png: OK
+results/M08/figures/03_room_temperature.svg: OK
+results/M08/figures/04_finite_size.png: OK
+results/M08/figures/04_finite_size.svg: OK
+results/M08/figures/05_composition.png: OK
+results/M08/figures/05_composition.svg: OK
+results/M08/figures/06_javaid.png: OK
+results/M08/figures/06_javaid.svg: OK
+results/M08/figures/07_kim_tc.png: OK
+results/M08/figures/07_kim_tc.svg: OK
+results/M08/figures/08_kim_properties.png: OK
+results/M08/figures/08_kim_properties.svg: OK
+results/M08/figures/09_pasko.png: OK
+results/M08/figures/09_pasko.svg: OK
+results/M08/figures/10_exchange.png: OK
+results/M08/figures/10_exchange.svg: OK
+results/M08/figures/11_eligibility.png: OK
+results/M08/figures/11_eligibility.svg: OK
+results/M08/figures/12_drift.png: OK
+results/M08/figures/12_drift.svg: OK
+results/M08/figures/13_uncertainty.png: OK
+results/M08/figures/13_uncertainty.svg: OK
+results/M08/experimental_comparison/branch_windows.csv: OK
+results/M08/experimental_comparison/comparability.csv: OK
+results/M08/theoretical_comparison/composition.csv: OK
+results/M08/theoretical_comparison/derived.csv: OK
+results/M08/theoretical_comparison/project_mc.csv: OK
+data/digitized/javaid_S2.csv: OK
+data/digitized/normalized.csv: OK
+data/digitized/pasko_F4.csv: OK
+data/reference_values.csv: OK
+data/source_registry.csv: OK
+data/experimental/measurements.csv: OK
+data/experimental/samples.csv: OK
+data/literature/M00_reference_values.csv: OK
+data/literature/M00_source_registry.csv: OK
+data/literature/published.csv: OK
+
+real	0m0.013s
+user	0m0.000s
+sys	0m0.012s
+exit 0
+
+$ git diff --exit-code origin/main -- results/M00 results/M01 results/M02 results/M03 results/M04 results/M05 results/M06 results/M07 results/M08 data python matlab
+
+real	0m0.005s
+user	0m0.000s
+sys	0m0.005s
+exit 0
+
+$ python simulations/M09_scientific_contribution/preflight.py
+PASS parent {'dataset': 'nieves2017_tau_mnal', 'DOI': '10.1103/PhysRevB.96.224411', 'hashes': ['c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717', '2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79'], 'J': [34.749, 20.926, 15.089, -7.456, 5.225], 'kB': 0.08617333262, 'ku': 0.2484120611635383, 'Ms': 807776.9511087573, 'mu0': 1.25663706127e-06} cumulative meV [138.996 180.848 241.204 181.556 223.356]
+PASS prior evidence, reconstructed bootstrap upper edge 448 1500 0.2986666666666667
+        T      mean        se status
+1042  615  0.282658  0.015911   PASS
+992   625  0.406862  0.025754   PASS
+1017  635  0.391602  0.013757   PASS
+PASS reference methods, eligibility and fixed-scale 300 K polarization 0.8229351258708537 0.81
+
+real	0m3.378s
+user	0m2.600s
+sys	0m0.764s
+exit 0
+
+$ run_octave addpath('simulations/M09_scientific_contribution'); check9
+PASS Octave 9.4.0, 4 collinear states and 2592 sequential MC test attempts, seed 90100
+
+real	0m0.701s
+user	0m0.546s
+sys	0m0.142s
+exit 0
+
+$ python simulations/M09_scientific_contribution/core9.py
+PASS parent {'dataset': 'nieves2017_tau_mnal', 'DOI': '10.1103/PhysRevB.96.224411', 'hashes': ['c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717', '2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79'], 'J': [34.749, 20.926, 15.089, -7.456, 5.225], 'kB': 0.08617333262, 'ku': 0.2484120611635383, 'Ms': 807776.9511087573, 'mu0': 1.25663706127e-06} cumulative meV [138.996 180.848 241.204 181.556 223.356]
+PASS Octave vs Numba max abs 6.181721801112872e-12 FM [   1.            1.            1.            1.            1.
+  -69.498       -20.926       -30.178        29.824       -20.9
+   -0.24841206 -111.92641206]
+PASS production inputs, vector harmonics, geometric EX04 shell and six models
+
+real	0m6.308s
+user	0m4.997s
+sys	0m1.250s
+exit 0
+
+$ python simulations/M09_scientific_contribution/restart9.py
+PASS continuation, exact arrays and corrupt checkpoint rejection
+
+real	0m7.541s
+user	0m6.484s
+sys	0m1.042s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py upper
+plan upper 8000 sites 3 chains 40000 100000 attempts 3360000000 estimate s 621.1 bytes 68628000 free 5195661312
+upper 70000 wall 197.3515324309992 rate 8512728.425797174
+
+$ run_octave addpath('simulations/M09_scientific_contribution'); reference9
+GNU Octave 9.4.0, 3 x 64 x (2000+5000), 1344000 attempts, estimate 64 s at 21k/s, 7 MB
+94001 seconds 34.53793 total meV/spin -57.06755122
+94002 seconds 33.33548 total meV/spin -61.46602996
+94003 seconds 73.05297 total meV/spin -51.85546592
+
+real	2m21.431s
+user	1m48.725s
+sys	0m0.620s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py /dev/shm/m09/backend.json
+plan backend 64 sites 3 chains 2000 5000 attempts 1344000 estimate s 0.2 bytes 2631144 free 5156540416
+backend 7000 wall 0.599711118000414 rate 2241079.012310511
+
+real	0m30.299s
+user	0m8.887s
+sys	0m1.281s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+Traceback (most recent call last):
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/reduce9.py", line 171, in <module>
+    collect()
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/reduce9.py", line 60, in collect
+    assert x.shape==(eq+n,14) and y.shape==((eq+n)//STRIDE,9)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m5.052s
+user	0m2.535s
+sys	0m0.785s
+exit 1
+Adjustment: backend_7000 first attempt truncated at 5000. 960000 actual, archived under incomplete. Replacing with independent seeds.
+
+$ python simulations/M09_scientific_contribution/restart9.py
+PASS partial segment 5000+2000
+PASS continuation, exact arrays and corrupt checkpoint rejection
+
+real	0m16.874s
+user	0m9.144s
+sys	0m1.631s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py /dev/shm/m09/crosscheck.json
+plan crosscheck 64 sites 3 chains 2000 5000 attempts 1344000 estimate s 0.2 bytes 2634216 free 5137747968
+crosscheck 7000 wall 0.8687470570002915 rate 1547055.6005573312
+
+real	0m17.628s
+user	0m10.662s
+sys	0m0.921s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+6 chains 2688000 attempts. Max exchange/total errors 2.2026824808563106e-13 1.5134560271690134e-12
+Traceback (most recent call last):
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/reduce9.py", line 177, in <module>
+    decisions()
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/reduce9.py", line 163, in decisions
+    u,_ = analyze(g,d[d.seed.isin(g.seed)])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M06_phase_transition/joint.py", line 89, in analyze
+    assert len(dep)==len(seeds)*len(DEPS[k])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m7.406s
+user	0m4.278s
+sys	0m0.487s
+Fixed C2 collision between staggered C squared and shell two: use corr1..corr5; assert key disjointness. Re-read all trajectories.
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+6 chains 2688000 attempts. Max exchange/total errors 2.2026824808563106e-13 1.5134560271690134e-12
+model  L   T start     mean       se    ess_min flags status
+ EX05  4 625    fm 0.017776 0.000834 105.420952         PASS
+ EX05  4 625    fm 0.018531 0.001037 150.662176         PASS
+
+real	0m4.506s
+user	0m3.545s
+sys	0m0.808s
+exit 0
+upper 140000 wall 264.94054252799833 rate 6341045.368028041
+
+real	7m48.372s
+user	10m34.370s
+sys	0m4.077s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py J4lo_8 J4hi_8 J5lo_8 J5hi_8 J4lo_12 J4hi_12 J5lo_12 J5hi_12 starts shells
+plan J4lo_8 512 sites 12 chains 20000 50000 attempts 430080000 estimate s 59.3 bytes 107064384 free 5122908160
+J4lo_8 70000 wall 42.467320589003066 rate 10127316.582138442
+plan J4hi_8 512 sites 12 chains 20000 50000 attempts 430080000 estimate s 57.4 bytes 107064384 free 5023129600
+J4hi_8 70000 wall 39.79216384100073 rate 10808158.151903708
+plan J5lo_8 512 sites 12 chains 20000 50000 attempts 430080000 estimate s 55.6 bytes 107064384 free 4923351040
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+9 chains 3362688000 attempts. Max exchange/total errors 2.3305801732931286e-12 4.845190915148123e-11
+model  L   T start     mean       se    ess_min flags status
+ EX05  4 625    fm 0.017776 0.000834 105.420952         PASS
+ EX05 20 645    fm 0.240649 0.005726 213.820415         PASS
+ EX05  4 625    fm 0.018531 0.001037 150.662176         PASS
+
+real	0m8.222s
+user	0m4.833s
+sys	0m1.328s
+exit 0
+
+$ python simulations/M09_scientific_contribution/evidence9.py
+ L  candidate  low  high  edge status
+ 8        625  620   635   0.0   PASS
+12        635  615   635   0.0   PASS
+16        625  620   630   0.0   PASS
+20        625  625   635   0.0   PASS
+  T     mean       se    ess_min status
+625 0.406862 0.025754 189.771948   PASS
+635 0.391602 0.013757 206.850442   PASS
+615 0.282658 0.015911 312.476818   PASS
+645 0.240649 0.005726 213.820415   PASS
+ L model  step  candidate  low  high     edge status   fm
+ 8  EX05    10        625  625   645 0.042000   PASS True
+ 8  EX05     5        625  620   635 0.258000   PASS True
+12  EX05    10        635  615   635 0.000000   PASS True
+12  EX05     5        635  625   635 0.260667   PASS True
+
+real	0m7.703s
+user	0m4.409s
+sys	0m0.477s
+exit 0
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap -17.79600000000002
+Traceback (most recent call last):
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/tables9.py", line 121, in <module>
+    summarize(pd.read_csv(ST/'decisions.csv'))
+  File "/workspace/MophongMCchoMn-Al-C/simulations/M09_scientific_contribution/tables9.py", line 100, in summarize
+    np.testing.assert_allclose(energy[[k+'_mean' for k in E]].sum(axis=1),energy.ex_mean,atol=1e-8,rtol=0)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 850, in assert_array_compare
+    val = comparison(x, y)
+          ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1706, in compare
+    return np._core.numeric.isclose(x, y, rtol=rtol, atol=atol,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2497, in isclose
+    & isfinite(y)
+      ^^^^^^^^^^^
+TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+
+real	0m6.502s
+user	0m2.938s
+sys	0m1.219s
+exit 1
+Pivot with mixed status and numeric columns corrected using infer_objects. EX04 is the first gap row, EX05 the second.
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap 24.003999999999976
+Shell groups 3 closure max 4.8451909151481225e-11
+Empty DataFrame
+Columns: [T, C1_mean, C2_mean, C3_mean, C4_mean, C5_mean, C4minus5_mean, C4minus5_status]
+Index: []
+
+real	0m6.698s
+user	0m3.448s
+sys	0m0.859s
+exit 0
+J5lo_8 70000 wall 40.64191767599914 rate 10582177.82508775
+plan J5hi_8 512 sites 12 chains 20000 50000 attempts 430080000 estimate s 54.2 bytes 107064384 free 4823572480
+J5hi_8 70000 wall 33.06198143799702 rate 13008294.763172409
+plan J4lo_12 1728 sites 15 chains 20000 50000 attempts 1814400000 estimate s 221.1 bytes 139959120 free 4723789824
+
+$ python simulations/M09_scientific_contribution/sources9.py /dev/shm/m08 /dev/shm/m09/sato.pdf
+PASS Nieves 2017 10.1103/PhysRevB.96.224411 II.A; Table I; III Eq 3; Fig 8; references 2 34 35
+PASS Javaid 2025 10.1016/j.jmmm.2025.172921 Sections 2 and 3; Table 1; Fig 1 and 2; availability
+PASS Javaid 2025 SI 10.1016/j.jmmm.2025.172921 Table S1 and Fig S2; DOCX cached pagination
+PASS Kim 2022 10.1016/j.jallcom.2022.165773 Accepted manuscript S0925838822021648 pp 5-7 and 20 Table 3; Crossref PII
+PASS Pasko 2013 10.1051/epjconf/20134006008 pp 1-4 Table 1 Figs 3-5; no Fig 6
+PASS Edström 2014 10.1103/PhysRevB.90.014402 014402-2 Table I; -3 Fig 4
+PASS Anand 2014 10.1016/j.jallcom.2014.01.251 pp 235-236 Sec 3.3 Table 1
+PASS Sato et al. Sci Rep 10 12489 80f43978bca88dab523363f24345805ee080c8d9b46e1383409bc692e0331c0c
+
+real	0m2.538s
+user	0m1.233s
+sys	0m0.497s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+57 chains 5083008000 attempts. Max exchange/total errors 2.3305801732931286e-12 4.845190915148123e-11
+model  L   T start     mean       se    ess_min flags status
+ EX05  4 625    fm 0.017776 0.000834 105.420952         PASS
+ EX05 20 645    fm 0.240649 0.005726 213.820415         PASS
+ EX05  4 625    fm 0.018531 0.001037 150.662176         PASS
+ J4hi  8 585    fm 0.079318 0.002251 380.377110         PASS
+ J4hi  8 595    fm 0.084384 0.002267 363.066042         PASS
+ J4hi  8 605    fm 0.080165 0.001664 390.727139         PASS
+ J4hi  8 615    fm 0.074467 0.001408 493.796393         PASS
+ J4lo  8 635    fm 0.054163 0.002508 496.233779         PASS
+ J4lo  8 645    fm 0.058810 0.003306 485.935471         PASS
+ J4lo  8 655    fm 0.066053 0.001553 550.441347         PASS
+ J4lo  8 665    fm 0.064979 0.002537 587.551487         PASS
+ J5hi  8 635    fm 0.062658 0.001941 467.991758         PASS
+ J5hi  8 645    fm 0.069207 0.001921 403.658690         PASS
+ J5hi  8 655    fm 0.067522 0.001567 550.426680         PASS
+ J5hi  8 665    fm 0.066454 0.001367 454.647291         PASS
+ J5lo  8 585    fm 0.078681 0.004660 198.763108         PASS
+ J5lo  8 595    fm 0.081527 0.002779 367.712232         PASS
+ J5lo  8 605    fm 0.082427 0.001901 392.601315         PASS
+ J5lo  8 615    fm 0.079197 0.001715 415.626811         PASS
+
+real	0m28.857s
+user	0m17.013s
+sys	0m1.948s
+exit 0
+
+$ python simulations/M09_scientific_contribution/evidence9.py
+ L  candidate  low  high  edge status
+ 8        625  620   635   0.0   PASS
+12        635  615   635   0.0   PASS
+16        625  620   630   0.0   PASS
+20        625  625   635   0.0   PASS
+  T     mean       se    ess_min status
+625 0.406862 0.025754 189.771948   PASS
+635 0.391602 0.013757 206.850442   PASS
+615 0.282658 0.015911 312.476818   PASS
+645 0.240649 0.005726 213.820415   PASS
+ L model  step  candidate  low  high     edge status   fm
+ 8  EX05    10        625  625   645 0.042000   PASS True
+ 8  EX05     5        625  620   635 0.258000   PASS True
+ 8  J4hi    10        595  575   605 0.092667   PASS True
+ 8  J4lo    10        655  655   675 0.076000   PASS True
+ 8  J5hi    10        645  645   665 0.004667   PASS True
+ 8  J5lo    10        605  585   615 0.047333   PASS True
+12  EX05    10        635  615   635 0.000000   PASS True
+12  EX05     5        635  625   635 0.260667   PASS True
+
+real	0m9.650s
+user	0m5.259s
+sys	0m0.823s
+exit 0
+J4lo_12 70000 wall 175.848210938002 rate 10317989.533824114
+plan J4hi_12 1728 sites 15 chains 20000 50000 attempts 1814400000 estimate s 209.2 bytes 139959120 free 4593045504
+J4hi_12 70000 wall 165.62482003699915 rate 10954879.827761797
+plan J5lo_12 1728 sites 15 chains 20000 50000 attempts 1814400000 estimate s 200.1 bytes 139959120 free 4462297088
+
+$ python simulations/M09_scientific_contribution/quick9.py
+J4lo   T     mean       se    ess_min flags status
+635 0.097321 0.004819 317.341653         PASS
+645 0.134249 0.011299 113.024511         PASS
+655 0.137007 0.006004 200.887270         PASS
+665 0.148183 0.010159 176.402610         PASS
+675 0.132215 0.004521 296.879659         PASS
+
+real	0m11.604s
+user	0m5.726s
+sys	0m1.781s
+exit 0
+J5lo_12 70000 wall 163.47973179700057 rate 11098623.542232221
+plan J5hi_12 1728 sites 15 chains 20000 50000 attempts 1814400000 estimate s 193.8 bytes 139959120 free 4331548672
+J5hi_12 70000 wall 145.4347617200001 rate 12475696.859140141
+plan starts 512 sites 9 chains 20000 50000 attempts 322560000 estimate s 33.2 bytes 80298288 free 4200800256
+starts 70000 wall 23.712951124998654 rate 13602693.24132967
+plan shells 512 sites 33 chains 10000 20000 attempts 506880000 estimate s 51.8 bytes 126183024 free 4125966336
+shells 30000 wall 37.11362096100129 rate 13657519.446367836
+
+real	14m36.010s
+user	25m52.853s
+sys	0m10.409s
+exit 0
+
+$ python simulations/M09_scientific_contribution/quick9.py
+J4lo   T     mean       se    ess_min flags status
+635 0.097321 0.004819 317.341653         PASS
+645 0.134249 0.011299 113.024511         PASS
+655 0.137007 0.006004 200.887270         PASS
+665 0.148183 0.010159 176.402610         PASS
+675 0.132215 0.004521 296.879659         PASS
+J4hi   T     mean       se    ess_min flags status
+575 0.150638 0.012441 131.562700         PASS
+585 0.177882 0.010054 151.588071         PASS
+595 0.189230 0.006912 201.970356         PASS
+605 0.171756 0.006259 211.836935         PASS
+615 0.145191 0.003126 276.319268         PASS
+
+real	0m17.021s
+user	0m9.150s
+sys	0m1.737s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py results/M09/statistics/fine8.json
+plan fine8 512 sites 24 chains 20000 50000 attempts 860160000 estimate s 86.9 bytes 214128768 free 4007682048
+fine8 70000 wall 48.4457645460061 rate 17755112.506959334
+
+real	0m52.455s
+user	1m37.523s
+sys	0m2.100s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+183 chains 14030208000 attempts. Max exchange/total errors 3.950617610826157e-12 4.845190915148123e-11
+model  L   T  start     mean       se     ess_min    flags       status
+ EX04  8 300  a-afm 0.010727 0.000359  455.092615                  PASS
+ EX04  8 600  a-afm 0.011359 0.000219 1258.219414                  PASS
+ EX04  8 700  a-afm 0.008925 0.000134 1998.314435                  PASS
+ EX05  4 625     fm 0.017776 0.000834  105.420952                  PASS
+ EX05  8 100     fm 0.001130 0.000076   36.295661 channels INCONCLUSIVE
+ EX05  8 300     fm 0.005179 0.000352  112.365835                  PASS
+ EX05  8 500     fm 0.016744 0.001323  194.968510                  PASS
+ EX05  8 575     fm 0.035485 0.001794  132.846572                  PASS
+ EX05  8 600     fm 0.056860 0.007326  183.944040                  PASS
+ EX05  8 625  a-afm 0.074956 0.002232  365.982878                  PASS
+ EX05  8 625     fm 0.072502 0.002020  296.279612                  PASS
+ EX05  8 625 random 0.074327 0.002259  441.132187                  PASS
+ EX05  8 650     fm 0.067318 0.002043  179.604583                  PASS
+ EX05  8 700     fm 0.039164 0.000848  401.207569                  PASS
+ EX05  8 900     fm 0.009691 0.000120 1958.422098                  PASS
+ EX05 20 645     fm 0.240649 0.005726  213.820415                  PASS
+ EX05  4 625     fm 0.018531 0.001037  150.662176                  PASS
+ J4hi  8 585     fm 0.079318 0.002251  380.377110                  PASS
+ J4hi  8 590     fm 0.091140 0.002076  276.947519                  PASS
+ J4hi  8 595     fm 0.084384 0.002267  363.066042                  PASS
+ J4hi  8 600     fm 0.084616 0.001818  432.262866                  PASS
+ J4hi  8 605     fm 0.080165 0.001664  390.727139                  PASS
+ J4hi  8 615     fm 0.074467 0.001408  493.796393                  PASS
+ J4hi 12 575     fm 0.150638 0.012441  131.562700                  PASS
+ J4hi 12 585     fm 0.177882 0.010054  151.588071                  PASS
+ J4hi 12 595     fm 0.189230 0.006912  201.970356                  PASS
+ J4hi 12 605     fm 0.171756 0.006259  211.836935                  PASS
+ J4hi 12 615     fm 0.145191 0.003126  276.319268                  PASS
+ J4lo  8 635     fm 0.054163 0.002508  496.233779                  PASS
+ J4lo  8 645     fm 0.058810 0.003306  485.935471                  PASS
+ J4lo  8 650     fm 0.058766 0.002055  501.724718                  PASS
+ J4lo  8 655     fm 0.066053 0.001553  550.441347                  PASS
+ J4lo  8 660     fm 0.065011 0.001478  582.167579                  PASS
+ J4lo  8 665     fm 0.064979 0.002537  587.551487                  PASS
+ J4lo 12 635     fm 0.097321 0.004819  317.341653                  PASS
+ J4lo 12 645     fm 0.134249 0.011299  113.024511                  PASS
+ J4lo 12 655     fm 0.137007 0.006004  200.887270                  PASS
+ J4lo 12 665     fm 0.148183 0.010159  176.402610                  PASS
+ J4lo 12 675     fm 0.132215 0.004521  296.879659                  PASS
+ J5hi  8 635     fm 0.062658 0.001941  467.991758                  PASS
+ J5hi  8 640     fm 0.067647 0.001981  497.953770                  PASS
+ J5hi  8 645     fm 0.069207 0.001921  403.658690                  PASS
+ J5hi  8 650     fm 0.067711 0.002355  517.651896                  PASS
+ J5hi  8 655     fm 0.067522 0.001567  550.426680                  PASS
+ J5hi  8 665     fm 0.066454 0.001367  454.647291                  PASS
+ J5hi 12 635     fm 0.135733 0.009006  208.853629                  PASS
+ J5hi 12 645     fm 0.145026 0.006470  168.414938                  PASS
+ J5hi 12 655     fm 0.153116 0.004161  209.099128                  PASS
+ J5hi 12 665     fm 0.134354 0.007459  324.542409                  PASS
+ J5hi 12 675     fm 0.115046 0.002860  368.763226                  PASS
+ J5lo  8 585     fm 0.078681 0.004660  198.763108                  PASS
+ J5lo  8 595     fm 0.081527 0.002779  367.712232                  PASS
+ J5lo  8 600     fm 0.081531 0.002432  389.988438 channels INCONCLUSIVE
+ J5lo  8 605     fm 0.082427 0.001901  392.601315                  PASS
+ J5lo  8 610     fm 0.079429 0.001907  335.164706                  PASS
+ J5lo  8 615     fm 0.079197 0.001715  415.626811                  PASS
+ J5lo 12 575     fm 0.099290 0.008051  227.151732                  PASS
+ J5lo 12 585     fm 0.145991 0.013051  164.719254                  PASS
+ J5lo 12 595     fm 0.183454 0.011902  119.134034                  PASS
+ J5lo 12 605     fm 0.184815 0.005546  209.936714                  PASS
+ J5lo 12 615     fm 0.153440 0.006716  241.856914                  PASS
+
+real	0m19.834s
+user	0m18.466s
+sys	0m1.311s
+exit 0
+
+$ python simulations/M09_scientific_contribution/evidence9.py
+ L  candidate  low  high  edge status
+ 8        625  620   635   0.0   PASS
+12        635  615   635   0.0   PASS
+16        625  620   630   0.0   PASS
+20        625  625   635   0.0   PASS
+  T     mean       se    ess_min status
+625 0.406862 0.025754 189.771948   PASS
+635 0.391602 0.013757 206.850442   PASS
+615 0.282658 0.015911 312.476818   PASS
+645 0.240649 0.005726 213.820415   PASS
+ L model  step  candidate  low  high     edge       status   fm
+ 8  EX05    10        625  625   645 0.042000         PASS True
+ 8  EX05     5        625  620   635 0.258000         PASS True
+ 8  J4hi    10        595  575   605 0.094000         PASS True
+ 8  J4hi     5        590  590   595 0.000000         PASS True
+ 8  J4lo    10        655  655   675 0.087333         PASS True
+ 8  J4lo     5        655  655   665 0.304000         PASS True
+ 8  J5hi    10        645  645   665 0.002667         PASS True
+ 8  J5hi     5        645  640   655 0.167333         PASS True
+ 8  J5lo    10        605  585   615 0.049333         PASS True
+ 8  J5lo     5        605  595   615 0.316000 INCONCLUSIVE True
+12  EX05    10        635  615   635 0.000000         PASS True
+12  EX05     5        635  625   635 0.260667         PASS True
+12  J4hi    10        595  585   605 0.009333         PASS True
+12  J4lo    10        665  645   665 0.012000         PASS True
+12  J5hi    10        655  635   655 0.057333         PASS True
+12  J5lo    10        605  595   605 0.000000         PASS True
+
+real	0m2.046s
+user	0m1.931s
+sys	0m0.102s
+exit 0
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap 24.003999999999976
+Shell groups 61 closure max 4.8451909151481225e-11
+  T  C1_mean  C2_mean  C3_mean  C4_mean  C5_mean  C4minus5_mean C4minus5_status
+100 0.924746 0.905079 0.917470 0.897364 0.899250      -0.001886            PASS
+300 0.760447 0.698729 0.737753 0.676331 0.681727      -0.005396            PASS
+500 0.556292 0.444344 0.514488 0.404004 0.413831      -0.009828            PASS
+575 0.455739 0.319124 0.403912 0.268251 0.280805      -0.012554            PASS
+600 0.416736 0.267511 0.360397 0.212616 0.225848      -0.013232            PASS
+625 0.378844 0.219286 0.318226 0.159880 0.174243      -0.014363            PASS
+650 0.343089 0.179155 0.279277 0.115294 0.131061      -0.015766            PASS
+700 0.291014 0.130882 0.224367 0.062159 0.079849      -0.017690            PASS
+900 0.194120 0.079224 0.134373 0.010132 0.031873      -0.021741            PASS
+
+real	0m1.534s
+user	0m1.371s
+sys	0m0.162s
+exit 0
+
+$ python simulations/M09_scientific_contribution/plots9.py
+Figure pairs 20
+
+real	0m12.457s
+user	0m10.914s
+sys	0m1.518s
+exit 0
+
+$ python simulations/M09_scientific_contribution/run9.py results/M09/statistics/follow8.json
+plan follow8 512 sites 5 chains 40000 100000 attempts 358400000 estimate s 35.2 bytes 89220320 free 3808124928
+follow8 140000 wall 22.014267092003138 rate 16280351.215062331
+
+real	0m25.307s
+user	0m39.738s
+sys	0m0.566s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py --raw
+188 chains 14388608000 attempts. Max exchange/total errors 3.950617610826157e-12 4.845190915148123e-11
+model  L   T  start     mean       se     ess_min    flags       status
+ EX04  8 300  a-afm 0.010727 0.000359  455.092615                  PASS
+ EX04  8 600  a-afm 0.011359 0.000219 1258.219414                  PASS
+ EX04  8 700  a-afm 0.008925 0.000134 1998.314435                  PASS
+ EX05  4 625     fm 0.017776 0.000834  105.420952                  PASS
+ EX05  8 100     fm 0.001130 0.000076   36.295661 channels INCONCLUSIVE
+ EX05  8 300     fm 0.005179 0.000352  112.365835                  PASS
+ EX05  8 500     fm 0.016744 0.001323  194.968510                  PASS
+ EX05  8 575     fm 0.035485 0.001794  132.846572                  PASS
+ EX05  8 600     fm 0.056860 0.007326  183.944040                  PASS
+ EX05  8 625  a-afm 0.074956 0.002232  365.982878                  PASS
+ EX05  8 625     fm 0.072502 0.002020  296.279612                  PASS
+ EX05  8 625 random 0.074327 0.002259  441.132187                  PASS
+ EX05  8 650     fm 0.067318 0.002043  179.604583                  PASS
+ EX05  8 700     fm 0.039164 0.000848  401.207569                  PASS
+ EX05  8 900     fm 0.009691 0.000120 1958.422098                  PASS
+ EX05 20 645     fm 0.240649 0.005726  213.820415                  PASS
+ EX05  4 625     fm 0.018531 0.001037  150.662176                  PASS
+ J4hi  8 585     fm 0.079318 0.002251  380.377110                  PASS
+ J4hi  8 590     fm 0.091140 0.002076  276.947519                  PASS
+ J4hi  8 595     fm 0.084384 0.002267  363.066042                  PASS
+ J4hi  8 600     fm 0.084616 0.001818  432.262866                  PASS
+ J4hi  8 605     fm 0.080165 0.001664  390.727139                  PASS
+ J4hi  8 615     fm 0.074467 0.001408  493.796393                  PASS
+ J4hi 12 575     fm 0.150638 0.012441  131.562700                  PASS
+ J4hi 12 585     fm 0.177882 0.010054  151.588071                  PASS
+ J4hi 12 595     fm 0.189230 0.006912  201.970356                  PASS
+ J4hi 12 605     fm 0.171756 0.006259  211.836935                  PASS
+ J4hi 12 615     fm 0.145191 0.003126  276.319268                  PASS
+ J4lo  8 635     fm 0.054163 0.002508  496.233779                  PASS
+ J4lo  8 645     fm 0.058810 0.003306  485.935471                  PASS
+ J4lo  8 650     fm 0.058766 0.002055  501.724718                  PASS
+ J4lo  8 655     fm 0.066053 0.001553  550.441347                  PASS
+ J4lo  8 660     fm 0.065011 0.001478  582.167579                  PASS
+ J4lo  8 665     fm 0.064979 0.002537  587.551487                  PASS
+ J4lo 12 635     fm 0.097321 0.004819  317.341653                  PASS
+ J4lo 12 645     fm 0.134249 0.011299  113.024511                  PASS
+ J4lo 12 655     fm 0.137007 0.006004  200.887270                  PASS
+ J4lo 12 665     fm 0.148183 0.010159  176.402610                  PASS
+ J4lo 12 675     fm 0.132215 0.004521  296.879659                  PASS
+ J5hi  8 635     fm 0.062658 0.001941  467.991758                  PASS
+ J5hi  8 640     fm 0.067647 0.001981  497.953770                  PASS
+ J5hi  8 645     fm 0.069207 0.001921  403.658690                  PASS
+ J5hi  8 650     fm 0.067711 0.002355  517.651896                  PASS
+ J5hi  8 655     fm 0.067522 0.001567  550.426680                  PASS
+ J5hi  8 665     fm 0.066454 0.001367  454.647291                  PASS
+ J5hi 12 635     fm 0.135733 0.009006  208.853629                  PASS
+ J5hi 12 645     fm 0.145026 0.006470  168.414938                  PASS
+ J5hi 12 655     fm 0.153116 0.004161  209.099128                  PASS
+ J5hi 12 665     fm 0.134354 0.007459  324.542409                  PASS
+ J5hi 12 675     fm 0.115046 0.002860  368.763226                  PASS
+ J5lo  8 585     fm 0.078681 0.004660  198.763108                  PASS
+ J5lo  8 595     fm 0.081527 0.002779  367.712232                  PASS
+ J5lo  8 600     fm 0.081531 0.002432  389.988438 channels INCONCLUSIVE
+ J5lo  8 600     fm 0.078552 0.001262  784.904946                  PASS
+ J5lo  8 605     fm 0.082427 0.001901  392.601315                  PASS
+ J5lo  8 610     fm 0.079429 0.001907  335.164706                  PASS
+ J5lo  8 615     fm 0.079197 0.001715  415.626811                  PASS
+ J5lo 12 575     fm 0.099290 0.008051  227.151732                  PASS
+ J5lo 12 585     fm 0.145991 0.013051  164.719254                  PASS
+ J5lo 12 595     fm 0.183454 0.011902  119.134034                  PASS
+ J5lo 12 605     fm 0.184815 0.005546  209.936714                  PASS
+ J5lo 12 615     fm 0.153440 0.006716  241.856914                  PASS
+
+real	0m18.824s
+user	0m18.024s
+sys	0m0.765s
+exit 0
+
+$ python simulations/M09_scientific_contribution/evidence9.py
+ L  candidate  low  high  edge status
+ 8        625  620   635   0.0   PASS
+12        635  615   635   0.0   PASS
+16        625  620   630   0.0   PASS
+20        625  625   635   0.0   PASS
+  T     mean       se    ess_min status
+625 0.406862 0.025754 189.771948   PASS
+635 0.391602 0.013757 206.850442   PASS
+615 0.282658 0.015911 312.476818   PASS
+645 0.240649 0.005726 213.820415   PASS
+ L model  step  candidate  low  high     edge status   fm
+ 8  EX05    10        625  625   645 0.042000   PASS True
+ 8  EX05     5        625  620   635 0.258000   PASS True
+ 8  J4hi    10        595  575   605 0.094000   PASS True
+ 8  J4hi     5        590  590   595 0.000000   PASS True
+ 8  J4lo    10        655  655   675 0.087333   PASS True
+ 8  J4lo     5        655  655   665 0.304000   PASS True
+ 8  J5hi    10        645  645   665 0.002667   PASS True
+ 8  J5hi     5        645  640   655 0.167333   PASS True
+ 8  J5lo    10        605  585   615 0.042667   PASS True
+ 8  J5lo     5        605  595   615 0.392667   PASS True
+12  EX05    10        635  615   635 0.000000   PASS True
+12  EX05     5        635  625   635 0.260667   PASS True
+12  J4hi    10        595  585   595 0.010000   PASS True
+12  J4lo    10        665  645   665 0.013333   PASS True
+12  J5hi    10        655  635   655 0.061333   PASS True
+12  J5lo    10        605  595   605 0.000667   PASS True
+
+real	0m1.769s
+user	0m1.641s
+sys	0m0.125s
+exit 0
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap 24.003999999999976
+Shell groups 62 closure max 4.8451909151481225e-11
+  T  C1_mean  C2_mean  C3_mean  C4_mean  C5_mean  C4minus5_mean C4minus5_status
+100 0.924746 0.905079 0.917470 0.897364 0.899250      -0.001886            PASS
+300 0.760447 0.698729 0.737753 0.676331 0.681727      -0.005396            PASS
+500 0.556292 0.444344 0.514488 0.404004 0.413831      -0.009828            PASS
+575 0.455739 0.319124 0.403912 0.268251 0.280805      -0.012554            PASS
+600 0.416736 0.267511 0.360397 0.212616 0.225848      -0.013232            PASS
+625 0.378844 0.219286 0.318226 0.159880 0.174243      -0.014363            PASS
+650 0.343089 0.179155 0.279277 0.115294 0.131061      -0.015766            PASS
+700 0.291014 0.130882 0.224367 0.062159 0.079849      -0.017690            PASS
+900 0.194120 0.079224 0.134373 0.010132 0.031873      -0.021741            PASS
+
+real	0m1.449s
+user	0m1.207s
+sys	0m0.233s
+exit 0
+
+$ python simulations/M09_scientific_contribution/plots9.py
+Figure pairs 20
+
+real	0m10.753s
+user	0m9.911s
+sys	0m0.823s
+exit 0
+
+$ python simulations/M09_scientific_contribution/archive9.py
+             attempts       wall_s
+use
+rejected       960000     0.599711
+valid     14388608000  1541.724715
+PASS /dev/shm/m09/M09_raw.zip 4816 1359344880 5eca9fb08818e710dc5a0b661b2d5207c7eeba3ea6d9db0223b323a020b67c98
+
+real	0m59.930s
+user	0m51.763s
+sys	0m8.126s
+exit 0
+
+$ python simulations/M09_scientific_contribution/plots9.py
+Figure pairs 20
+
+real	0m11.246s
+user	0m9.845s
+sys	0m1.391s
+exit 0
+
+$ python simulations/M09_scientific_contribution/compact9.py
+PASS /workspace/MophongMCchoMn-Al-C/results/M09/M09_shell_samples.zip 23654236 26613f4dd56d45c1fae3186be91932d80b12e698f227acada62c25762ecb8942
+
+real	0m8.084s
+user	0m6.812s
+sys	0m1.267s
+exit 0
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap 24.003999999999976
+Shell groups 62 closure max 4.8451909151481225e-11
+  T  C1_mean  C2_mean  C3_mean  C4_mean  C5_mean  C4minus5_mean C4minus5_status
+100 0.924746 0.905079 0.917470 0.897364 0.899250      -0.001886            PASS
+300 0.760447 0.698729 0.737753 0.676331 0.681727      -0.005396            PASS
+500 0.556292 0.444344 0.514488 0.404004 0.413831      -0.009828            PASS
+575 0.455739 0.319124 0.403912 0.268251 0.280805      -0.012554            PASS
+600 0.416736 0.267511 0.360397 0.212616 0.225848      -0.013232            PASS
+625 0.378844 0.219286 0.318226 0.159880 0.174243      -0.014363            PASS
+650 0.343089 0.179155 0.279277 0.115294 0.131061      -0.015766            PASS
+700 0.291014 0.130882 0.224367 0.062159 0.079849      -0.017690            PASS
+900 0.194120 0.079224 0.134373 0.010132 0.031873      -0.021741            PASS
+
+real	0m1.818s
+user	0m1.260s
+sys	0m0.496s
+exit 0
+
+$ python simulations/M09_scientific_contribution/test9.py
+PASS 188 chains, backend records, all moment blocks, decomposition and screens
+PASS chi_m, 1500 peak draws, response gates and intervals, gaps and 20 figure pairs
+
+real	0m1.259s
+user	0m1.166s
+sys	0m0.092s
+exit 0
+
+$ python simulations/M09_scientific_contribution/reduce9.py
+model  L   T  start     mean       se     ess_min    flags       status
+ EX04  8 300  a-afm 0.010727 0.000359  455.092615                  PASS
+ EX04  8 600  a-afm 0.011359 0.000219 1258.219414                  PASS
+ EX04  8 700  a-afm 0.008925 0.000134 1998.314435                  PASS
+ EX05  4 625     fm 0.017776 0.000834  105.420952                  PASS
+ EX05  8 100     fm 0.001130 0.000076   36.295661 channels INCONCLUSIVE
+ EX05  8 300     fm 0.005179 0.000352  112.365835                  PASS
+ EX05  8 500     fm 0.016744 0.001323  194.968510                  PASS
+ EX05  8 575     fm 0.035485 0.001794  132.846572                  PASS
+ EX05  8 600     fm 0.056860 0.007326  183.944040                  PASS
+ EX05  8 625  a-afm 0.074956 0.002232  365.982878                  PASS
+ EX05  8 625     fm 0.072502 0.002020  296.279612                  PASS
+ EX05  8 625 random 0.074327 0.002259  441.132187                  PASS
+ EX05  8 650     fm 0.067318 0.002043  179.604583                  PASS
+ EX05  8 700     fm 0.039164 0.000848  401.207569                  PASS
+ EX05  8 900     fm 0.009691 0.000120 1958.422098                  PASS
+ EX05 20 645     fm 0.240649 0.005726  213.820415                  PASS
+ EX05  4 625     fm 0.018531 0.001037  150.662176                  PASS
+ J4hi  8 585     fm 0.079318 0.002251  380.377110                  PASS
+ J4hi  8 590     fm 0.091140 0.002076  276.947519                  PASS
+ J4hi  8 595     fm 0.084384 0.002267  363.066042                  PASS
+ J4hi  8 600     fm 0.084616 0.001818  432.262866                  PASS
+ J4hi  8 605     fm 0.080165 0.001664  390.727139                  PASS
+ J4hi  8 615     fm 0.074467 0.001408  493.796393                  PASS
+ J4hi 12 575     fm 0.150638 0.012441  131.562700                  PASS
+ J4hi 12 585     fm 0.177882 0.010054  151.588071                  PASS
+ J4hi 12 595     fm 0.189230 0.006912  201.970356                  PASS
+ J4hi 12 605     fm 0.171756 0.006259  211.836935                  PASS
+ J4hi 12 615     fm 0.145191 0.003126  276.319268                  PASS
+ J4lo  8 635     fm 0.054163 0.002508  496.233779                  PASS
+ J4lo  8 645     fm 0.058810 0.003306  485.935471                  PASS
+ J4lo  8 650     fm 0.058766 0.002055  501.724718                  PASS
+ J4lo  8 655     fm 0.066053 0.001553  550.441347                  PASS
+ J4lo  8 660     fm 0.065011 0.001478  582.167579                  PASS
+ J4lo  8 665     fm 0.064979 0.002537  587.551487                  PASS
+ J4lo 12 635     fm 0.097321 0.004819  317.341653                  PASS
+ J4lo 12 645     fm 0.134249 0.011299  113.024511                  PASS
+ J4lo 12 655     fm 0.137007 0.006004  200.887270                  PASS
+ J4lo 12 665     fm 0.148183 0.010159  176.402610                  PASS
+ J4lo 12 675     fm 0.132215 0.004521  296.879659                  PASS
+ J5hi  8 635     fm 0.062658 0.001941  467.991758                  PASS
+ J5hi  8 640     fm 0.067647 0.001981  497.953770                  PASS
+ J5hi  8 645     fm 0.069207 0.001921  403.658690                  PASS
+ J5hi  8 650     fm 0.067711 0.002355  517.651896                  PASS
+ J5hi  8 655     fm 0.067522 0.001567  550.426680                  PASS
+ J5hi  8 665     fm 0.066454 0.001367  454.647291                  PASS
+ J5hi 12 635     fm 0.135733 0.009006  208.853629                  PASS
+ J5hi 12 645     fm 0.145026 0.006470  168.414938                  PASS
+ J5hi 12 655     fm 0.153116 0.004161  209.099128                  PASS
+ J5hi 12 665     fm 0.134354 0.007459  324.542409                  PASS
+ J5hi 12 675     fm 0.115046 0.002860  368.763226                  PASS
+ J5lo  8 585     fm 0.078681 0.004660  198.763108                  PASS
+ J5lo  8 595     fm 0.081527 0.002779  367.712232                  PASS
+ J5lo  8 600     fm 0.081531 0.002432  389.988438 channels INCONCLUSIVE
+ J5lo  8 600     fm 0.078552 0.001262  784.904946                  PASS
+ J5lo  8 605     fm 0.082427 0.001901  392.601315                  PASS
+ J5lo  8 610     fm 0.079429 0.001907  335.164706                  PASS
+ J5lo  8 615     fm 0.079197 0.001715  415.626811                  PASS
+ J5lo 12 575     fm 0.099290 0.008051  227.151732                  PASS
+ J5lo 12 585     fm 0.145991 0.013051  164.719254                  PASS
+ J5lo 12 595     fm 0.183454 0.011902  119.134034                  PASS
+ J5lo 12 605     fm 0.184815 0.005546  209.936714                  PASS
+ J5lo 12 615     fm 0.153440 0.006716  241.856914                  PASS
+
+real	0m3.393s
+user	0m2.857s
+sys	0m0.532s
+exit 0
+
+$ python simulations/M09_scientific_contribution/evidence9.py
+ L  candidate  low  high  edge status
+ 8        625  620   635   0.0   PASS
+12        635  615   635   0.0   PASS
+16        625  620   630   0.0   PASS
+20        625  625   635   0.0   PASS
+  T     mean       se    ess_min status
+625 0.406862 0.025754 189.771948   PASS
+635 0.391602 0.013757 206.850442   PASS
+615 0.282658 0.015911 312.476818   PASS
+645 0.240649 0.005726 213.820415   PASS
+ L model  step  candidate  low  high     edge status   fm
+ 8  EX05    10        625  625   645 0.042000   PASS True
+ 8  EX05     5        625  620   635 0.258000   PASS True
+ 8  J4hi    10        595  575   605 0.094000   PASS True
+ 8  J4hi     5        590  590   595 0.000000   PASS True
+ 8  J4lo    10        655  655   675 0.087333   PASS True
+ 8  J4lo     5        655  655   665 0.304000   PASS True
+ 8  J5hi    10        645  645   665 0.002667   PASS True
+ 8  J5hi     5        645  640   655 0.167333   PASS True
+ 8  J5lo    10        605  585   615 0.042667   PASS True
+ 8  J5lo     5        605  595   615 0.392667   PASS True
+12  EX05    10        635  615   635 0.000000   PASS True
+12  EX05     5        635  625   635 0.260667   PASS True
+12  J4hi    10        595  585   595 0.010000   PASS True
+12  J4lo    10        665  645   665 0.013333   PASS True
+12  J5hi    10        655  635   655 0.061333   PASS True
+12  J5lo    10        605  595   605 0.000667   PASS True
+
+real	0m1.998s
+user	0m1.675s
+sys	0m0.316s
+exit 0
+
+$ python simulations/M09_scientific_contribution/tables9.py
+Two-state thresholds 1.4024275751072959 0.42574162679425853 parent gap 24.003999999999976
+Shell groups 62 closure max 4.8451909151481225e-11
+  T  C1_mean  C2_mean  C3_mean  C4_mean  C5_mean  C4minus5_mean C4minus5_status
+100 0.924746 0.905079 0.917470 0.897364 0.899250      -0.001886            PASS
+300 0.760447 0.698729 0.737753 0.676331 0.681727      -0.005396            PASS
+500 0.556292 0.444344 0.514488 0.404004 0.413831      -0.009828            PASS
+575 0.455739 0.319124 0.403912 0.268251 0.280805      -0.012554            PASS
+600 0.416736 0.267511 0.360397 0.212616 0.225848      -0.013232            PASS
+625 0.378844 0.219286 0.318226 0.159880 0.174243      -0.014363            PASS
+650 0.343089 0.179155 0.279277 0.115294 0.131061      -0.015766            PASS
+700 0.291014 0.130882 0.224367 0.062159 0.079849      -0.017690            PASS
+900 0.194120 0.079224 0.134373 0.010132 0.031873      -0.021741            PASS
+
+real	0m1.572s
+user	0m1.304s
+sys	0m0.263s
+exit 0
+
+$ python simulations/M09_scientific_contribution/plots9.py
+Figure pairs 20
+
+real	0m10.955s
+user	0m10.081s
+sys	0m0.852s
+exit 0
+
+$ python simulations/M09_scientific_contribution/test9.py
+PASS 188 chains, backend records, all moment blocks, decomposition and screens
+PASS chi_m, 1500 peak draws, response gates and intervals, gaps and 20 figure pairs
+
+real	0m1.212s
+user	0m1.093s
+sys	0m0.117s
+exit 0
+
+$ sha256sum --quiet -c results/M09/analysis.sha256
+
+real	0m0.016s
+user	0m0.016s
+sys	0m0.000s
+exit 0
+
+$ git diff --exit-code origin/main -- results/M00 results/M01 results/M02 results/M03 results/M04 results/M05 results/M06 results/M07 results/M08 python matlab data
+
+real	0m0.004s
+user	0m0.000s
+sys	0m0.004s
+exit 0
+
+$ sha256sum /dev/shm/m09/M09_raw.zip results/M09/M09_shell_samples.zip
+5eca9fb08818e710dc5a0b661b2d5207c7eeba3ea6d9db0223b323a020b67c98  /dev/shm/m09/M09_raw.zip
+26613f4dd56d45c1fae3186be91932d80b12e698f227acada62c25762ecb8942  results/M09/M09_shell_samples.zip
+
+real	0m1.108s
+user	0m0.830s
+sys	0m0.274s
+exit 0
+
+Final formatting: trimmed trailing whitespace in a wrapped Crossref title and updated its manifest entry.
+
+$ sha256sum --quiet -c results/M09/analysis.sha256
+
+real	0m0.029s
+user	0m0.011s
+sys	0m0.018s
+exit 0

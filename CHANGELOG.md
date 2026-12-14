@@ -1,5 +1,11 @@
 # Changelog
 
+## Milestone 9
+
+- Added shell-resolved Octave and Numba measurements, checked restart, 188 complete chains, an L20 hot-side bracket and matched L8/L12 exchange scans.
+- Archived joint block moments, uncertainty and convergence checks, 20 figure pairs and eight tables. Preserved three rejected test prefixes separately.
+- Documented literature overlap, MnAlC evidence, thesis boundaries and publication readiness. The bulk Curie temperature remains inconclusive.
+
 ## Milestone 2
 
 - Implemented all 15 MATLAB/Octave solver functions with verified data loading, symmetric periodic neighbors, sequential Metropolis sampling, FM/AFM observables and reproducible checkpoints.

@@ -1,0 +1,254 @@
+{
+  "name": "J4lo_8",
+  "jobs": [
+    {
+      "L": 8,
+      "T": 635,
+      "model": "J4lo",
+      "seed": 92000,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 635,
+      "model": "J4lo",
+      "seed": 92001,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 635,
+      "model": "J4lo",
+      "seed": 92002,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 645,
+      "model": "J4lo",
+      "seed": 92003,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 645,
+      "model": "J4lo",
+      "seed": 92004,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 645,
+      "model": "J4lo",
+      "seed": 92005,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 655,
+      "model": "J4lo",
+      "seed": 92006,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 655,
+      "model": "J4lo",
+      "seed": 92007,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 655,
+      "model": "J4lo",
+      "seed": 92008,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 665,
+      "model": "J4lo",
+      "seed": 92009,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 665,
+      "model": "J4lo",
+      "seed": 92010,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    },
+    {
+      "L": 8,
+      "T": 665,
+      "model": "J4lo",
+      "seed": 92011,
+      "equil": 20000,
+      "measure": 50000,
+      "start": "fm"
+    }
+  ],
+  "revision": "1a1aafe225dbab9380bd8f2c18148dcf293ecb58",
+  "versions": {
+    "python/solver.py": "f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f",
+    "python/simulation.py": "6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6",
+    "simulations/M09_scientific_contribution/run9.py": "d81e13115a900390b70ce2099712afe5ca1e1392ecb846c3cb2dcb425e7583de",
+    "simulations/M09_scientific_contribution/core9.py": "c9780f570ab8e6f335fa98a61ad25f0ddd4f9c60ca2daaf472c9f7b8a3b30931",
+    "simulations/M07_exchange/models7.py": "5bcf0d56986807527b09b558814b23c336a80a15fe75834a8a300986da6fcc13"
+  },
+  "models": {
+    "EX04": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        0.0
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "EX04",
+      "category": "D"
+    },
+    "EX05": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "EX05",
+      "category": "A"
+    },
+    "J4lo": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -6.710400000000001,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J4lo",
+      "category": "D"
+    },
+    "J4hi": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -8.201600000000001,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J4hi",
+      "category": "D"
+    },
+    "J5lo": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        4.7025
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J5lo",
+      "category": "D"
+    },
+    "J5hi": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        5.7475000000000005
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J5hi",
+      "category": "D"
+    }
+  },
+  "stride": 25,
+  "backend": "Numba float64 PCG64",
+  "numpy": "2.3.5",
+  "numba": "0.68.1",
+  "python": "3.12.14"
+}

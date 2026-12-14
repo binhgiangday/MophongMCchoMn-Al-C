@@ -1,0 +1,96 @@
+{
+  "attempts": 1814400000,
+  "wall": 145.4347617200001,
+  "records": [
+    {
+      "seed": 92550,
+      "stop": 70000,
+      "last": "cc1899202f8568623004ff226015a8d20bc0a932b65624d921639c51f1e2f2bc",
+      "seconds": 20.02302378800232
+    },
+    {
+      "seed": 92551,
+      "stop": 70000,
+      "last": "366622d71200af6852099c48892cfe6f413ca456969b865861bbd980f7d6049b",
+      "seconds": 20.048264273991663
+    },
+    {
+      "seed": 92552,
+      "stop": 70000,
+      "last": "2156b326057f5bab9392b32a799a631cb40e9b34ad9df75e38788373b4251b76",
+      "seconds": 18.90516804300205
+    },
+    {
+      "seed": 92553,
+      "stop": 70000,
+      "last": "36282ebb68e76942d4c057ae4fb9687a72c2c001ab2003ded8faac17bcb1cd0b",
+      "seconds": 18.883272652001324
+    },
+    {
+      "seed": 92554,
+      "stop": 70000,
+      "last": "8a19ad08d213235a164d7a773ec16f15eae41bdbb0a5429e4c152b993a15903c",
+      "seconds": 18.41577507799957
+    },
+    {
+      "seed": 92555,
+      "stop": 70000,
+      "last": "cbfcb58c8e88575d8282c37247de702ab1f7fabaf749b583910839f47fdd78b0",
+      "seconds": 18.471188406001602
+    },
+    {
+      "seed": 92556,
+      "stop": 70000,
+      "last": "728ffe3990f8be22585e4fa8f23008d90ad7f09bb4d90a4c0ee60553a716cded",
+      "seconds": 16.793832625000505
+    },
+    {
+      "seed": 92557,
+      "stop": 70000,
+      "last": "532a0d674d0a299a245268b91c4164a5f9f6c216bf32ee248eb3c664863cd38f",
+      "seconds": 16.857849038005952
+    },
+    {
+      "seed": 92558,
+      "stop": 70000,
+      "last": "c9aa8cf8178e87d84c8423498ea77881d9c3006a53445b8cca38594e61e2d2c1",
+      "seconds": 17.93130100500275
+    },
+    {
+      "seed": 92559,
+      "stop": 70000,
+      "last": "4706086c58b82c4edccd94f76a14445101d533e91b6c14748665999ead6a3f09",
+      "seconds": 18.1979322509942
+    },
+    {
+      "seed": 92560,
+      "stop": 70000,
+      "last": "f84c08b826ab288e5128c41f4f90e51913c7f073f670969f909fe3bb8d2458c2",
+      "seconds": 17.99006203299723
+    },
+    {
+      "seed": 92561,
+      "stop": 70000,
+      "last": "c30dfe7cbeace0f0a40ad4a2e95d41d011751eff7ee99308dfb14c7768106aa3",
+      "seconds": 18.018486205000954
+    },
+    {
+      "seed": 92562,
+      "stop": 70000,
+      "last": "31f0f0e70e7baccb20edc92f5dac12af70a8582b4bdb9e7a024ad38e10139ced",
+      "seconds": 17.48604819999673
+    },
+    {
+      "seed": 92563,
+      "stop": 70000,
+      "last": "57595c5939562464f56f4480fa6c6d18005219159c6becefc2f33b5a51cbad27",
+      "seconds": 17.593553529997735
+    },
+    {
+      "seed": 92564,
+      "stop": 70000,
+      "last": "4762ebbf08c7969a6ed2c9cba57eed8b4832c48211250642fb58640971399a95",
+      "seconds": 17.772962372011534
+    }
+  ]
+}

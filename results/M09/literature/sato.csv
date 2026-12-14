@@ -1,0 +1,10 @@
+doi,locator,source_type,sample,quantity,value,unit,qualification
+10.1038/s41598-020-69538-2,pp2-3 Fig 2 and pp5-7,experiment,500 °C anneal,anneal duration,16,h,check phase constitution by XRD
+10.1038/s41598-020-69538-2,p7 Fig 8 discussion,experiment,500 °C anneal,tau Mn,50.0,at.%,tau composition rather than all phases
+10.1038/s41598-020-69538-2,p7 Fig 8 discussion,experiment,500 °C anneal,chemical order,0.90,1,distinct from magnetic S(q)
+10.1038/s41598-020-69538-2,p9 Methods,experiment,annealed powder,neutron temperature,293,K,time of flight
+10.1038/s41598-020-69538-2,pp2-4 Fig 3,neutron and Rietveld,500 °C anneal,axial repeat,6,c cells,BCT indexing
+10.1038/s41598-020-69538-2,p3 Fig 3c discussion,neutron and Rietveld,500 °C anneal,signed Mn sequence,3.86|0.86|-0.86|-3.86|-0.86|0.86,μB,amplitude modulation
+10.1038/s41598-020-69538-2,p6 Fig 7,DFT collinear,ordered Mn50Al50,A minus FM,-42.8,meV/atom,sixfold modulation excluded
+10.1038/s41598-020-69538-2,pp7-8 Fig 8,DFT,controlled variations,AFM above order,0.88,1,model specific
+10.1038/s41598-020-69538-2,pp7-8 Fig 8,DFT,controlled variations,AFM below Mn,52.5,at.%,separate composition series

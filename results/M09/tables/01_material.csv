@@ -1,0 +1,24 @@
+dataset_id,composition,property,value,unit,reference_type,source_location,carbon_at_pct,temperature_K,applied_field_T,provenance_type,DOI_or_article_id,verification_status,page,source,standardized_value,standardized_unit,limitations,symbol,use
+nieves2017_tau_mnal,Mn50Al50,J1,34.749,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,34.749,meV,Mn lattice; do not rescale by moment,J1,published input or reference
+nieves2017_tau_mnal,Mn50Al50,z1,4,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,4,neighbors,Mn lattice; do not rescale by moment,z1,published input or reference
+nieves2017_tau_mnal,Mn50Al50,J2,20.926,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,20.926,meV,Mn lattice; do not rescale by moment,J2,published input or reference
+nieves2017_tau_mnal,Mn50Al50,z2,2,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2,neighbors,Mn lattice; do not rescale by moment,z2,published input or reference
+nieves2017_tau_mnal,Mn50Al50,J3,15.089,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,15.089,meV,Mn lattice; do not rescale by moment,J3,published input or reference
+nieves2017_tau_mnal,Mn50Al50,z3,4,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,4,neighbors,Mn lattice; do not rescale by moment,z3,published input or reference
+nieves2017_tau_mnal,Mn50Al50,J4,-7.456,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,-7.456,meV,Mn lattice; do not rescale by moment,J4,published input or reference
+nieves2017_tau_mnal,Mn50Al50,z4,8,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,8,neighbors,Mn lattice; do not rescale by moment,z4,published input or reference
+nieves2017_tau_mnal,Mn50Al50,J5,5.225,meV,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,5.225,meV,Mn lattice; do not rescale by moment,J5,published input or reference
+nieves2017_tau_mnal,Mn50Al50,z5,8,neighbors,DFT exchange model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,8,neighbors,Mn lattice; do not rescale by moment,z5,published input or reference
+nieves2017_tau_mnal,Mn50Al50,a,2.755,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.755,Å,ideal equiatomic,a,published input or reference
+nieves2017_tau_mnal,Mn50Al50,b,2.755,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.755,Å,ideal equiatomic,b,published input or reference
+nieves2017_tau_mnal,Mn50Al50,c,3.473,Å,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,3.473,Å,ideal equiatomic,c,published input or reference
+nieves2017_tau_mnal,Mn50Al50,Mn site,2.352,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.352,μB,ideal equiatomic,μ_Mn,published input or reference
+nieves2017_tau_mnal,Mn50Al50,Al site,-0.056,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,-0.056,μB,ideal equiatomic,μ_Al,published input or reference
+nieves2017_tau_mnal,Mn50Al50,effective Mn,2.296,μB,DFT model,Table I,0,NA,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,2.296,μB,ideal equiatomic,μ_eff,published input or reference
+nieves2017_tau_mnal,Mn50Al50,atomic anisotropy,39,1e-24 J/atom,DFT model,Table I,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-3,Nieves 2017,0.2434188539039697,meV/spin,Section III selected; discrepancy retained,ku,discrepancy only
+nieves2017_tau_mnal,Mn50Al50,atomic anisotropy,39.8,1e-24 J/atom,DFT model,Section III,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-5,Nieves 2017,0.24841206116353828,meV/spin,Section III selected; discrepancy retained,ku,active
+nieves2017_tau_mnal,Mn50Al50,Ku,1.51,MJ/m3,DFT,Section II.A,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-2,Nieves 2017,1510000.0,J/m3,bulk uniaxial,Ku,published input or reference
+nieves2017_tau_mnal,Mn50Al50,μ0Ms,1.02,T,DFT,Section II.A,0,0,NA,A,10.1103/PhysRevB.96.224411,verified,224411-2,Nieves 2017,1.02,T,reported rounded,μ0Ms,published input or reference
+nieves2017_tau_mnal,Mn50Al50,kB,0.08617333262,meV/K,,central loader,,,,,,verified,,python/solver.py,0.08617333262,meV/K,,kB,constant or check
+nieves2017_tau_mnal,Mn50Al50,sum(z),26,neighbors,,sum of Table I coordination,,,,,,verified,,Nieves 2017,26,neighbors,,sum(z),constant or check
+nieves2017_tau_mnal,Mn50Al50,sum(zJ),223.356,meV,,dot product from Table I,,,,,,verified,,Nieves 2017,223.356,meV,,sum(zJ),constant or check

@@ -1,0 +1,16 @@
+claim,dataset,evidence,status,uncertainty,literature_overlap,physical_limit,thesis,manuscript
+Đóng năng lượng trên toàn bộ cấu hình được ghi,statistics/chains.csv,B6,PASS,<4.85e-11 meV/spin,kiểm công thức Nieves,không kiểm tính đúng của vật liệu,chương 3,phương pháp
+Các đỉnh χm quan sát nằm tại 625 hoặc 635 K,baseline_completion/bootstrap.csv,H3–4 B3,PASS,95% theo cỡ B3 và nửa bước 2.5–5 K,Nieves 660 K ASD,L hữu hạn và lưới hữu hạn,chương 4,kết quả
+645 K khép biên nóng L20 cho χm,baseline_completion/grid.csv,H3–4,PASS,0.24065 ± 0.00573 /meV,M08 trước 448/1500 ở biên,FM ba seed và chỉ báo độ lớn,chương 4,kết quả
+Tc khối chưa xác định,baseline_completion/fits.csv,H5,INCONCLUSIVE,giao trục Heisenberg 627.3 xuống 613.4 K khi bỏ L8,khác ASD,số cỡ và trục chậm,giới hạn,không báo Tc
+Tăng độ lớn J4 hạ đỉnh hữu hạn,exchange_sensitivity/response.csv,H6–7 H10 B4,PASS,L8 [-0.72|-0.40] và L12 [-0.650|-0.394] lưới 10 K,M07 thô,biến thể D,chương 4,ứng viên chính
+Tăng J5 nâng đỉnh hữu hạn,exchange_sensitivity/response.csv,H8–10 B4,PASS,L8 [0.24|0.56] và L12 [0.244|0.488] lưới 10 K,M07 thô,biến thể D,chương 4,ứng viên chính
+Chưa xếp hạng độ nhạy hoặc phân biệt hai cỡ,exchange_sensitivity/contrasts.csv,H10,INCONCLUSIVE,cả bốn khoảng chứa 0,M07,hai cỡ và sai phân 20%,thảo luận,giới hạn
+EX05 có C4 dương dù J4 âm ở 625 K L8 FM,shell_correlations/diagnostics.csv,H11 B5,PASS,0.15988 ± 0.00105,trao đổi cạnh tranh Nieves,chuỗi mới độc lập,chương 4,ứng viên chính
+Lớp 4 làm tăng năng lượng trung bình ở 625 K L8 FM,shell_energies/diagnostics.csv,H12–13 B6,PASS,4.7683 ± 0.0312 meV/spin,Nieves cung cấp J,không phải năng lượng tự do,chương 4,ứng viên chính
+Bỏ J5 đảo dấu khe A trừ FM,magnetic_order/gaps.csv,H14 H17,PASS,+24.004 sang −17.796 meV/spin chính xác theo đầu vào,Nieves 2017,hệ lý tưởng,tái hiện,đối chứng
+Tín hiệu FM lớn hơn hài sáu ô ở J4hi L12 595 K,magnetic_order/structure.csv,H16,PASS,S/N 0.07118 ± 0.00139 và 0.00790 ± 0.00010,Sato quan sát mẫu thật,giới hạn q và mômen cố định,thảo luận,đối chứng
+Chỉ phân loại ưu thế tại từng điểm M07,magnetic_order/map_M07.csv,H18,INCONCLUSIVE,cờ theo từng điểm,M07 và Nieves,thiếu quét pha,phụ lục,thăm dò
+Chưa hội tụ mz ở ba khởi tạo L8 625 K,statistics/starts.csv,H19,INCONCLUSIVE,ESS nhỏ nhất 68–93,M06,mode định hướng,giới hạn,kiểm hội tụ
+Xu hướng giảm nhiệt độ khi thêm C trong các dãy đã công bố,mnalc_discussion/published.csv,H20 B7,tổng hợp,không có sai số chung,Javaid và Kim,khác nền và phương pháp,tổng quan,đối chiếu
+Không có kết quả mô phỏng vật lý MnAlC hay Hc dự đoán,literature/verification.csv,B7,NOT RUN,NA,Pasko đo VSM,thiếu bậc tự do và vi cấu trúc,giới hạn,loại khỏi tuyên bố

@@ -1,0 +1,78 @@
+{
+  "attempts": 430080000,
+  "wall": 39.79216384100073,
+  "records": [
+    {
+      "seed": 92053,
+      "stop": 70000,
+      "last": "bc0c6e63fbf6dac447672645c57264668ec1e9d00e35c2ea5dd61713538a047e",
+      "seconds": 5.958967999999004
+    },
+    {
+      "seed": 92054,
+      "stop": 70000,
+      "last": "f9a85e8299c177b41c58b083d4b63bc62bc1df13de9b0f7fe21a00b94ab42c80",
+      "seconds": 5.924680314004945
+    },
+    {
+      "seed": 92055,
+      "stop": 70000,
+      "last": "945e12307c71111e45956511bf35e1acfc1f88d4f38850638343cd4aacf0af5a",
+      "seconds": 5.965905170989572
+    },
+    {
+      "seed": 92056,
+      "stop": 70000,
+      "last": "acd2651844912e307769f860e8848ca03d736fc326bdf3ebdb520bfd6d827cb3",
+      "seconds": 6.024319604002812
+    },
+    {
+      "seed": 92057,
+      "stop": 70000,
+      "last": "95559eab85d1653716ba93d6399f2b6d06474ece075d486f4081e7747f0656c9",
+      "seconds": 5.573735424019105
+    },
+    {
+      "seed": 92058,
+      "stop": 70000,
+      "last": "a387cc0aa9fabcf7de8c9d13ef1ada61dec5a43141a89a26e63f941ea7345605",
+      "seconds": 5.464235014995211
+    },
+    {
+      "seed": 92059,
+      "stop": 70000,
+      "last": "07fc2cd4ff5a882965e4a0ef0c46def02c1f7eafb21e329675b3d47ddf4a8453",
+      "seconds": 7.291798894002568
+    },
+    {
+      "seed": 92060,
+      "stop": 70000,
+      "last": "9eebc5a51cc23ae6e702031f47dc27cab78904c95857ffb2ceaa17bc24e135be",
+      "seconds": 7.268252344005305
+    },
+    {
+      "seed": 92061,
+      "stop": 70000,
+      "last": "6c251a9ebcc42f7b82707ff3c655e9bdeeee5f34839e759f9bc5c1c10ae82562",
+      "seconds": 7.389183432995196
+    },
+    {
+      "seed": 92062,
+      "stop": 70000,
+      "last": "0b5b9a3bf1c53df45e2f290df34c39c3696fe85568500a740d4ffc55b54e62f5",
+      "seconds": 7.459270513001684
+    },
+    {
+      "seed": 92063,
+      "stop": 70000,
+      "last": "1d0456bb1cf7ac373480be3995e52873477002c1ffdc1b3885919538fbbcc9dd",
+      "seconds": 7.563531656996929
+    },
+    {
+      "seed": 92064,
+      "stop": 70000,
+      "last": "3e9173194b5367b71c2ee212ff8d3c208fe883913a90a617882291c5ba19c13c",
+      "seconds": 7.521475105000718
+    }
+  ]
+}
