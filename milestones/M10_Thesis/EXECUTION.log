@@ -3,3 +3,22 @@ git fetch origin main && git switch -c milestone-10-graduation-thesis 434bf53 (e
 git log --first-parent main (M09 through M00, local mirror)
 Verified sha256 results/M08/analysis.sha256 51/51 OK
 Verified sha256 results/M09/analysis.sha256 120/120 OK
+XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)
+BibTeX 0.99d (TeX Live 2025/dev/Debian)
+cd thesis && make (xelatex, bibtex, xelatex, xelatex)
+PASS M08 manifest 51 files
+PASS M09 manifest 120 files
+PASS exact copies of MATLAB listings and M09 tables
+PASS L 8 grid peak 625 K
+PASS L 12 grid peak 635 K
+PASS L 16 grid peak 625 K
+PASS L 20 grid peak 625 K
+PASS 30/41 supported comparisons, 11 inconclusive
+PASS 6 finite differences and signs of conditional intervals
+PASS arithmetic for 310 class energies and 62 mean energies. Convergence 307/310 correlations.
+Scope: committed summaries, no regeneration of raw chains.
+LaTeX ZIP CRC PASS, 92 files
+Clean extraction make exit=0, same text on all 104 pages. No warnings, undefined refs, overfull boxes or missing characters.
+Figures: 45 tables: 46 references: 23
+8bae1f417f2e7414c2766072fe37e8cb664f84b169e040d8e26497bbf1cab3de Do_an_tot_nghiep_Nguyen_Huu_Binh_Giang.pdf
+92cb9667d9f811b01463e2f7c00c8888eb2dcd52c917b104b750413f28d98955 Do_an_tot_nghiep_LaTeX.zip
