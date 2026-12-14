@@ -1,0 +1,23 @@
+\input{style}
+\usepackage{ragged2e}
+\def\shortname{SỔ TAY MATLAB}
+\start{Đọc mã Monte Carlo cho pha τ-MnAl}{Từ một lần thử spin đến kiểm tra trật tự từ}
+\textbf{Cách dùng.} Đặt kho mã bên cạnh tài liệu. Các số bên trái là số dòng thật ở phiên bản\newline \file{434bf538c627f7a8d8807e7e0825017c339fc287}. Đọc khối lệnh rồi che phần giải thích để tự dự đoán biến nào sẽ đổi. Toàn bộ 15 tệp trong thư mục \file{matlab/} được in theo thứ tự học. Ba hàm phân tích cuối thuộc M06, M07 và M09. Nhật ký xác nhận Octave. MATLAB thương mại chưa được chạy.
+
+{\centering\color{sea}\sffamily JSON và CSV $\rightarrow$ mạng và tương tác $\rightarrow$ spin $\rightarrow$ năng lượng\\
+$\downarrow$\\
+bảng và đồ thị $\leftarrow$ thống kê $\leftarrow$ chuỗi đo $\leftarrow$ Metropolis\par}
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\section*{Bài thực hành trước khi đọc}
+\textbf{Phân biệt chỉ số và kích thước.} Với $L=6$, ma trận spin có 216 hàng và 3 cột. Hàng 1 ứng với $(0,0,0)$. Đối tác theo hướng âm của $x$ là $(5,0,0)$, tức hàng 6. Kiểm tra \file{neighbors(1,2)}. Nếu ra 0, hãy xem lại bước đổi tọa độ sang chỉ số bắt đầu từ 1. Trên mỗi hàng có 26 chỉ số. Mạng có $216\times26/2=2808$ liên kết không hướng.
+
+\textbf{Đọc cú pháp.} Dấu chấm trong \file{cfg.T} truy cập một trường. Trong \file{A.*B} nó cho phép nhân theo phần tử, còn \file{A*B} co một chỉ số chung. \file{A(:,3)} lấy mọi hàng cột thứ ba. \file{A(:)} duỗi theo cột. \file{A.'} chuyển vị không liên hợp. Dấu ba chấm nối câu lệnh. \file{assert} dừng khi điều kiện sai, \file{||} bỏ qua vế phải khi vế trái đúng, nên có thể thay đổi số lần lấy số ngẫu nhiên.
+
+\textbf{Thử một phép quay.} Cho cấu hình FM hướng $+z$, trường trao đổi tại một nút là $(0,0,223{,}356)$ meV. Quay spin đó sang $+x$ làm mất cả lợi thế trao đổi và dị hướng. $\Delta E=223{,}356+0{,}248412=223{,}604412$ meV. Tại 625 K, $k_BT\simeq53{,}86$ meV, xác suất nhận khoảng 0,0157. Với số thử 0,01 phép quay được nhận, còn 0,02 bị từ chối. Nếu nhận, tổng spin mới là $(1,0,215)$. Tự tính $\sqrt{1+215^2}/216$ và so với $215/216$ để phân biệt chuẩn và hình chiếu.
+
+\textbf{Kiểm tra dao động bằng tay.} Xét ví dụ đại số, không phải phép đo, gồm hai giá trị $m_z=-0{,}5$ và $+0{,}5$ ở $N=216$. Trung bình có dấu bằng 0, trung bình trị tuyệt đối bằng 0,5. Phương sai chia cho hai lần lượt bằng 0,25 và 0. Vì vậy ở 625 K, hai ước lượng cảm từ lần lượt khoảng 1,003 và 0 theo đơn vị nghịch đảo meV. Với $e=-41,-39$ meV/spin, phương sai bằng 1, $C_v=216/(k_B625^2)\simeq0{,}00642$ meV/(spin K). Hai mẫu không đủ để ước lượng sai số tin cậy.
+
+\raggedright\textbf{Chọn phép kiểm.} Mở \file{tests/test_input_data.m} để rà nguồn và \file{tests/test_analytic_configurations.m} cho cấu hình có đáp án. Lần theo \file{tests/run_m02_tests.m} khi nghi sai số cập nhật hoặc tiếp tục chuỗi. Với phân bố cân bằng xem \file{tests/run_m03_tests.m} và các ca trong \file{simulations/M03_validation/validate_cases.m}. Đối chứng cùng trạng thái kiểm toán học. Với hai chuỗi độc lập phải xét sai số và tự tương quan. M09 chỉ có 30/41 kênh đủ chứng cứ, xem phụ lục đồ án cho từng kênh.
+\clearpage\justifying\input{blocks}
+\end{document}

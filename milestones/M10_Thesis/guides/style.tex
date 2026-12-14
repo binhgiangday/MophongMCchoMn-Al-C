@@ -1,0 +1,26 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=21mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,needspace,fvextra,fancyhdr,xcolor,titlesec,graphicx}
+\setmainfont{Liberation Serif}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}[Scale=.86]
+\definecolor{ink}{HTML}{142E49}\definecolor{sea}{HTML}{006969}
+\usepackage[unicode,colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\renewcommand{\baselinestretch}{1.09}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}KỸ THUẬT VẬT LIỆU \quad / \quad Mn–Al–C}
+\fancyhead[R]{\sffamily\small\color{ink}\shortname}
+\fancyfoot[L]{\small Nguyễn Hữu Bình Giang \quad \textcolor{sea}{Đại học Bách khoa Hà Nội}}
+\fancyfoot[R]{\bfseries\thepage}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{1em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{\thesubsection}{1em}{}
+\newcommand{\start}[2]{\begin{document}\hypersetup{pdftitle={#1},pdfauthor={Nguyễn Hữu Bình Giang}}
+{\sffamily\fontsize{24}{31}\selectfont\bfseries\color{ink}#1\par}
+{\sffamily\color{sea}#2\par}\medskip}
+\newcommand{\src}[3]{\VerbatimInput[firstline=#1,lastline=#2,firstnumber=#1,numbers=left,numbersep=6pt,breaklines=true,breakanywhere=true,fontsize=\small,formatcom=\color{ink},xleftmargin=19pt]{../../../#3.m}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\renewcommand{\contentsname}{Thứ tự đọc}
+\setcounter{tocdepth}{1}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\emergencystretch=3em

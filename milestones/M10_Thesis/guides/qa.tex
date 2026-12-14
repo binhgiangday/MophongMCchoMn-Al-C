@@ -1,0 +1,109 @@
+\input{style}
+\def\shortname{LUYỆN PHẢN BIỆN}
+\newcounter{cau}
+\newcommand{\qa}[2]{\Needspace{6\baselineskip}\stepcounter{cau}\par\smallskip
+{\sffamily\bfseries\color{sea}\thecau.\quad #1\par}\nopagebreak #2\par}
+\start{92 câu hỏi bảo vệ đồ án}{Tự trả lời trước khi đọc gợi ý}
+Tập trình bày trong 30–45 giây. Nêu điều kiện của kết quả, chỉ một bằng chứng rồi giải thích giới hạn. Các câu về mô hình, lấy mẫu và kết quả được biên tập từ 44 câu hỏi M09. Phần còn lại dựa trên năm chương, mã tại 434bf53 và bài thực hành M10.
+
+\textbf{Đường dẫn kiểm chứng.} Dùng chương 1 và chỉ mục nguồn cho số đo từng mẫu, chương 2 cho định nghĩa, chương 3 cùng sổ tay cho dòng lệnh, chương 4 và phụ lục cho bảng, chương 5 cho phạm vi kết luận.
+\tableofcontents
+\clearpage\section{Vật liệu, phép đo và cấu trúc}
+\qa{Vì sao quan tâm MnAl?}{Pha τ có trục dễ và từ độ đáng nghiên cứu ở hệ không đất hiếm. Giá trị ứng dụng còn phụ thuộc khả năng duy trì pha và chống đảo từ sau chế tạo.}
+\qa{Mômen từ và từ độ khác nhau ở đâu?}{Mômen đo bằng A m$^2$. Từ độ là mômen trên thể tích, tính bằng A/m. Muốn dùng mômen trên ô phải biết thể tích đúng của cùng ô.}
+\qa{Đổi emu/g sang tesla thế nào?}{Một emu/g bằng một A m$^2$/kg. Nhân khối lượng riêng theo kg/m$^3$ rồi nhân $\mu_0$ để có phân cực. Thiếu mật độ không thể đổi duy nhất.}
+\qa{$B$ khác $\mu_0M$ thế nào?}{Trong SI, $B=\mu_0(H+M)$. Cần phân biệt trường trong mẫu với trường đặt, nhất là với mẫu có hệ số khử từ lớn.}
+\qa{$M_s$ khác $M_r$ thế nào?}{Đại lượng thứ nhất mô tả bão hòa tại nhiệt độ xác định. Đại lượng thứ hai đo khi đưa trường về 0 sau quá trình từ hóa. Trạng thái ban đầu và lịch sử trường quan trọng.}
+\qa{Hai lực kháng từ nào dễ nhầm?}{Trường triệt tiêu phân cực nội tại và trường triệt tiêu cảm ứng B trên nhánh khử từ là hai điểm khác nhau. Phải đọc đúng trục tung và quy ước của nguồn.}
+\qa{Suy ra trường dị hướng từ đâu?}{Với quay đồng nhất, đơn trục bậc nhất và trường theo trục khó, cực tiểu hóa $K_1\sin^2\theta-\mu_0M_sH\sin\theta$ cho $\mu_0H_a=2K_1/M_s$ ở bão hòa.}
+\qa{Vì sao $H_c$ thường khác $H_a$?}{Tạo mầm và dịch chuyển vách miền có thể cho đảo từ trước giới hạn quay đồng nhất. Cả khuyết tật lẫn hình dạng mẫu đều ảnh hưởng.}
+\qa{$K_1$ và $k_u$ dùng cùng đơn vị không?}{Một bên là mật độ năng lượng, bên kia là năng lượng trên spin. Với một spin mỗi ô và cùng dạng dị hướng, nhân mật độ với thể tích ô rồi đổi đơn vị.}
+\qa{Có thể suy $(BH)_{\max}$ từ đỉnh cảm từ không?}{Phải biết đường khử từ ở góc phần tư thứ hai để tìm cực đại độ lớn tích BH. Dao động cân bằng ở trường 0 không cung cấp đường này.}
+\qa{Phân biệt nhiệt độ Néel và Curie?}{Chúng liên quan mất trật tự phản sắt từ và sắt từ tương ứng. Phải theo dõi đúng tham số trật tự, đặc biệt khi tổng mômen triệt tiêu.}
+\qa{Vì sao hai bài cho tỷ số c/a khác nhau?}{Có thể dùng ô tP2 hoặc tP4 quay trong mặt đáy. Khi cạnh đáy tăng $\sqrt{2}$ và c giữ nguyên, tỷ số giảm $\sqrt{2}$ dù tinh thể như cũ.}
+\qa{Vai trò của các pha tiền thân?}{Pha $\varepsilon$ lục giác có thể trật tự hóa qua $\varepsilon'$ trước khi hình thành τ. Đường chuyển biến phụ thuộc xử lý nhiệt. Mô hình giữ mạng τ cố định.}
+\qa{Biên phản pha là gì?}{Hai miền trật tự hóa học lệch pha tịnh tiến có thể đưa những nguyên tử khác loại hoặc cùng loại lại gần theo cách khác khối. Trao đổi qua biên và ghim vách vì vậy có thể đổi.}
+\qa{Song tinh khác lệch mạng thế nào?}{Song tinh liên hệ hai miền định hướng qua phép đối xứng. Lệch là khuyết tật đường với trường biến dạng. Cả hai đều vắng trong ô tuần hoàn lý tưởng ở đây.}
+\qa{Antisite khác vacancy thế nào?}{Antisite là nguyên tử chiếm vị trí thường thuộc nguyên tố khác. Vacancy là nút khuyết. Mỗi loại thay đổi số và loại liên kết theo cách khác nhau.}
+\qa{Vì sao hai C trong công thức Javaid không đúng hai phần trăm nguyên tử?}{Với 104 Mn, 96 Al và 2 C, mẫu có tổng 202 nguyên tử. Phân số nguyên tử C là $2/202$, gần 0,99 phần trăm. Phần trăm khối lượng cần thêm khối lượng nguyên tử.}
+\qa{C xen kẽ khác thay thế thế nào?}{C xen kẽ chiếm hốc giữa các nút. Pha tạp thay thế đổi nguyên tố tại một nút. Cần xác minh vị trí, biến dạng và mômen lân cận trước khi gán liên kết.}
+\clearpage\section{Từ cấu trúc điện tử đến thuật toán}
+\qa{Tách Born–Oppenheimer giúp gì?}{Cố định gần đúng các hạt nhân khi giải bài toán điện tử. Cấu hình mạng được chọn là một điều kiện của kết quả trao đổi.}
+\qa{Hohenberg–Kohn và Kohn–Sham đóng vai trò gì?}{Các định lý đầu đặt cơ sở cho năng lượng trạng thái cơ bản theo mật độ. Kohn–Sham dùng hệ phụ trợ một hạt và cần xấp xỉ phiếm hàm trao đổi tương quan.}
+\qa{Vì sao tính phân cực spin chưa đủ cho MAE?}{Năng lượng dị hướng tinh thể liên hệ định hướng spin với mạng qua tương tác spin–quỹ đạo. So hai hướng cần cùng quy ước dấu và độ hội tụ cao.}
+\qa{LKAG và magnon đóng băng có gì khác?}{LKAG khai thác biến thiên năng lượng khi quay nhỏ quanh trạng thái tham chiếu. Magnon đóng băng dùng cấu hình xoắn có vectơ sóng xác định để suy phổ trao đổi.}
+\qa{Vì sao không dùng $J_0$ làm tất cả liên kết?}{Tổng theo láng giềng chỉ cho một ràng buộc vô hướng. Nhiều tập J có cùng tổng nhưng khác phổ theo q và cạnh tranh trật tự.}
+\qa{Khi nào phải đổi hệ số hai của J?}{So công thức gốc và công thức đích trên đúng một liên kết. Đếm một lần, đếm hai lần có nửa, hoặc đếm hai lần không có nửa cho hệ số khác nhau.}
+\qa{Có thể đọc trực tiếp ma trận từ Hình S2 của Javaid?}{Đồ thị theo khoảng cách thiếu ánh xạ đầy đủ tới từng cặp và bội số. Số hóa dùng đối chiếu xu hướng, không điền ma trận.}
+\qa{Vì sao chọn Heisenberg thay Ising?}{Spin ba thành phần cho phép quay liên tục dưới dị hướng hữu hạn. Ising chỉ giữ hai hướng, còn XY giới hạn trong mặt phẳng.}
+\qa{Hàm phân hoạch đã biến mất ở đâu?}{Khi lấy tỷ số hai trọng số Boltzmann tại cùng nhiệt độ, thừa số chuẩn hóa chung triệt tiêu. Đề xuất đối xứng cho quy tắc Metropolis đang dùng.}
+\qa{Nếu đề xuất không đối xứng thì sao?}{Phải xét tỷ số xác suất đề xuất ngược và thuận trong Metropolis–Hastings. Nếu bỏ qua, phân bố cân bằng có thể bị lệch.}
+\qa{Cân bằng chi tiết có đủ bảo đảm kết quả mẫu ngắn?}{Cân bằng chi tiết làm phân bố đích bất biến. Khả năng thăm các miền trạng thái và thời gian trộn vẫn phải xét riêng.}
+\qa{Một sweep tương ứng bao nhiêu giây vật lý?}{Không có quy đổi được hiệu chuẩn ở đây. Đây là đơn vị đếm phép thử trong thuật toán lấy mẫu cân bằng.}
+\qa{Có cách kiểm độc lập bằng hai spin không?}{Với tương tác đẳng hướng của hai spin đơn vị, trung bình tích vô hướng bằng $\coth x-1/x$ với $x=J/(k_BT)$. Đối chiếu sai số thống kê trên các mức x.}
+\qa{Ai công bố mốc mạng lập phương đơn giản năm 1991?}{Peczak và cộng sự, Phys. Rev. B 43, 6087, DOI 10.1103/PhysRevB.43.6087. Cần phân biệt đại lượng nghịch đảo nhiệt độ rút gọn với nhiệt độ theo K.}
+\clearpage\section{Mô hình và phạm vi}
+\qa{Tên đề tài có C, vì sao mô phỏng MnAl?}{Pha nền τ quyết định khung tương tác trong nghiên cứu này. Có bộ tham số năm lớp kiểm được cho MnAl. Với C, em dùng đối chiếu từng thành phần đã công bố và ghi rõ phạm vi ngay sau mục tiêu.}
+\qa{Vì sao không tính DFT mới?}{Câu hỏi là tương tác đã biết ảnh hưởng ra sao ở nhiệt độ hữu hạn. Dựng J cho hợp kim mất trật tự cần nghiên cứu điện tử riêng, gồm siêu ô, cấu hình hóa học, hội tụ và ánh xạ spin.}
+\qa{Vì sao chọn Nieves?}{Có mạng, bội, dấu J, mômen và quy ước năng lượng đủ tái lập, cùng kết quả cắt lớp để kiểm. Mức phù hợp với mẫu thực phải được hỏi riêng.}
+\qa{Có thể nhân tất cả J để đạt 653 K?}{Hiệu chỉnh theo chính mẫu đem đối chiếu sẽ mất kiểm tra độc lập. Koch báo cáo 380 °C, tương đương 653,15 K cho mẫu đúc của họ, không chứng minh sự đồng nhất với mô hình.}
+\qa{J₄ âm từ đâu?}{Bảng I của Nieves cho −7,456 meV. Với dấu trừ trong H, cặp này giảm năng lượng khi phản song song. MC dùng dấu đó, không suy cơ chế điện tử riêng của lớp 4.}
+\qa{J₅ nhỏ hơn độ lớn J₄, vì sao quan trọng?}{J₂ cũng ghép mặt phẳng. Khi cộng 8J₅=41,8 meV vào khe −17,796, dấu đổi và FM thuận lợi hơn A 24,004 meV/spin.}
+\qa{Tại sao cần bội phối trí?}{Một spin có hai láng giềng lớp 2 nhưng tám lớp 5. Tổng có trọng số tương ứng là 41,852 và 41,8 meV, gần bằng nhau dù J từng cặp khác nhiều.}
+\qa{Hệ số ½ xuất hiện ở đâu?}{Danh sách có hướng lưu i→j và j→i. Tổng toàn mạng phải chia đôi, còn khi đổi đúng một spin thì cộng chênh lệch các liên kết chạm spin đó một lần.}
+\qa{Vì sao dùng spin đơn vị?}{Đây là chuẩn của Hamiltonian hiệu dụng. Độ dài cố định giữ dao động hướng và bỏ dao động biên độ. Nhân lại J với bình phương mômen sẽ đổi thang năng lượng.}
+\qa{Một ô có Mn và Al, vì sao một spin?}{Mômen Al cảm ứng ngược chiều được gộp qua 2,352−0,056=2,296 μB. Mô hình mất khả năng quay độc lập hai phân mạng.}
+\qa{ku nào được sử dụng?}{Mục III ghi 39,8×$10^{-24}$ J, tương ứng 0,248412 meV/spin. Bảng I ghi 39. M00 lưu cả hai và chỉ đánh dấu một dòng dùng.}
+\qa{Trục dễ quyết định FM hay AFM?}{−ku sz² thưởng cả hai dấu của z. Hai cấu hình FM và A thẳng dọc c có cùng dị hướng, nên dấu khe giữa chúng do trao đổi quyết định.}
+\clearpage\section{Lấy mẫu và kiểm chứng}
+\qa{Một lần thử làm gì?}{Chọn một site, một hướng mới đều trên cầu và tính ΔH từ láng giềng. Nhận chắc chắn khi giảm năng lượng, còn lại nhận với xác suất exp(−ΔH/kBT). Khi từ chối vẫn giữ mẫu hiện hành.}
+\qa{Vì sao lấy z đều?}{Phần tử góc khối là dφ d(cos θ) về độ lớn. Lấy θ đều sẽ thiên về hai cực, tạo sai lệch có thể bị nhầm với dị hướng.}
+\qa{Một sweep có cập nhật mọi site đúng một lần?}{Có N lần thử có hoàn lại. Một site có thể lặp hoặc bị bỏ qua, nên số sweep chỉ là đơn vị công việc lấy mẫu, không đổi ra giây động lực học.}
+\qa{Biên tuần hoàn giải quyết điều gì?}{Site ở biên vẫn đủ 26 láng giềng. Đổi lại chỉ chứa q với qL/2π nguyên, có thể loại oan bước sóng dài nếu chọn L không phù hợp.}
+\qa{Tại sao cần hai mã?}{Mã .m giúp kiểm tra công thức và đáp ứng yêu cầu đào tạo. Numba chạy số lần thử lớn. So cùng spin kiểm đại số, còn so chuỗi độc lập kiểm phân bố có tính sai số.}
+\qa{Có thật đã chạy MATLAB?}{Mã tương thích MATLAB được chạy bằng GNU Octave 9.4.0, gồm ba chuỗi L4 ở 625 K. MATLAB thương mại chưa chạy, toàn bộ quét lớn dùng Numba.}
+\qa{Phép kiểm mạnh nhất về năng lượng là gì?}{Tính lại từ $C_n$, so tổng cặp có trọng số và tổng cập nhật bằng ΔH. Sai lệch H/N lớn nhất 4,85×$10^{-11}$ meV/spin sau làm tròn, thấp hơn ngưỡng $10^{-8}$.}
+\qa{Nếu công việc gián đoạn?}{Ghi spin, tổng, bộ sinh và băm liên kết mỗi đoạn. Bộ thử so mảng nối chuỗi với chạy liền và từ chối tệp hỏng. Ba chuỗi thiếu đoạn cuối được lưu riêng rồi thay bằng seed mới.}
+\qa{Khi nào coi như cân bằng?}{Kiểm độ trôi theo thời gian, độ dài khối, ESS, phân tán giữa seed và đầu khác nhau khi có. PASS luôn gắn với từng đại lượng và lịch đo, chưa loại trừ trạng thái bền giả.}
+\qa{Vì sao năng lượng ổn còn mz chưa ổn?}{Đảo hướng tập thể có thể gần như giữ nguyên các tích vô hướng. Ở L8 625 K bắt đầu FM, ESS năng lượng tối thiểu khoảng 966 trong khi mz chỉ khoảng 68.}
+\qa{ESS được tính thế nào?}{Ước tính thời gian tự tương quan tích phân τ từ chuỗi sau cân bằng rồi dùng n/(2τ). Với dữ liệu ghi thưa, cả n và τ phải cùng đơn vị lần ghi.}
+\qa{Vì sao cần nhiều seed?}{Một chuỗi dài có thể ở mãi trong một miền cấu hình. So các trung bình độc lập giúp nhận ra chênh giữa miền, còn dùng khối xử lý phụ thuộc trong mỗi chuỗi.}
+\qa{Vì sao không ép mz về 0?}{Ở trường 0 hai phía đối xứng, nhưng trên thời gian chạy hữu hạn việc đổi dấu có thể rất chậm. Ép đổi dấu che mất chẩn đoán lấy mẫu của chính biến cần kiểm.}
+\qa{Tại sao dùng jackknife cùng bootstrap?}{Bỏ từng khối để ước lượng SE của hàm mômen. Lấy lại seed và khối để truyền dao động qua phép chọn đỉnh rời rạc. Cả hai cần giữ hiệp phương sai giữa các cột cùng lúc.}
+\clearpage\section{Đọc kết quả}
+\qa{Đỉnh χₘ xác định thế nào?}{Tìm nút có N Var(m)/(kBT) lớn nhất và kiểm cả hai hàng xóm. Chọn lại nút mỗi lần bootstrap. Đây là dao động độ lớn, chưa đồng nhất với cảm thụ dọc trong trường nhỏ.}
+\qa{Điểm 645 K giải quyết vấn đề gì?}{Trước đó 635 K nằm ở biên và thắng 448/1.500 lượt. Với 645 K, 635 K vẫn có thể thắng nhưng trở thành nút trong, không lượt nào chọn biên nóng mới.}
+\qa{Sao không gọi 625 K là Tc?}{Ở cỡ hữu hạn hàm phân hoạch trơn, cực đại phụ thuộc chỉ báo và lưới. Ngay giữa các cỡ, L12 cho 635 K còn L20 cho 625 K.}
+\qa{Vì sao không lấy trung bình các ngoại suy?}{Chúng dùng lại cùng dữ liệu và giả định khác nhau. Bỏ L8 làm giao trục Heisenberg đổi từ khoảng 627 sang 613 K, cho thấy bất ổn hệ thống mà trung bình không khắc phục.}
+\qa{Giao Binder chưa rõ vì đâu?}{Cần lấy mẫu tốt mz, trị tuyệt đối và các lũy thừa cao cùng lúc. Không có đủ nút chung đạt. Giao Qm 16–20 là kiểm khác dựa trên độ lớn, còn tạm thời.}
+\qa{Cách tính S₄ và S₅?}{Chia hiệu đỉnh tại hệ số 1,1 và 0,9 cho 0,2 lần đỉnh nền cùng lưới. L12 cho −70/127 và 50/127. Đây là sai phân hữu hạn, chưa chứng minh tuyến tính.}
+\qa{S₄ âm có nghĩa tăng J₄ đại số làm giảm đỉnh?}{Biến điều khiển là hệ số nhân dương. Tăng hệ số làm J₄ âm hơn, nghĩa là tăng độ lớn cạnh tranh. Phải nêu rõ biến điều khiển trước khi nói chiều thay đổi.}
+\qa{Có thể kết luận lớp 4 nhạy hơn lớp 5?}{Trị tuyệt đối trung tâm lớn hơn ở hai cỡ, nhưng khoảng hiệu trên lưới 10 K đều chứa 0. Chưa đủ bằng chứng xếp hạng hay kết luận bằng nhau.}
+\qa{Lưới 5 K có hết sai số?}{Có thêm điểm nội bộ, song cửa sổ cục bộ được chọn theo quét trước. J5lo còn khoảng 39\% lượt chọn một đầu cửa sổ, nên cần xem cả lưới chính.}
+\qa{$C_n$ được tính trực tiếp ra sao?}{Cứ 25 sweep cộng tích vô hướng trong từng lớp rồi chia N$z_n$. Một cặp được đếm hai chiều ở cả tử và mẫu. Từ độ tổng không xác định duy nhất các liên kết này.}
+\qa{Tại sao e₄ dương?}{Tại 625 K FM ban đầu, C₄ khoảng 0,160 và hệ số −z₄J₄/2 dương 29,824. Tích khoảng +4,77 meV/spin là chi phí của lớp cạnh tranh trong cấu hình chung.}
+\qa{EX04 có C₅ khác 0 hợp lý không?}{Khoảng cách hình học vẫn tồn tại và các đường ghép gián tiếp tạo tương quan. Chỉ e₅ bằng 0 đúng do đặt J₅ bằng 0 trong phép thử cắt.}
+\qa{S(q) và J(q) khác nhau gì?}{J(q) là biến đổi các hệ số Hamiltonian theo meV. S(q) là cường độ từ cấu hình có dao động nhiệt. S lớn ở q=0 cho thấy thiên FM trong hộp đang xét.}
+\qa{Bốn vectơ có đủ lập giản đồ pha?}{Chúng chỉ phân biệt một số mẫu thẳng hàng. Hài k=2 ở L12 thêm bước sóng sáu ô nhưng vẫn bỏ nhiều q, và spin cố định không mô tả đầy đủ điều biến biên độ.}
+\qa{Vì sao Sato thấy AFM?}{Pha gần hợp thức, trật tự hóa học cao có tín hiệu sáu ô. Liên kết qua Al và sai vị trí Mn ảnh hưởng tương tác. EX05 gộp mạng con và dùng một bộ J cố định, nên khác biệt có thể bắt nguồn từ mô hình vật liệu.}
+\qa{Carbon tác động thế nào và có xác định được J không?}{Javaid thêm hai C trên nền giàu Mn cho 630 xuống 610 K. Kim thấy nhiệt độ MFA giảm dù pha τ có thể bền hơn. Một nhiệt độ không xác định nhiều liên kết và mômen cục bộ, nên không gán các biến thể D cho C.}
+\qa{Vì sao chưa dự đoán Hc?}{Đảo từ phụ thuộc vi cấu trúc, tạo mầm, ghim vách và tốc độ quét trường. MC cân bằng trường 0 bỏ các cơ chế đó. Trường dị hướng từ Ku và Ms chỉ là thang nội tại.}
+\qa{Đâu là phần tái hiện, phần mới và điều kiện đăng báo?}{Đảo FM–A khi cắt lớp là kết quả Nieves. Đóng góp dự án là đáp ứng có bất định ở hai cỡ cùng phân giải từng lớp. Cần kiểm thêm cỡ, biên cửa sổ, mode chậm và khoảng trống tài liệu trước khi gửi.}
+\clearpage\section{Đọc mã và xử lý tình huống}
+\qa{Trong mạng 6 cạnh, nút số 1 đi theo âm x tới đâu?}{Tọa độ mới là (5,0,0), chỉ số MATLAB bằng 6. Kiểm cột thứ hai của hàng đầu trong bảng láng giềng.}
+\qa{Hình dạng của trường cục bộ là gì?}{Một hàng 26 trọng số nhân 26 hàng spin có ba cột cho một hàng ba phần tử. Đơn vị là meV trong quy ước spin đơn vị.}
+\qa{Vì sao dùng log thay hàm mũ?}{So $\log u$ với $-\Delta E/(k_BT)$ tương đương so u với hệ số Boltzmann cho bước đi lên và tránh phải tạo số mũ rất nhỏ.}
+\qa{Nếu nhận phép quay rồi mới tính độ dịch từ spin cũ thì sao?}{Nếu đã ghi đè hàng cũ, hiệu có thể bằng 0. Phải tính change trước phép gán. So lại tổng spin sẽ phát hiện lỗi.}
+\qa{Một lần chạy thử có bao nhiêu mẫu và phép thử?}{Ở một T, 100 lượt bỏ và 300 lượt đo với stride 1 cho 300 mẫu, nhưng có 86.400 lần thử. Ba nhiệt độ cho 259.200 lần thử.}
+\qa{Tại sao tải ZIP rồi main dừng?}{Thiếu lịch sử .git để ghi phiên bản. Dùng bản clone hoặc bài tập online\_single gọi trực tiếp run\_temperature, ghi rõ giới hạn truy xuất nguồn.}
+\qa{Trung bình chuẩn có bằng chuẩn trung bình?}{Hai trạng thái bằng nhau và ngược chiều cho chuẩn trung bình bằng 0 dù trung bình chuẩn bằng 1. Đổi thứ tự lấy chuẩn sẽ đổi ý nghĩa.}
+\qa{Đọc cột chi\_abs trong CSV để tái tạo M09 được không?}{Cột này dùng trị tuyệt đối hình chiếu z. Cần ba cột spin trung bình theo thời gian để tính chuẩn và phương sai chuẩn đúng như M09.}
+\qa{Tại sao tỷ lệ nhận lớn chưa chắc tốt?}{Đề xuất quay quá nhỏ có thể được nhận gần hết nhưng chuỗi đi chậm. Nên xem số mẫu hiệu dụng trên mỗi giây ở đại lượng cần đo.}
+\qa{Vì sao không cập nhật đồng thời mọi spin?}{Hai láng giềng thay đổi đồng thời có thể làm sai biến thiên tính riêng trên cấu hình cũ. Batch trong mã chỉ lấy trước đề xuất, quyết định vẫn theo thứ tự.}
+\qa{Đối chứng 30/41 có phải xác suất mã đúng?}{Đó là số kênh đạt tiêu chí trong một phép so chuỗi độc lập ở L4, 625 K. Mười một kênh thiếu bằng chứng. Không diễn giải tỷ lệ này như xác suất đúng.}
+\qa{Số liệu Pasko có ba mốc, dùng mốc nào?}{592 K là mốc Curie của mẫu được báo cáo, 610 K thuộc phân tích Curie–Weiss khi nguội, còn gần 786 K liên quan chuyển cấu trúc. Không gộp chúng.}
+\qa{Vì sao không gán 670 K của Edström cho MnAl hợp thức?}{Bảng I gắn con số MC này với hợp kim giàu Mn. Ô của mẫu hợp thức để trống. Dùng số đó cho mẫu khác sẽ thay đổi điều kiện so sánh.}
+\qa{Có thể dùng 0,82294 T để xác nhận toàn bộ mô hình?}{Đây là mốc phân cực của dự án gần nhiệt độ phòng. Sự gần nhau với khoảng 0,81 T trong tính toán Javaid chỉ kiểm một thang giá trị khi quy ước tương ứng.}
+\qa{Những điểm nào hạn chế tái lập?}{Đã kiểm 51 và 120 mục của hai manifest, nhưng thiếu 12 ZIP ngoài Git. Có thể kiểm bảng và công thức, chưa thể phát lại đầy đủ các lịch sử spin.}
+\qa{Nếu có thêm thời gian sẽ ưu tiên phép thử nào?}{Mở rộng hai sườn của cửa sổ độ nhạy, bổ sung cỡ lớn và nhiều chuỗi khởi tạo độc lập. Chốt tiêu chí theo đại lượng trước khi chạy để giảm thiên lệch chọn đỉnh.}
+\end{document}

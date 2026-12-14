@@ -1,0 +1,236 @@
+\Needspace{18\baselineskip}\section{Mở một chiến dịch}\file{matlab/main.m}\par
+\Needspace{13\baselineskip}\src{1}{8}{matlab/main}
+Từ đường dẫn thật của main đi lên hai thư mục để lấy gốc dự án. Tệp cấu hình người gọi chỉ định được đọc thành struct. Mặc định dùng nhân tham chiếu và năm lớp. Chỉ các trường thiếu mới nhận giá trị mặc định.\par
+\Needspace{16\baselineskip}\src{9}{19}{matlab/main}
+Duyệt tên trường trong cell bằng ngoặc nhọn. Cú pháp trường động gán đúng giá trị kể cả khi nhiều tham số có kiểu khác nhau. Hai phép thử tập hợp bắt cả lỗi thiếu khóa và lỗi gõ sai tên.\par
+\Needspace{12\baselineskip}\src{20}{26}{matlab/main}
+Cờ JSON true hoặc false phải là logic vô hướng. Đưa trục về hàng ba phần tử và kiểm chuẩn với ngưỡng 10 mũ âm 12. Danh sách chế độ khởi tạo tách FM, ngẫu nhiên và ba kiểu so le.\par
+\Needspace{16\baselineskip}\src{27}{37}{matlab/main}
+Ép nhiệt độ và số lớp thành cột nhưng mỗi bộ kích thước phải là một hàng. Đường dẫn tương đối được nối với gốc. Kiểm tra nơi ghi trước khi chạy lại để tránh đụng thư mục đã có.\par
+\Needspace{14\baselineskip}\src{38}{46}{matlab/main}
+Chặn một số ký tự gây lỗi lệnh hệ thống. Lấy HEAD và kiểm tra cây làm việc chỉ với matlab và data. Nếu tải ZIP thiếu .git, phép kiểm này sẽ dừng. Dùng bài tập một nhiệt độ kèm theo thay vì tự khai một mã phiên bản.\par
+\Needspace{17\baselineskip}\src{47}{58}{matlab/main}
+Truyền vật liệu đã xác minh vào phép quét. Bắt lỗi phần đồ họa riêng để giữ kết quả tính. Kiểm tra plotStatus trước khi tìm ảnh PNG.\par
+\Needspace{9\baselineskip}\src{59}{62}{matlab/main}
+Tổng số phép thử và thời gian là tổng trên các lần chạy, có thể khác thời gian từ lúc khởi động đến khi thoát.\par
+\Needspace{18\baselineskip}\section{Kiểm soát dữ liệu đầu vào}\file{matlab/load\_material\_data.m}\par
+\Needspace{14\baselineskip}\src{1}{9}{matlab/load_material_data}
+Chỉ tên bộ Nieves được phép đi tiếp. fullfile ghép đường dẫn theo hệ điều hành. JSON giữ hằng số và trỏ đến CSV, còn bảng đăng ký quyết định quyền dùng số liệu.\par
+\Needspace{15\baselineskip}\src{10}{19}{matlab/load_material_data}
+selected là mặt nạ logic theo hàng. nnz yêu cầu đúng một dòng. enabled phải trùng mặt nạ đó. Kiểm tiếp DOI và thành phần để ngăn ghép thông tin của hai mẫu khác nhau.\par
+\Needspace{11\baselineskip}\src{20}{25}{matlab/load_material_data}
+Đọc điều kiện vật lý trước khi đọc J. Cặp có hướng đi kèm hệ số 0,5. Nếu thêm trường ngoài chỉ trong cấu hình thì mã tính năng lượng cũ không còn hợp lệ.\par
+\Needspace{14\baselineskip}\src{26}{34}{matlab/load_material_data}
+Kiểm thứ tự lớp từ 1 đến 5 và nguồn trực tiếp loại A. Điều kiện đồng nhất đơn vị meV chặn nhầm J hoặc eV trên cả năm hàng.\par
+\Needspace{15\baselineskip}\src{35}{44}{matlab/load_material_data}
+str2double biến chuỗi thành số. Giá trị thiếu thường cho NaN nên phải kiểm hữu hạn. So lại cột gốc và chọn rõ dị hướng theo mục III của Nieves thay vì trộn với Bảng I.\par
+\Needspace{15\baselineskip}\src{45}{54}{matlab/load_material_data}
+Ghép ba cạnh theo thứ tự xyz. Đổi từng cạnh sang mét trước khi nhân để thu mét khối trên một ô. Nhân 2,296 với magneton Bohr cho mômen hiệu dụng tính bằng ampe mét vuông.\par
+\Needspace{16\baselineskip}\src{55}{65}{matlab/load_material_data}
+Chia năng lượng dị hướng theo joule cho lượng joule trong một meV. J, số phối trí và khoảng cách đều có năm hàng, vectơ đại diện có thêm ba cột. Ngưỡng cuối bảo vệ phép đổi đơn vị.\par
+\Needspace{13\baselineskip}\src{66}{73}{matlab/load_material_data}
+Hàm cục bộ tách dòng bằng biểu thức chính quy nhận cả xuống dòng Windows. Dòng đầu là tên trường nên bảng cell ít hơn một hàng.\par
+\Needspace{12\baselineskip}\src{74}{80}{matlab/load_material_data}
+Kiểm đúng số cột mỗi dòng trước khi ghép thành struct theo tiêu đề. Bộ đọc chỉ dành cho CSV đơn giản, không tự xử lý dấu phẩy trong trường có ngoặc kép.\par
+\Needspace{18\baselineskip}\section{Tọa độ và kênh so le}\file{matlab/build\_lattice.m}\par
+\Needspace{14\baselineskip}\src{1}{9}{matlab/build_lattice}
+Chấp nhận ba kích thước nguyên từ 3 trở lên để hai hướng đối nhau không bị trùng. ndgrid tạo ba khối. Duỗi từng khối thành cột, x chạy nhanh nhất.\par
+\Needspace{10\baselineskip}\src{10}{14}{matlab/build_lattice}
+prod cho số ô N. bsxfun nhân từng hàng với ba cạnh ô để thu vị trí theo angstrom. Thể tích hệ gấp N lần thể tích dùng đổi mômen thành từ độ.\par
+\Needspace{10\baselineskip}\src{15}{19}{matlab/build_lattice}
+Kiểm tính chẵn của z cho A, x và y cho C, cả ba cho G. Lũy thừa của âm một tạo dấu xen kẽ. Cột bị vô hiệu đặt 0 khi cộng và được đánh NaN khi ghi mẫu.\par
+\Needspace{18\baselineskip}\section{Hình học liên kết}\file{matlab/build\_neighbors.m}\par
+\Needspace{16\baselineskip}\src{1}{11}{matlab/build_neighbors}
+Đầu ra gồm ma trận chỉ số N nhân K, cột trọng số K phần tử, K bộ ba độ dịch và cột nhãn lớp. K phụ thuộc ngưỡng lớp cộng dồn.\par
+\Needspace{15\baselineskip}\src{12}{21}{matlab/build_neighbors}
+Bốn hướng trong mặt là lớp 1, hai hướng dọc là lớp 2. Đường chéo mặt đáy thuộc lớp 3, chéo chứa z thuộc lớp 4, chéo khối thuộc lớp 5. Giữ đúng thứ tự để nhãn không trượt hàng.\par
+\Needspace{11\baselineskip}\src{22}{27}{matlab/build_neighbors}
+accumarray đếm hướng. Sau khi đổi độ dịch theo cạnh ô, cộng bình phương theo hàng rồi lấy căn. Sai số khoảng cách phải nhỏ hơn 10 mũ âm 8 angstrom. So theo hàng để nhận đúng vectơ đại diện.\par
+\Needspace{12\baselineskip}\src{28}{34}{matlab/build_neighbors}
+Dùng chung mặt nạ cắt cho độ dịch và nhãn. Mỗi hướng nhận một J từ lớp của nó. Tìm hàng đối dấu và kiểm nhãn trước khi cấp phát ma trận chỉ số.\par
+\Needspace{9\baselineskip}\src{35}{38}{matlab/build_neighbors}
+Mỗi vòng xử lý toàn bộ N nút cho một hướng. mod đưa tọa độ âm trở về ô tuần hoàn. Cộng 1 cho từng trục trước khi gọi sub2ind.\par
+\Needspace{12\baselineskip}\src{39}{45}{matlab/build_neighbors}
+Cấm tự nối và láng giềng trùng bằng cách sắp xếp rồi lấy hiệu theo hàng. Với từng hướng đi ra, đi ngược phải trả đúng dãy từ 1 đến N. Đây là điều kiện dùng công thức năng lượng cục bộ.\par
+\Needspace{18\baselineskip}\section{Đề xuất đẳng hướng}\file{matlab/random\_unit\_vector.m}\par
+\Needspace{13\baselineskip}\src{1}{8}{matlab/random_unit_vector}
+Hai biến ngẫu nhiên độc lập cho cos góc cực và góc phương vị. Bán kính hình chiếu bảo toàn chuẩn. Thử nhiều lần phải có trung bình z gần 0 và trung bình bình phương gần một phần ba.\par
+\Needspace{18\baselineskip}\section{Chọn cấu hình khởi đầu}\file{matlab/initialize\_spins.m}\par
+\Needspace{16\baselineskip}\src{1}{11}{matlab/initialize_spins}
+Chuyển tên chế độ về chữ thường. Chế độ ngẫu nhiên điền độc lập N hàng rồi trả ngay. Đặt hạt giống trước lời gọi để tái hiện thứ tự sinh.\par
+\Needspace{10\baselineskip}\src{12}{16}{matlab/initialize_spins}
+Với trạng thái thẳng hàng, kiểm trục có ba số thực hữu hạn và độ dài đơn vị. repmat nhân bản hàng trục cho toàn bộ mạng FM.\par
+\Needspace{12\baselineskip}\src{17}{23}{matlab/initialize_spins}
+Tìm kênh so le hợp lệ. Tích ngoài giữa cột dấu và hàng trục sinh mảng N nhân 3. Nếu số mặt theo z lẻ thì A không khép chu kỳ và phải dừng.\par
+\Needspace{18\baselineskip}\section{Năng lượng toàn hệ}\file{matlab/total\_energy.m}\par
+\Needspace{15\baselineskip}\src{1}{10}{matlab/total_energy}
+Với từng hướng, lấy ma trận spin đối tác, nhân từng phần tử, cộng ba thành phần rồi cộng N hàng. Trừ nửa tổng liên kết và toàn bộ dị hướng. FM dọc z cho khoảng âm 111,926412 meV mỗi spin. Đầu ra H còn phải chia N để so mốc này.\par
+\Needspace{18\baselineskip}\section{Biến thiên do một nút}\file{matlab/delta\_energy.m}\par
+\Needspace{13\baselineskip}\src{1}{8}{matlab/delta_energy}
+Tích của hàng K trọng số và khối K nhân 3 cho trường cục bộ theo meV. Hai chiều của liên kết cùng biến thiên nên không còn hệ số một nửa. Kiểm bằng hiệu hai lần gọi total\_energy trước và sau thay hàng i, không chia N.\par
+\Needspace{18\baselineskip}\section{Một lượt cập nhật}\file{matlab/metropolis\_sweep.m}\par
+\Needspace{16\baselineskip}\src{1}{11}{matlab/metropolis_sweep}
+Nhiệt độ phải dương vì chuẩn hóa theo kBT. Chép mảng spin vào biến cục bộ, đặt số lần nhận trong lượt về 0. Cờ batch chọn cách sinh đề xuất.\par
+\Needspace{14\baselineskip}\src{12}{20}{matlab/metropolis_sweep}
+Khi có đối số thứ bảy, đọc N hàng với năm cột gồm chỉ số bắt đầu từ 1, ba tọa độ spin mới và số ngẫu nhiên xét nhận. Dành hai cột đầu ra cho chênh lệch năng lượng và quyết định.\par
+\Needspace{12\baselineskip}\src{21}{27}{matlab/metropolis_sweep}
+Nhánh batch tự lấy trước N vị trí có hoàn lại và N hướng. Bình phương, nhân đều theo phần tử. Chuỗi số rút khác thứ tự so với nhánh tham chiếu dù có cùng seed.\par
+\Needspace{14\baselineskip}\src{28}{36}{matlab/metropolis_sweep}
+Mỗi lần chọn một hàng trong danh sách chuẩn bị sẵn hoặc lấy mẫu mới. Tính chênh lệch trên trạng thái mới nhất. Không tính đồng loạt N chênh lệch từ cấu hình đầu lượt.\par
+\Needspace{11\baselineskip}\src{37}{42}{matlab/metropolis_sweep}
+Nếu năng lượng không tăng thì nhận ngay. Trường hợp còn lại so logarit số thử với âm chênh lệch chia năng lượng nhiệt. Replay cho phép định vị lần đầu hai mã bất đồng.\par
+\Needspace{14\baselineskip}\src{43}{51}{matlab/metropolis_sweep}
+Chỉ khi nhận mới tính độ dịch trước khi ghi đè. Cộng dồn H, tổng vectơ và tích ngoài 3 nhân 3 cho ba tổng so le. Nếu ghi đè trước khi trừ, tổng spin sẽ sai.\par
+\Needspace{9\baselineskip}\src{52}{55}{matlab/metropolis_sweep}
+Chuyển kết quả cục bộ về state và tăng bộ đếm thử đúng N. Một nút có thể được chọn nhiều lần hay không được chọn trong lượt này.\par
+\Needspace{18\baselineskip}\section{Lưu trạng thái}\file{matlab/save\_checkpoint.m}\par
+\Needspace{13\baselineskip}\src{1}{8}{matlab/save_checkpoint}
+Tạo tệp MAT tạm cạnh đích. Nếu thiếu thư mục trong tên tệp thì dùng thư mục hiện tại. Lưu ở cùng nơi giúp tránh chuyển dữ liệu giữa hai hệ thống tệp.\par
+\Needspace{11\baselineskip}\src{9}{14}{matlab/save_checkpoint}
+Ghi phiên bản v7, đọc danh mục biến bằng whos, chỉ cho phép một biến snapshot rồi mới thay đích. Kiểm tên biến chưa đủ để chứng minh số liệu đúng.\par
+\Needspace{12\baselineskip}\src{15}{21}{matlab/save_checkpoint}
+Khi lỗi, chỉ dọn tệp tạm nếu còn, rồi ném lại ngoại lệ để người gọi biết chưa lưu thành công.\par
+\Needspace{18\baselineskip}\section{Điều khiển một chuỗi}\file{matlab/run\_temperature.m}\par
+\Needspace{13\baselineskip}\src{1}{8}{matlab/run_temperature}
+Bắt đầu đo thời gian. state tùy chọn cho phép truyền cấu hình đầu. Phân biệt với khôi phục checkpoint có cả lịch sử và trạng thái sinh số.\par
+\Needspace{15\baselineskip}\src{9}{18}{matlab/run_temperature}
+Tách số sweep bỏ qua, số sweep sau cân bằng và bước ghi. Cấm stride lớn hơn phần đo. Hạt giống phải nằm trong miền 32 bit không dấu. Muốn lưu hoặc tiếp tục phải có đường dẫn.\par
+\Needspace{12\baselineskip}\src{19}{25}{matlab/run_temperature}
+Nếu chưa chọn nhân tính, ưu tiên phương thức tham chiếu trừ khi trạng thái có sẵn yêu cầu batch. Hai kiểu có cùng quy tắc nhận nhưng thứ tự dùng số ngẫu nhiên khác.\par
+\Needspace{13\baselineskip}\src{26}{33}{matlab/run_temperature}
+Tổng số lượt bằng hai giai đoạn cộng lại. stopAfterSweep dùng kiểm tra gián đoạn. Khi dừng giữa chừng phải có nơi ghi để chạy tiếp.\par
+\Needspace{15\baselineskip}\src{34}{43}{matlab/run_temperature}
+Tạo chữ ký bằng cách bỏ các điều khiển lưu tạm và bổ sung vật liệu, kích thước, trọng số và phiên bản phần mềm. Thay đổi T làm chữ ký khác, tiếp tục chuỗi sẽ bị từ chối.\par
+\Needspace{9\baselineskip}\src{44}{47}{matlab/run_temperature}
+Với R bằng phần nguyên của số lượt đo chia stride, đặt trước R số năng lượng, R hàng vectơ và khối R nhân 3 nhân 3 cho thành phần và kênh AFM.\par
+\Needspace{13\baselineskip}\src{48}{55}{matlab/run_temperature}
+Nạp đúng biến snapshot. Kiểm schema, chữ ký và nhân tính. Không trộn một trạng thái đầu khác với checkpoint. isequaln coi NaN cùng vị trí là tương đương.\par
+\Needspace{14\baselineskip}\src{56}{64}{matlab/run_temperature}
+Khớp số phép thử với số lượt đã xong nhân N và khớp chỉ số lượt đo theo lịch. Bắt lỗi ghi trùng mẫu ở chỗ nối hai lần chạy.\par
+\Needspace{14\baselineskip}\src{65}{73}{matlab/run_temperature}
+Kiểm lại spin trước khi khôi phục bộ sinh. Nếu chạy mới, chọn Twister rồi mới khởi tạo spin. Hạt giống lúc đầu không thay thế trạng thái RNG giữa chuỗi.\par
+\Needspace{15\baselineskip}\src{74}{83}{matlab/run_temperature}
+Kiểm kích thước và chuẩn từng hàng. Tính H trực tiếp, S bằng tổng theo cột, ba tổng so le bằng phép nhân ma trận. Bộ đếm mới phải bằng 0.\par
+\Needspace{11\baselineskip}\src{84}{89}{matlab/run_temperature}
+Tiếp tục từ lượt kế tiếp. Định kỳ và ở lượt cuối đối chiếu trực tiếp. Chỉ bắt đầu đo sau cân bằng và khi hiệu số lượt chia hết cho stride.\par
+\Needspace{12\baselineskip}\src{90}{96}{matlab/run_temperature}
+Ghi năng lượng mỗi spin, vectơ trung bình và ba kênh so le đã chuyển trục. Đặt NaN ở kênh không tương thích biên để phân biệt với trật tự thật sự nhỏ.\par
+\Needspace{13\baselineskip}\src{97}{104}{matlab/run_temperature}
+Tách nhịp lưu khỏi nhịp đo. Chụp cả RNG, số mẫu đã ghi và thời gian tích lũy. Khi chỉ định đường dẫn vẫn lưu tại lượt cuối dù không trùng nhịp.\par
+\Needspace{11\baselineskip}\src{105}{110}{matlab/run_temperature}
+Ca biên dừng ở 0 lưu trạng thái ban đầu khi chạy mới. Nếu không có mẫu, không được diễn giải giá trị trung bình hoặc tỷ lệ nhận.\par
+\Needspace{15\baselineskip}\src{111}{120}{matlab/run_temperature}
+Cắt phần đệm chưa ghi ở cả ba loại mảng. Cờ completed phân biệt chạy đủ và chạy dở. Tỷ lệ nhận dùng toàn bộ lượt, còn thống kê vật lý dùng riêng trace.\par
+\Needspace{18\baselineskip}\src{121}{133}{matlab/run_temperature}
+Hàm kiểm tính lại độc lập rồi so với tổng cập nhật. Ngưỡng H là 10 mũ âm 9 meV nhân N. Ngưỡng tổng spin là 10 mũ âm 10 nhân N. Phép kiểm phát hiện sai số tích lũy mà không ghi đè để che lỗi.\par
+\Needspace{18\baselineskip}\section{Từ chuỗi đến đại lượng quan sát}\file{matlab/calculate\_observables.m}\par
+\Needspace{17\baselineskip}\src{1}{12}{matlab/calculate_observables}
+Tùy chọn thống kê để trống vẫn cho trung bình. Kiểm cột e và thứ tự các trục m, mAFM. N là số spin, R là số mẫu, không tráo hai hệ số này.\par
+\Needspace{16\baselineskip}\src{13}{23}{matlab/calculate_observables}
+Lấy giá trị trung tâm trên toàn bộ chuỗi. Khai đơn vị và khởi tạo sai số bằng NaN. Khi có dưới hai mẫu, thông báo thiếu dữ liệu cho dao động.\par
+\Needspace{15\baselineskip}\src{24}{33}{matlab/calculate_observables}
+Kiểm độ dài khối tối thiểu hai mẫu. Lấy số khối đầy đủ, cần ít nhất ba khối. Hai trường đầu là cấu hình nên chỉ tính lặp cho các trường sau.\par
+\Needspace{13\baselineskip}\src{34}{41}{matlab/calculate_observables}
+Cấp bộ nhớ theo số khối và số kênh. Mỗi mặt nạ giữ tất cả trừ khối thứ j trong phần chia hết. Mọi đại lượng được tính lại cùng mặt nạ để bảo toàn tương quan chéo.\par
+\Needspace{15\baselineskip}\src{42}{51}{matlab/calculate_observables}
+Lưu từng ước lượng bỏ khối. Lấy căn tổng bình phương khoảng cách đến trung bình các bản sao, nhân hệ số jackknife bên trong căn. Không dùng công thức sai số trung bình của các bản sao vì chúng dùng chung dữ liệu.\par
+\Needspace{12\baselineskip}\src{52}{58}{matlab/calculate_observables}
+Đọc diagnostic để biết có sai số hay chưa. Cần thử nhiều bề dài khối so với thời gian tự tương quan. Ba khối chỉ là ngưỡng thuật toán.\par
+\Needspace{17\baselineskip}\src{59}{70}{matlab/calculate_observables}
+Tách z từ cột thứ ba. mean theo chiều 1 lấy trung bình thời gian. Với chuẩn, cộng bình phương theo chiều 2 và lấy căn trước khi lấy trung bình. Đổi thứ tự sẽ thấy triệt tiêu khi đảo dấu.\par
+\Needspace{14\baselineskip}\src{71}{79}{matlab/calculate_observables}
+Chia mômen trên ô cho thể tích ô để có thang A/m, nhân thống kê không thứ nguyên rồi nhân độ từ thẩm chân không để ra tesla. Đây là phân cực trong mô hình trường 0.\par
+\Needspace{10\baselineskip}\src{80}{84}{matlab/calculate_observables}
+Thu gọn chiều thời gian, chuyển vị để mỗi hàng là một kênh. Lấy thành phần thứ ba của mỗi kênh để đánh giá trật tự theo trục dễ.\par
+\Needspace{15\baselineskip}\src{85}{94}{matlab/calculate_observables}
+Đặt các ước lượng dao động bằng NaN trước. Một mẫu có phương sai số học 0 nhưng không đủ để đo dao động, do đó trả về sớm.\par
+\Needspace{11\baselineskip}\src{95}{100}{matlab/calculate_observables}
+var với cờ 1 chia cho R. Nhân phương sai năng lượng mỗi spin với N rồi chia kB và bình phương T. chiAbs dùng trị tuyệt đối của hình chiếu z. Đỉnh M09 lại dùng phương sai chuẩn ba chiều, phải tính từ trace.\par
+\Needspace{13\baselineskip}\src{101}{108}{matlab/calculate_observables}
+Ghép hình chiếu FM và ba kênh AFM. Chỉ chia mômen bậc bốn cho ba lần bình phương mômen bậc hai khi mẫu số dương. Cấu hình z cố định khác 0 cho Binder bằng hai phần ba.\par
+\Needspace{18\baselineskip}\section{Tổ chức lưới tính}\file{matlab/run\_temperature\_scan.m}\par
+\Needspace{18\baselineskip}\src{1}{13}{matlab/run_temperature_scan}
+Kiểm trục T, ma trận kích thước có ba cột, số lớp, lần lặp, seed đầu và kiểu tính. Nhiều hàng kích thước cho nhiều hệ khác nhau.\par
+\Needspace{13\baselineskip}\src{14}{21}{matlab/run_temperature_scan}
+Cấm trùng theo từng trục. Số lần chạy là tích số lựa chọn. Tính trước seed cuối để tránh vượt giới hạn trong khi đang chạy.\par
+\Needspace{17\baselineskip}\src{22}{33}{matlab/run_temperature_scan}
+So chữ ký qua cùng phép mã hóa JSON khi tiếp tục. Khi chạy mới yêu cầu nơi ghi chưa tồn tại, tạo thư mục và ghi cấu hình trước lần tính đầu.\par
+\Needspace{14\baselineskip}\src{34}{42}{matlab/run_temperature_scan}
+Đặt vòng kích thước ngoài cùng để dùng lại mạng. Mỗi cutoff chỉ tạo lại láng giềng một lần. Thứ tự T rồi lần lặp quyết định cách đánh số.\par
+\Needspace{15\baselineskip}\src{43}{52}{matlab/run_temperature_scan}
+Chia tên thành MAT tạm, MAT hoàn chỉnh và CSV trace. Seed bằng baseSeed cộng chỉ số trừ một. Chạy mới ở mỗi T với cấu hình đầu chỉ định, không truyền spin cuối nhiệt độ trước.\par
+\Needspace{18\baselineskip}\src{53}{65}{matlab/run_temperature_scan}
+Khi đã có cả MAT và CSV, so chữ ký và cờ hoàn thành trong MAT trước khi dùng lại. Việc kiểm tra sự tồn tại CSV không thay thế đối chiếu hàm băm của nội dung.\par
+\Needspace{15\baselineskip}\src{66}{75}{matlab/run_temperature_scan}
+Nếu chưa đủ tệp, gọi bộ giải, trải ba vectơ so le thành chín cột rồi lưu CSV và MAT. Xóa checkpoint của lần chạy đó sau bước lưu kết quả.\par
+\Needspace{14\baselineskip}\src{76}{84}{matlab/run_temperature_scan}
+Phần tử scan lưu thống kê và tên tệp thay vì giữ tất cả spin của mọi nhiệt độ. Phân biệt seconds của một lần với tổng thời gian.\par
+\Needspace{14\baselineskip}\src{85}{93}{matlab/run_temperature_scan}
+Cấp ma trận có 27 cột. Ghép nhiệt độ, hình dạng và provenance trước các đại lượng và bộ đếm. Tại đây obs.mMagnitude vào cột 11, e vào cột 13.\par
+\Needspace{15\baselineskip}\src{94}{103}{matlab/run_temperature_scan}
+Đối chiếu tiêu đề với thứ tự ghép. CSV thuận tiện vẽ nhanh. JSON giữ thêm DOI, phiên bản và cấu hình. Muốn tính lại phương sai theo khối phải đọc chuỗi riêng.\par
+\Needspace{18\baselineskip}\src{104}{116}{matlab/run_temperature_scan}
+Dùng onCleanup đóng tệp cả khi lỗi. Định dạng 17 chữ số có nghĩa giúp đọc lại số double. Chuyển vị vì fprintf duyệt theo cột trong khi CSV cần từng hàng.\par
+\Needspace{14\baselineskip}\src{117}{125}{matlab/run_temperature_scan}
+Ghi JSON theo UTF-8. Kiểm cả số ký tự đã ghi và lỗi luồng. Khi gặp tệp hỏng cần kiểm dung lượng đĩa và nơi ghi trước khi dùng lại.\par
+\Needspace{18\baselineskip}\section{Đỉnh và giao điểm hữu hạn}\file{matlab/find\_critical\_temperature.m}\par
+\Needspace{21\baselineskip}\src{1}{16}{matlab/find_critical_temperature}
+Chuẩn hóa tên phương pháp. Mặc định tìm đỉnh chiAbs hoặc giao Binder. Chỉ định rõ field hoặc truyền values cho đại lượng khác. Tên hàm không bảo đảm có nhiệt độ chuyển pha khối.\par
+\Needspace{16\baselineskip}\src{17}{27}{matlab/find_critical_temperature}
+Ngưỡng bước mặc định 25 K. Tạo bản ghi thất bại an toàn với giá trị chưa biết. Khoảng tin cậy không tự sinh từ nội suy.\par
+\Needspace{16\baselineskip}\src{28}{38}{matlab/find_critical_temperature}
+Cần tối thiểu ba nút. Nếu cực đại bằng nhau ở nhiều nút thì trả trạng thái mơ hồ, không chọn tùy ý một đỉnh.\par
+\Needspace{16\baselineskip}\src{39}{49}{matlab/find_critical_temperature}
+Loại cực đại ở biên. Tịnh tiến ba nhiệt độ quanh nút giữa trước khi khớp parabol. Lưu hai nút kề và kiểm bước lớn nhất cục bộ.\par
+\Needspace{13\baselineskip}\src{50}{57}{matlab/find_critical_temperature}
+Chỉ dùng đỉnh parabol lõm nằm bên trong khoảng. Nếu không, trở về nút lưới và bật cờ thiếu độ phân giải. Đây là công cụ nội suy riêng, không thay thế cực đại rời rạc M09.\par
+\Needspace{16\baselineskip}\src{58}{68}{matlab/find_critical_temperature}
+Với giao điểm phải truyền đường thứ hai đã qua cùng phép kiểm. Dừng nếu thiếu dữ liệu hoặc dưới ba điểm.\par
+\Needspace{13\baselineskip}\src{69}{76}{matlab/find_critical_temperature}
+Lấy phần giao hai miền nhiệt và hợp các nút trong phần đó. Không kéo dài đường ra ngoài miền đã đo.\par
+\Needspace{15\baselineskip}\src{77}{86}{matlab/find_critical_temperature}
+Hiệu hai nội suy tuyến tính bằng 0 hoặc đổi dấu là ứng viên. Nếu có nhiều ứng viên phải báo mơ hồ. Không có thì trả trạng thái không giao.\par
+\Needspace{17\baselineskip}\src{87}{98}{matlab/find_critical_temperature}
+Với đúng một nút trùng, loại điểm biên và ca chỉ tiếp xúc bằng cách so dấu hai bên rồi lưu khoảng kẹp.\par
+\Needspace{12\baselineskip}\src{99}{105}{matlab/find_critical_temperature}
+Với hai dấu trái nhau lấy phần đoạn bằng âm hiệu đầu chia biến thiên hiệu. Nhân phần này với độ rộng theo K để nội suy vị trí.\par
+\Needspace{16\baselineskip}\src{106}{116}{matlab/find_critical_temperature}
+Đánh giá độ phân giải bằng bước thực của cả hai đường quanh giao điểm. Lưới hợp có thể trông dày dù một đường vẫn rất thưa.\par
+\Needspace{15\baselineskip}\src{117}{126}{matlab/find_critical_temperature}
+Bộ đọc chấp nhận cặp T và values hoặc dãy struct. Trong trường hợp sau, chỉ một kích thước, một cutoff và một lần lặp được chọn.\par
+\Needspace{14\baselineskip}\src{127}{135}{matlab/find_critical_temperature}
+Gom trường quan sát thành ma trận. Chọn một cột nếu có nhiều kênh, ví dụ A trong bộ A, C, G. Cuối cùng mỗi T phải ứng với đúng một số.\par
+\Needspace{12\baselineskip}\src{136}{142}{matlab/find_critical_temperature}
+Loại dữ liệu không thực, không hữu hạn hoặc nhiệt độ trùng. Sắp theo T và áp đúng hoán vị cho y để không phá cặp quan sát.\par
+\Needspace{18\baselineskip}\section{Vẽ kết quả}\file{matlab/plot\_results.m}\par
+\Needspace{18\baselineskip}\src{1}{13}{matlab/plot_results}
+Phát hiện Octave thiếu thư viện đồ họa. Tạo nhóm theo kích thước, cutoff và lần lặp. Ghép tám tên biến với tiêu đề tương ứng rồi tạo cửa sổ ẩn có cơ chế tự đóng.\par
+\Needspace{16\baselineskip}\src{14}{24}{matlab/plot_results}
+Mỗi đại lượng chiếm một ô trong lưới bốn hàng hai cột. Với từng nhóm, sắp nhiệt độ và quan sát cùng thứ tự rồi đếm số chuỗi cần vẽ.\par
+\Needspace{15\baselineskip}\src{25}{34}{matlab/plot_results}
+Đặt tên đường theo cấu hình và thêm chữ A, C hoặc G nếu cần. Trích sai số của chính trường và kênh đang vẽ.\par
+\Needspace{13\baselineskip}\src{35}{42}{matlab/plot_results}
+Vẽ các điểm rồi chỉ bổ sung thanh sai số ở nơi độ bất định hữu hạn. Vắng thanh không có nghĩa sai số bằng 0.\par
+\Needspace{16\baselineskip}\src{43}{53}{matlab/plot_results}
+Kẻ đường thẳng tại ước lượng hữu hạn nếu được truyền. Kiểm sự phù hợp giữa đường đó và nhóm dữ liệu. Thêm trục K và chú giải ở hai ô.\par
+\Needspace{12\baselineskip}\src{54}{60}{matlab/plot_results}
+Tắt diễn giải cú pháp đặc biệt cho nhãn, ghép tên PNG vào thư mục đã chọn và xuất ở 135 dpi. Demo tắt nhánh này để dùng được trên máy thiếu đồ họa.\par
+\Needspace{18\baselineskip}\section{Đọc cực đại và ngoại suy}\file{simulations/M06\_phase\_transition/indicators.m}\par
+\Needspace{16\baselineskip}\src{1}{11}{simulations/M06_phase_transition/indicators}
+Kiểm dãy T tăng nghiêm ngặt. Lấy đúng nhiệt độ tại cực đại duy nhất có đủ hai sườn. Không khớp parabol ở đây. Đỉnh ở biên để NaN.\par
+\Needspace{14\baselineskip}\src{12}{20}{simulations/M06_phase_transition/indicators}
+U dùng hình chiếu z còn Q dùng chuẩn. Mômen bậc hai bằng 0 không hợp lệ. Khi đủ bốn kích thước khác nhau và số mũ dương, toán tử chia trái giải bình phương tối thiểu cho hệ số chặn và độ dốc. Thử bỏ L8 ở M09 là phân tích riêng.\par
+\Needspace{18\baselineskip}\section{Cạnh tranh giữa các mặt}\file{simulations/M07\_exchange/exchange7.m}\par
+\Needspace{15\baselineskip}\src{1}{10}{simulations/M07_exchange/exchange7}
+Lớp 2, 4 và 5 đổi dấu tích spin khi chuyển từ FM sang A. Khoảng cách năng lượng lấy A trừ FM. Cho hai hệ số bằng 1 thu 24,004 meV/spin. Giải khoảng cách bằng 0 cho beta0. Chỉ so hai ứng viên.\par
+\Needspace{10\baselineskip}\src{11}{15}{simulations/M07_exchange/exchange7}
+Thứ tự ba đỉnh là giảm, chuẩn, tăng hệ số. Chỉ chia khi cả ba hữu hạn và dương. Với lớp 4, tăng hệ số làm J âm hơn.\par
+\Needspace{18\baselineskip}\section{Phân rã năng lượng và không gian đảo}\file{simulations/M09\_scientific\_contribution/shell9.m}\par
+\Needspace{18\baselineskip}\src{1}{13}{simulations/M09_scientific_contribution/shell9}
+Kiểm chuẩn spin và điều kiện tương thích giữa q và chu kỳ ô. Mỗi tích thành phần q với chiều dài tương ứng phải là bội của hai pi. So đủ năm số phối trí.\par
+\Needspace{11\baselineskip}\src{14}{19}{simulations/M09_scientific_contribution/shell9}
+Cộng tích vô hướng vào ô mang nhãn lớp, chia N nhân số phối trí. Tương quan bị chặn trong đoạn âm một đến một vì mỗi spin đơn vị.\par
+\Needspace{10\baselineskip}\src{20}{24}{simulations/M09_scientific_contribution/shell9}
+Nhân tương quan với âm một nửa tổng trọng số lớp rồi cộng dị hướng. Ví dụ C4 bằng 0,15988 cho e4 gần dương 4,768 meV/spin. So với năng lượng trực tiếp trên cùng cấu hình, sai dưới 10 mũ âm 8 meV/spin.\par
+\Needspace{8\baselineskip}\src{25}{27}{simulations/M09_scientific_contribution/shell9}
+Ma trận pha phức có số hàng bằng số vectơ sóng và N cột. Nhân với mảng spin rồi cộng bình phương môđun và chia N cho S. Ở q bằng 0 với FM hoàn hảo thu N. Jq dùng cosin của độ dịch và trọng số, tại gốc thu 223,356 meV.\par
