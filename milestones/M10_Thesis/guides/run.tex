@@ -1,0 +1,87 @@
+\input{style}
+\def\shortname{THỰC HÀNH MONTE CARLO}
+\start{Chạy thử một mạng 216 spin}{GNU Octave 9.4.0 đã thử \quad / \quad MATLAB Online chưa thử}
+\section{Dùng bản Git để chạy đủ ba nhiệt độ}
+Mục tiêu của buổi thực hành là lần theo đường đi từ dữ liệu đến bảng và kiểm được một hàng kết quả. Bài tập dùng bộ Nieves 2017, năm lớp, trường ngoài bằng 0. Các chuỗi ngắn chỉ dùng học cách chạy. Đỉnh nghiên cứu phải đọc từ bảng M09.
+\subsection{Tải về máy}
+Cài Git và GNU Octave. Từ cửa sổ lệnh hệ điều hành, chạy các dòng sau. Trong địa chỉ kho nếu dòng bị ngắt khi in, hãy chép liền.
+\begin{Verbatim}
+git clone --branch milestone-10-graduation-thesis https://github.com/binhgiangday/MophongMCchoMn-Al-C.git
+cd MophongMCchoMn-Al-C
+git rev-parse HEAD
+git status --porcelain -- matlab data
+octave-cli -qf
+\end{Verbatim}
+Lệnh kiểm tra trạng thái phải không in tên tệp. Trong Octave, xác nhận đúng gốc có hai thư mục dữ liệu và mã, rồi gọi hàm thật.
+\begin{Verbatim}
+pwd
+assert(isfolder('matlab') && isfolder('data'))
+addpath('matlab')
+which main
+s = main('milestones/M10_Thesis/demo/config.json');
+disp(s.outputDir)
+disp([s.scan.attempted])
+\end{Verbatim}
+Nếu nhánh đã được dọn sau khi hợp nhất thì dùng main có chứa M10 và ghi lại HEAD lúc chạy. Mã khoa học của phiên demo tại 434bf53 được giữ nguyên. Cấu hình đi kèm được lưu vào nhánh M10 sau phép thử nên mã phiên bản mới sẽ khác.
+
+\subsection{Tự tính số bước trước khi bấm chạy}
+Ba seed 10031, 10032, 10033 theo thứ tự 300, 625 và 900 K. Mỗi lần bắt đầu FM dọc $+z$. Mỗi sweep thử $6^3$ lần có hoàn lại. Bỏ 100 sweep, đo 300 với stride 1. Kiểm tổng sau 50 sweep một lần, lưu tạm mỗi 100 sweep. Mỗi lần có $400\times216=86\,400$ phép thử. Tổng là 259\,200. Đồ họa tự động tắt. Không cần cài Numba.
+
+\clearpage
+\section{MATLAB Online Basic và bản tải ZIP}
+Đăng nhập MATLAB Online bằng tài khoản có quyền sử dụng. Nếu môi trường cho phép clone kho Git, chọn nhánh M10, đặt Current Folder ở gốc và thử các lệnh bên trong Octave của trang trước trong Command Window. Kiểm tra \file{system('git --version')} trước vì main cần gọi Git. Giới hạn phiên và quyền dùng công cụ tùy tài khoản.
+
+\textbf{Nếu chỉ có ZIP.} Trên trang GitHub chọn nhánh M10, chọn Code rồi Download ZIP. Giải nén và tải thư mục vào MATLAB Drive, hoặc tải ZIP vào rồi dùng lệnh unzip với tên thực tế. Chọn thư mục chứa trực tiếp matlab, data và milestones. Không dùng ZIP mã LaTeX để chạy. ZIP GitHub thiếu lịch sử Git nên main sẽ dừng tại bước ghi phiên bản. Chạy bài tập một nhiệt độ dưới đây, không khai giả HEAD.
+\begin{Verbatim}
+pwd
+addpath('milestones/M10_Thesis/demo')
+online_single
+plot(trace.sweep,mNorm,'.-')
+xlabel('Sweep'); ylabel('|m|')
+\end{Verbatim}
+\textbf{Nội dung thực của online\_single.m}
+\VerbatimInput[numbers=left,xleftmargin=14pt]{../demo/online_single.m}
+Bài tập này gọi trực tiếp bộ giải tại 625 K, không lưu MAT và không yêu cầu thư mục kết quả. Octave hoàn tất trong 8,707 giây, in 86\,400 lần thử, 0,31820 và $-39,653$ meV/spin. Đoạn vẽ trong MATLAB Online chưa kiểm tra. Nếu đổi số lượt đo hoặc stride trong cấu hình, sửa phép kiểm cuối thành \file{numel(trace.e)==floor(cfg.nMeasure/cfg.stride)} trên bản sao bài tập.
+\clearpage
+\section{Đọc lại lần chạy đầy đủ}
+Mở thư mục \file{results/M10/demo}. Tệp \file{scan-config.json} ghi tham số, \file{summary.json} giữ thông tin từng lần và DOI. Dùng \file{summary.csv} để lấy bảng số và MAT để xem trạng thái. Sau đây là lệnh có thể chạy từ gốc sau phép quét.
+\begin{Verbatim}
+d = fullfile('results','M10','demo');
+a = dlmread(fullfile(d,'summary.csv'),',',1,0);
+disp(a(:,[1 6 11 13 25 26 27]))
+x = load(fullfile(d,'run-002.mat'),'snapshot');
+tr = x.snapshot.trace;
+m = sqrt(sum(tr.m.^2,2));
+assert(abs(mean(m)-a(2,11))<1e-10)
+disp([tr.sweep(1) tr.sweep(end) mean(tr.e)])
+disp(x.snapshot.result.observables.diagnostic)
+\end{Verbatim}
+Cột 1 và 6 là T và seed. Cột 11 là trung bình độ lớn, cột 13 là năng lượng mỗi spin. Ba cột cuối được chọn là tỷ lệ nhận, số thử và số nhận. Mẫu đầu và cuối lần lượt ở sweep 101 và 400. Hãy thử đọc cột 10 và 12 để thấy trung bình có dấu và trung bình trị tuyệt đối theo z khác nhau.
+
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$T$ (K)&$\langle |m|\rangle$&$e$ (meV/spin)& Tỷ lệ nhận & Số nhận\\\midrule
+300&0,810688&$-83,931795$&0,131343&11\,348\\
+625&0,318204&$-39,653137$&0,410046&35\,428\\
+900&0,137896&$-19,992081$&0,624005&53\,914\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Kết quả đã ghi.} Xem \file{milestones/M10_Thesis/demo/observed/} để đọc CSV kể cả khi chưa chạy. Tổng thời gian ba lần theo bộ giải là 27,984 giây. Đồng hồ ngoài ghi 28,172 giây. Đây là một máy và một phiên. Giống hạt giống chưa đảm bảo các môi trường khác nhau cho cùng dãy.
+
+\textbf{Vẽ nếu có bộ đồ họa}
+\begin{Verbatim}
+subplot(2,1,1); plot(a(:,1),a(:,11),'o')
+xlabel('T (K)'); ylabel('Mean |m|')
+subplot(2,1,2); plot(tr.sweep,m)
+xlabel('Sweep'); ylabel('|m| at 625 K')
+\end{Verbatim}
+\clearpage
+\section{Thay đổi có kiểm soát}
+Sao chép JSON dưới đây sang tệp mới ở gốc kho, chẳng hạn \file{thu02.json}. Thay outputDir bằng \file{results/M10/thu02} chưa tồn tại. Gọi \file{main('thu02.json')} sau khi thêm matlab vào đường dẫn tìm kiếm.
+\VerbatimInput[fontsize=\footnotesize]{../demo/config.json}
+\textbf{Mỗi lần chỉ đổi một yếu tố.} Đổi dims thành [8,8,8] để tăng số thử mỗi sweep từ 216 lên 512. Đổi temperatures để kiểm các nhiệt độ dương khác nhau, baseSeed để thử chuỗi khác, nEquil để bỏ đoạn đầu dài hơn hoặc nMeasure để ghi nhiều sweep hơn. Giữ stride nhỏ hơn hoặc bằng nMeasure. Đổi initialization sang random nếu cần đối chứng trạng thái đầu. Lưu JSON cùng kết quả và ghi phiên bản phần mềm.
+
+\textbf{Khi gặp lỗi.} Nếu báo trùng thư mục, chọn đường dẫn mới. Chỉ đặt resume thành true khi có đúng cấu hình, phiên bản và tệp tương thích. Nếu báo sai dữ liệu, kiểm tra thư mục hiện hành và git status, không tắt assert. Nếu thiếu đồ họa, giữ plots bằng false và dùng CSV. Nếu phép chạy bị dừng trong môi trường trực tuyến, bài một nhiệt độ phải chạy lại từ đầu.
+
+\textbf{Điều cần giải thích sau thực hành.} Nhiệt độ tăng đi kèm năng lượng bớt âm và mức nhận tăng trong ba hàng trên. Dao động vẫn lớn trên mạng nhỏ. Một seed tại mỗi T không cho kiểm tra giữa các chuỗi, ba điểm cách xa không xác định đỉnh và 300 lần ghi có thể tương quan mạnh. Không dùng ba hàng này thay bảng nghiên cứu.
+\end{document}

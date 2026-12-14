@@ -1,0 +1,182 @@
+\chapter{KẾT QUẢ VÀ THẢO LUẬN}
+\section{Miền khảo sát và nguyên tắc so sánh}
+Trong hệ có tương tác cạnh tranh, từ độ nhỏ có thể do ba nguyên nhân. Các spin có thể mất tương quan do nhiệt, các mặt phẳng có thể vẫn trật tự nhưng triệt tiêu nhau, hoặc hướng mômen tổng có thể thay đổi trong thời gian đo. Để phân biệt, trước hết cần kiểm tra từng chuỗi theo đại lượng. Tiếp theo phải đối chiếu độ lớn từ độ với các mode so le. Cuối cùng, thay đổi có kiểm soát từng lớp trao đổi giúp xác định cơ chế ổn định trật tự.
+
+Các kết quả tính trong chương sử dụng dữ liệu đã lưu của M04–M09 \cite{repo}. Ký hiệu EX05 là mô hình nền với tham số trong Bảng~\ref{t:j}. Các biến thể cắt lớp hoặc thay hệ số mang mức D, tức giả thiết khảo sát độ nhạy. Cấu hình cơ sở giữ biên tuần hoàn, trường ngoài bằng không và không có lưỡng cực. Kích thước tuyến tính $L$ tính theo số ô cơ sở, không phải đường kính hạt thực nghiệm.
+
+\begin{table}[H]\bang\caption{Phạm vi dùng các cỡ mạng trong phân tích nền}
+\begin{tabularx}{.96\linewidth}{@{}rrX@{}}\toprule
+$L$&$N$&Vai trò\\\midrule
+6&216& Kiểm thử và quét thăm dò bước 25 K\\
+8&512& Cân bằng, cắt lớp, thay trao đổi, đối chiếu nhiều khởi tạo\\
+12&1.728& Đối chiếu độ nhạy và hài chu kỳ sáu ô\\
+16&4.096& Kiểm tra độ sắc của đỉnh và tỉ số mômen\\
+20&8.000& Bổ sung biên nhiệt độ cao, thử ngoại suy\\
+24&13.824& Chẩn đoán riêng ở 625 K, chưa có lưới đỉnh\\\bottomrule
+\end{tabularx}\src{M04–M09. Tập hồi quy chính chỉ gồm bốn cỡ 8, 12, 16, 20.}
+\end{table}
+
+Trong các đồ thị, M05–M09 dùng Numba cho quét chính. Dữ liệu GNU Octave là đối chứng khi ghi rõ. Trừ trường hợp chú thích khác, dấu $\pm$ chỉ một sai số chuẩn, khoảng trong ngoặc vuông chỉ hai phân vị bootstrap 2,5 và 97,5\%. Các cờ PASS và INCONCLUSIVE lần lượt biểu thị đạt và chưa đủ bằng chứng theo tiêu chí của phép thử. Dấu rỗng trên hình gốc cần được đọc cùng cờ của bảng, đặc biệt với kênh định hướng. Đường nối các điểm không bổ sung phép đo.
+
+\subsection{Chọn miền nhiệt độ và độ dài chuỗi}
+Trong quét thử M04 với bước 25 K, đỉnh $\chi_m$ của $L=8$ ở 600 K. Chạy lâu hơn ở ba điểm dịch cực đại đến 625 K. Một bước thay đổi đã tương đương độ chênh thường gặp giữa hai công trình về MnAl. Kết quả đó dẫn đến việc tập trung lưới dày hơn quanh 575–650 K và lưu riêng từng seed.
+
+\begin{table}[H]\bang\caption{Các lịch lấy mẫu dùng để đọc kết quả}
+\begin{tabular}{lrrr}\toprule
+Lịch& Cân bằng & Đo & Lượt thử nếu $L=8$\\\midrule
+S1&2.000&5.000&3.584.000\\
+S2&5.000&10.000&7.680.000\\
+S3&10.000&20.000&15.360.000\\
+S4&20.000&50.000&35.840.000\\
+S5&40.000&100.000&71.680.000\\
+S6&80.000&200.000&143.360.000\\\bottomrule
+\end{tabular}\src{M05 và M08–M09. Hai cột giữa tính bằng sweep. Cột cuối quy đổi cho một seed.}
+\end{table}
+Mỗi sweep có $L^3$ lần thử. Khi đi từ $L=8$ đến $L=20$, chi phí theo số lần thử cho cùng một lịch tăng $15{,}625$ lần. Nếu dùng ba seed S5 ở $L=20$, cần 3,36 tỷ lượt thử cho một nhiệt độ. Do đó phải xác định nút cần bổ sung dựa trên câu hỏi cụ thể, ví dụ kiểm sườn cao nhiệt, thay vì tăng đồng loạt số sweep.
+
+Trong M05, một số đánh giá S1–S3 tại vùng đỉnh là cửa sổ ngắn của chuỗi dài. Các ước lượng này tương quan với nhau nên không thể coi chúng là các lần lặp độc lập khi giảm sai số. Những nhóm S5 dùng seed mới được giữ riêng. Trong M09, 185 chuỗi Numba và ba chuỗi Octave hoàn tất tương ứng tổng cộng 14.388.608.000 lượt thử. Ba đoạn chạy bị ngắt trước đó không tính vào mẫu hoàn tất.
+
+\duong{results/M09/statistics/cost.csv}
+
+\section{Hội tụ phụ thuộc đại lượng quan sát}
+\subsection{Thời gian để quên trạng thái đầu}
+\hinh{502}{Sự thay đổi độ lớn từ độ theo số sweep}{M05, $L=8$, ba nhiệt độ 300, 625 và 900 K. Mỗi đường thể hiện diễn biến của một chuỗi.}
+Ở nhiệt độ thấp, cấu hình FM bắt đầu trong miền có trật tự, còn cấu hình ngẫu nhiên phải hình thành những vùng đồng hướng. Một cấu hình A-AFM ban đầu có thể có từ độ rất nhỏ dù các mặt riêng đã đồng hướng. Do đó độ dốc đoạn đầu chứa thông tin về cách chuẩn bị. Giữ đoạn này trong trung bình nhiệt sẽ ưu tiên trạng thái đầu.
+
+Ở 900 K, các hướng được chấp nhận dễ hơn. Từ độ toàn hệ giảm nhanh về một dải dao động nhỏ. Ở 625 K, độ lớn dao động mạnh và các đoạn cùng chiều kéo dài. Dùng mức dao động tức thời để quyết định thời điểm cân bằng sẽ thiên lệch vì một đoạn có vẻ phẳng có thể chỉ là một lần lưu lâu trong một cấu hình tập thể.
+
+\hinh{503}{Trung bình tích lũy của thành phần từ độ có dấu}{M05, cùng miền nhiệt. So sánh các đường theo cùng trục thời gian trong từng khung.}
+Ở 300 K, ngay cả lịch S5 cho ESS của $m_z$ khoảng 5–28 trên chín chuỗi, với 0–3 lần đổi dấu giữa các mẫu có $|m_z|/m>0{,}5$. Trung bình theo chuỗi trải khoảng $-0{,}644$ đến $+0{,}652$. Gộp các dấu để được trung bình gần không sẽ làm mất dấu hiệu trộn chậm. Bởi vậy các kết luận về nhiệt độ đỉnh dựa trên biên độ được kiểm riêng.
+
+\subsection{Tự tương quan và số mẫu hữu hiệu}
+\hinh{504}{Tự tương quan theo độ trễ của các kênh quan sát}{M05, các kênh được theo dõi trên cùng hệ. Độ rộng của phần tương quan dương quyết định số mẫu hữu hiệu.}
+Với cùng thời lượng, đường suy giảm chậm tạo diện tích tự tương quan lớn hơn. Lưu từng sweep cho phép kiểm toán độ trễ ngắn. Lấy thưa sau khi chạy có thể tiết kiệm lưu trữ nhưng không tự sinh thêm cấu hình độc lập. Điều này đặc biệt quan trọng khi so các mômen của từ độ được ghi từng sweep với các tương quan được ghi mỗi 25 sweep.
+
+\hinh{505}{Số mẫu độc lập tương đương theo độ dài đo}{M05, số sweep cân bằng giữ cố định trong phép đối chiếu. Mỗi kênh có thang tương quan riêng.}
+Tại 625 K, $L=8$, đầu FM, khi giữ đoạn bỏ đầu 20.000 sweep và tăng thời lượng đo từ 5.000 lên 10.000, 20.000 và 50.000, ESS nhỏ nhất của $m$ lần lượt là 37, 74, 146 và 387. Như vậy với 10.000 phép đo, kênh chậm nhất của nhóm còn chưa đạt 100. Tăng số điểm nhiệt mà giữ nguyên chuỗi quá ngắn sẽ làm đường cong trông chi tiết hơn nhưng chưa giải quyết sai số tại từng nút.
+
+\duong{results/M05/statistics/acf.csv}
+
+\subsection{Độ ổn định khi thay cách chia khối}
+\hinh{506}{Sai số chuẩn theo cách chia khối}{M05. Khi độ rộng khối chưa vượt thời gian tương quan, các trung bình khối chưa độc lập.}
+Ở cùng điểm 625 K, đổi đoạn cân bằng từ 2.000 đến 20.000 sweep với cửa sổ đo 50.000 làm $m$ thay đổi 0,00068 theo phân tích M05. Mức này nhỏ hơn một sai số chuẩn 0,00223 của ước lượng nhóm FM S4. Đây là kiểm tra độ ổn định cho đúng kênh đang xét. Nó không chứng minh góc giữa mômen tổng và trục $c$ đã quên cấu hình ban đầu.
+
+\hinh{612}{Số mẫu hữu hiệu và sai số theo kích thước}{M06. Đường tham chiếu giúp xác định các nút cần xem lại trước khi tìm đỉnh.}
+Với chuỗi dài ở 625 K, M06 cho ESS của $m$ từ 333 đến 446 tại $L=12$ và 270 đến 316 tại $L=16$. Khoảng tương ứng của $m_z$ chỉ là 90–112 và 40–62. Trong nhóm thứ nhất có chuỗi vượt 100 nhưng cả nhóm chưa đồng thời đạt. Mômen chẵn loại ảnh hưởng đổi dấu, song vẫn có thể nhạy với việc quay giữa phương dễ và mặt phẳng đáy.
+
+\subsection{Phép kiểm độc lập ở nhiệt độ gần đỉnh}
+\begin{table}[H]\bang\caption{Ba trạng thái đầu tại 625 K trên mạng $8^3$}
+\begin{tabular}{lrrr}\toprule
+Đầu & Seed & $\langle m\rangle\pm{\rm SE}$ & ESS nhỏ nhất của $m_z$\\\midrule
+FM&93000–02&$0{,}33575\pm0{,}00237$&68\\
+Ngẫu nhiên&93003–05&$0{,}33096\pm0{,}00244$&93\\
+A-AFM&93006–08&$0{,}33153\pm0{,}00206$&89\\\bottomrule
+\end{tabular}\src{M09, EX05, Numba, S4, ba seed mỗi nhóm. ESS làm tròn.}
+\end{table}
+\hinh{19}{Đối chiếu khởi tạo và chẩn đoán hội tụ}{M09. Trung bình các nhóm và số mẫu hữu hiệu nhỏ nhất cho từng đại lượng.}
+Hiệu độ lớn giữa FM và ngẫu nhiên là 0,00479. Sai số chuẩn kết hợp xấp xỉ 0,00340 nếu coi các nhóm độc lập. Hiệu chỉ khoảng 1,41 lần sai số này. Các kiểm tra năng lượng, $m$, $|m_z|$, $\chi_m$ và tỉ lệ nhận xấp xỉ 41,9\% đạt yêu cầu. Trong khi đó $m_z$ và Binder dọc trục chưa đạt.
+
+Những nhóm kiểm tra này độc lập với đường nền. Ở đúng 625 K và cùng kích thước, giá trị 0,33575 không được dùng để thay điểm 0,33292 của M05. Việc chọn giá trị gần mong muốn nhất sau khi xem kết quả sẽ làm sai phân bố lấy mẫu. Tương tự, kết quả cải thiện của S5 tại $L=8$ ở M05 không áp dụng tự động cho $L=16$ hoặc cho biến thể trao đổi.
+
+\duong{results/M09/statistics/starts.csv}
+
+\section{Biến thiên nhiệt của mô hình năm lớp}
+\subsection{Độ lớn từ độ và năng lượng}
+\hinh{01}{Độ lớn từ độ trên miền rộng và gần vùng mất trật tự}{M09 tổng hợp quét thăm dò M04 ở trái và các nút khảo sát chi tiết ở phải.}
+Khi nhiệt độ tăng, các góc tương đối giữa các spin thay đổi làm tổng vectơ giảm. Tại 575 K, trung bình $m$ của $L=8,12,16$ lần lượt xấp xỉ 0,475, 0,455 và 0,448. Ở 675 K các giá trị còn 0,213, 0,130 và 0,084. Độ chênh tương đối giữa các cỡ tăng rõ ở phía nhiệt độ cao. Trên hệ nhỏ, trung bình chuẩn của tổng một số hữu hạn vectơ vẫn dương dù hướng trung bình bằng không.
+
+\hinh{02}{Năng lượng trung bình trên mỗi spin}{Cùng nhóm dữ liệu với Hình~\ref{f:01}. Đường bên phải cho thấy các cỡ mạng có năng lượng gần nhau hơn so với độ lớn từ độ.}
+Mỗi liên kết đóng góp thông qua tích vô hướng cục bộ. Hai miền lớn có thể mang từ độ đối nhau nhưng vẫn có đa số liên kết trong mỗi miền song song. Vì vậy mức suy giảm mạnh của từ độ toàn mẫu không đòi hỏi năng lượng trao đổi tiến ngay về không. Tương quan lớp ở phần sau kiểm tra trực tiếp cách giải thích này.
+
+\subsection{Kiểm tra trật tự ở các vectơ sóng khác}
+\hinh{611}{Các kênh trật tự của mô hình nền ở khảo sát M06}{Cùng theo dõi thành phần đều và ba thành phần so le trên các mạng tuần hoàn.}
+Trên đường nhiệt của EX05, sự suy yếu của thành phần đều cần được xem cùng biên độ các thành phần A, C và G. Nếu độ lớn tổng giảm vì hai mặt kề trở nên đối nhau thì kênh A phải tăng tương ứng. Các đường của mô hình nền trong miền khảo sát không cho thấy kênh A thay thế trật tự đều như trong hệ cắt bốn lớp được xét sau. Ở vùng nhiệt độ cao, độ lớn dương nhỏ của một kênh so le trên hộp hữu hạn có thể chỉ do dao động thống kê.
+
+Bốn mode này lấy mẫu bốn vị trí đặc biệt trong không gian sóng. Chúng không bao phủ các cấu trúc có chu kỳ dài hơn hai ô. Việc bổ sung hài sáu ô và đối chiếu bằng chứng nhiễu xạ ở phần sau nhằm kiểm tra chính giới hạn đó.
+
+\subsection{Ba chỉ báo dao động khác nhau}
+\hinh{604}{Các chỉ báo dọc trục dễ}{M06, cùng đơn vị rút gọn. Các điểm chưa đạt kiểm định định hướng chỉ có ý nghĩa chẩn đoán.}
+Một chuỗi chuyển nhiều lần giữa hai cực có thể có phương sai dọc trục lớn trong khi chuỗi còn lại lưu tại một cực. Chênh lệch này tác động mạnh lên $\chi_z$. Lấy trị tuyệt đối trước làm giảm ảnh hưởng của đổi dấu, nhưng vẫn nhạy với dao động góc. Chỉ báo $\chi_m$ bên dưới loại cả hai dạng thay đổi do quay cứng toàn bộ hệ.
+
+\hinh{03}{Dao động biên độ từ độ và sườn nóng của mạng $20^3$}{M09, các điểm đạt phép kiểm biên độ. Thanh sai số là một SE.}
+Ở 625 K, $\chi_m$ tăng từ khoảng 0,07515 meV$^{-1}$ ở $L=8$ tới 0,40686 meV$^{-1}$ ở $L=20$. Bản thân $m$ tại hai cỡ lại giảm từ khoảng 0,333 xuống 0,211. Điều này phù hợp với việc dao động tập thể được nhân với $N$ trong định nghĩa $\chi_m$. Sự tăng chiều cao của một đặc trưng trên vài cỡ chưa xác định được số mũ tới hạn.
+
+\subsection{Biên nhiệt của mạng lớn nhất có lưới đỉnh}
+\begin{table}[H]\bang\caption{Các nút của $L=20$ dùng cho đỉnh dao động biên độ}
+\begin{tabular}{rllr}\toprule
+$T$ (K)& Lịch & Seed & $\chi_m\pm{\rm SE}$ (meV$^{-1}$)\\\midrule
+615&S6&81001–03&$0{,}28266\pm0{,}01591$\\
+625&S5&71009–11&$0{,}40686\pm0{,}02575$\\
+635&S5&71012–14&$0{,}39160\pm0{,}01376$\\
+645&S5&91000–02&$0{,}24065\pm0{,}00573$\\\bottomrule
+\end{tabular}\src{M09, EX05, FM, Numba. Mỗi hàng gồm ba seed, đạt kiểm tra $\chi_m$.}
+\end{table}
+Chênh lệch trung bình 625 và 635 K là khoảng 0,01526 meV$^{-1}$, trong khi sai số chuẩn kết hợp khoảng 0,02919 meV$^{-1}$. Thứ tự hai nút có thể đổi trong các lần lấy mẫu lại. Ngược lại, độ giảm từ 635 đến 645 K khoảng 0,15095 meV$^{-1}$ lớn hơn nhiều sai số ở hai đầu. Nút bổ sung trả lời rõ câu hỏi về sườn nóng nhưng không chọn dứt khoát một trong hai nhiệt độ gần đỉnh.
+
+\hinh{04}{Vị trí đỉnh hữu hạn và xác suất chọn nút}{M09 so với M08. Bổ sung 645 K biến 635 K thành một nút bên trong.}
+Trong 1.500 lượt lấy mẫu lại, 1.052 lượt chọn 625 K và 448 lượt chọn 635 K. Trước khi có nút mới, 448 lượt thứ hai chạm biên nóng. Không lượt nào chọn 645 K sau bổ sung. ESS nhỏ nhất cho các mômen liên quan ở nút mới là 213,82. Xác suất chạm biên phụ thuộc tập nút đã khảo sát.
+
+\duong{results/M09/baseline_completion/grid.csv}
+
+\subsection{Nhiệt dung và vị trí đỉnh hữu hạn}
+\hinh{605}{Nhiệt dung từ theo nhiệt độ ở bước khảo sát M06}{Dấu điểm và số cỡ thuộc lưới M06. Bảng~\ref{t:peaks} sử dụng kết quả cập nhật M09.}
+Năng lượng phản ánh cả dao động cục bộ và tập thể, trong khi $m$ nhạy với sự cộng vectơ ở quy mô cả mạng. Hai cực đại không buộc phải cùng nút. Trên các lưới hữu hạn cần xem cả khoảng lấy mẫu và các điểm liền kề trước khi giải thích sự dịch chuyển.
+
+\begin{table}[H]\bang\caption{Đỉnh theo lưới cuối của EX05, đơn vị K}\label{t:peaks}
+\begin{tabular}{rrrrl}\toprule
+$L$& $T^*_{\chi_m}$ & Khoảng 95\% & Nửa bước & Đỉnh $C_V$\\\midrule
+8 &625&620–635&2,5&590, chưa đạt\\
+12&635&615–635&2,5&615 [605, 615]\\
+16&625&620–630&2,5&620 [615, 625]\\
+20&625&625–635&5,0&615, biên thấp\\\bottomrule
+\end{tabular}\src{M09, bốn đỉnh $\chi_m$ đạt kiểm tra trong lưới. Khoảng lấy mẫu tách khỏi nửa bước.}
+\end{table}
+Ở $L=8$, cực đại $C_V$ có khoảng chọn 585–610 K nhưng nút kề chưa đủ bằng chứng. Ở $L=20$, 90,67\% lượt chọn đỉnh nhiệt dung tại 615 K, chính là biên thấp. Nút 645 K chỉ cải thiện phía nhiệt độ cao của $\chi_m$. Không thể dùng thành công đó để kết luận đã bao được cực đại nhiệt dung.
+
+\duong{results/M09/tables/03_peaks.csv}
+
+\section{Giới hạn của phép ngoại suy kích thước}
+\subsection{Hai tỉ số mômen}
+\hinh{606}{Tỉ số Binder của hình chiếu dọc trục}{M06, mômen bậc bốn nhạy với lấy mẫu hướng chậm.}
+Đối với một biến đối xứng chỉ nhận hai giá trị $\pm m_0$ với độ lớn cố định, tỉ số Binder theo quy ước chương 2 bằng $2/3$. Với phân bố Gauss trung tâm, mômen bậc bốn bằng ba lần bình phương mômen bậc hai và tỉ số bằng không. Một chuỗi lưu ở một cực cũng có thể cho giá trị gần $2/3$. Vì vậy đọc hình dạng đường cong phải đi cùng kiểm tra định hướng.
+
+\hinh{607}{Tỉ số mômen của độ lớn vectơ từ độ}{M06. Đại lượng $Q_m$ được tính với chuẩn toàn vectơ và có quy ước khác Binder.}
+Nếu độ lớn không đổi thì $Q_m=1$. Với ba thành phần Gauss độc lập cùng phương sai $\sigma^2$, ta có $\langle m^2\rangle=3\sigma^2$ và $\langle m^4\rangle=15\sigma^4$, suy ra $Q_m=5/3$. Hai giới hạn giúp đọc chiều biến thiên. Chúng không ấn định giá trị giao trong miền có tương quan.
+
+\subsection{Giao điểm giữa các cỡ liền kề}
+\begin{table}[H]\bang\caption{Kiểm tra nghiệm duy nhất của hiệu hai đường $Q_m$}
+\begin{tabular}{lrrr}\toprule
+Cặp & Nút chung đủ điều kiện & Số lượt duy nhất & Giao (K)\\\midrule
+8–12 &11&1.149&625,85\\
+12–16&8&1.042&622,27\\
+16–20&2&1.491&627,22\\\bottomrule
+\end{tabular}\src{M09, 1.500 lần lấy mẫu lại. Hai hàng đầu không vượt ngưỡng 80\%.}
+\end{table}
+Hiệu hai đường được nội suy tuyến tính giữa các nhiệt độ chung đủ điều kiện. Một nghiệm duy nhất của đường trung bình chưa bảo đảm cùng cấu trúc nghiệm khi các mômen biến thiên trong sai số. Với cặp 8–12, có 351 lần xuất hiện nhiều nghiệm. Với cặp 12–16 có 458 lần. Hai giá trị giao trung tâm vì thế chỉ có ý nghĩa mô tả.
+
+Ở cặp 16–20, khoảng lấy mẫu 619,13–631,56 K bao quanh 627,22 K. Chỉ hai nút chung đủ điều kiện có nghĩa phép nội suy có thể phát hiện một lần đổi dấu nhưng không kiểm tra được độ cong giữa các nút. Đây là kết quả sơ bộ. Với Binder dọc trục, không có cặp nào đáp ứng đủ điều kiện để xác lập giao.
+
+\phan{Tại sao không đưa thêm cỡ 24 vào phép khớp?}
+Tại 625 K, mạng $24^3$ có ba chuỗi khởi tạo FM, seed 60050–52, 5.000 sweep cân bằng và 10.000 sweep đo. Giá trị chẩn đoán $m=0{,}19747\pm0{,}00621$, $\chi_m=0{,}62834\pm0{,}09329$ meV$^{-1}$. ESS nhỏ nhất của các kênh tương ứng chỉ khoảng 12,47 và 11,85. Ngoài vấn đề thời lượng, một điểm đơn lẻ không định nghĩa được cực đại có hai phía. Gán chính 625 K làm đỉnh của cỡ này sẽ thêm ràng buộc không có trong dữ liệu.
+
+\duong{results/M06/critical_scan/decisions.csv}
+\duong{results/M09/baseline_completion/crossings.csv}
+
+\subsection{Thử bỏ kích thước nhỏ nhất}
+\hinh{05}{Giao trục của các quan hệ thử theo tập kích thước}{M09. Khoảng lấy mẫu của các mô hình cố định số mũ rộng ra khi bỏ $L=8$.}
+\begin{table}[H]\bang\caption{Độ ổn định của giao trục và phần dư, đơn vị K}
+\begin{tabular}{lrrrr}\toprule
+Giả thiết & Giao 4 cỡ & RMS & Giao bỏ 8 & RMS\\\midrule
+Hằng &627,50&4,33&628,33&4,71\\
+$\nu=0{,}63002$ &627,46&4,33&614,99&1,58\\
+$\nu=0{,}7112$ &627,30&4,33&613,36&1,63\\\bottomrule
+\end{tabular}\src{Hồi quy thăm dò M09. RMS là căn trung bình bình phương phần dư.}
+\end{table}
+Bốn giá trị trung tâm tạo một dãy tăng rồi giảm và sau đó giữ nguyên. Khi dùng đủ bốn cỡ, thêm một hệ số dốc gần như không làm giảm RMS so với mô hình hằng. Khi bỏ cỡ nhỏ nhất, ba điểm còn lại có thể được khớp bằng một độ dốc lớn hơn. Với số mũ Heisenberg, giao trục giảm 13,94 K và khoảng bootstrap thay đổi từ 617,17–637,68 K thành 610,34–652,23 K. Sai số nội suy nhỏ trên ba điểm không bảo đảm ngoại suy tốt.
+
+Từ Bảng~\ref{t:peaks}, các nút cực đại được chọn nằm ở 625 hoặc 635 K. Miền bao của các khoảng lấy mẫu theo từng cỡ là 615–635 K. Miền bao chưa bao gồm thiên lệch do cỡ mạng hoặc do chọn quy luật khớp. Chưa thể báo một giá trị nhiệt độ Curie khối hoặc một lớp phổ quát đã xác định.
+
+\duong{results/M09/baseline_completion/fits.csv}
+\input{chapters/traodoi}
+\input{chapters/doichieu}
+

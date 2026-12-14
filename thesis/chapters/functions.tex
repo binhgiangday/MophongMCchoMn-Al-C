@@ -1,0 +1,111 @@
+\subsection{Cấu hình và chỉ số}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function summary = main(configPath)
+\end{Verbatim}
+\noindent Đọc một cấu hình có thể truy nguyên. Kiểm tra thư mục gốc trước khi gọi Git, sau đó theo dõi trường trạng thái đồ thị.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function material = load_material_data(dataDir, datasetId)
+\end{Verbatim}
+\noindent Từ thư mục dữ liệu và định danh bộ vật liệu, nhận cấu trúc hằng số dùng chung. So từng hệ số với Bảng I trước khi chạy.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function lattice = build_lattice(dims, material)
+\end{Verbatim}
+\noindent Kích thước là ba số ô nguyên. Đầu ra có hai hệ tọa độ, chỉ tọa độ nguyên được dùng để lấy phần dư.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [neighbors, weights, offsets, shellId] = build_neighbors(lattice, material, maxShell)
+\end{Verbatim}
+\noindent Đầu ra thứ ba là độ dời nguyên, đầu ra thứ tư là lớp. Không sắp lại một mảng riêng lẻ vì mỗi cột phải giữ đúng trọng số.\par\end{samepage}
+\subsection{Spin và phép thử}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function spins = initialize_spins(lattice, mode, axis)
+\end{Verbatim}
+\noindent Chọn trạng thái đầu và trục đã chuẩn hóa. Khi dùng kiểu so le phải kiểm tra chiều tuần hoàn tương thích trước.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function s = random_unit_vector()
+\end{Verbatim}
+\noindent Trả một hàng ba số không thứ nguyên. Tần suất theo tọa độ cực phải đều theo cosin góc.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function H = total_energy(spins, neighbors, weights, ku)
+\end{Verbatim}
+\noindent Trả một số tổng theo meV. Chỉ chia cho số spin khi cần năng lượng riêng.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function dE = delta_energy(i, proposed, spins, neighbors, weights, ku)
+\end{Verbatim}
+\noindent Đánh giá một đề xuất tại chỉ số i mà chưa sửa ma trận spin. Dấu của hiệu phải là sau trừ trước.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [state, replay] = metropolis_sweep(state, neighbors, weights, lattice, material, T, draws)
+\end{Verbatim}
+\noindent Trạng thái mới chứa các tổng cập nhật. Đầu ra phát lại dùng để kiểm tra từng quyết định với số đã cho.\par\end{samepage}
+\subsection{Lịch chạy}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [result, state, trace] = run_temperature(cfg, lattice, neighbors, weights, material, state)
+\end{Verbatim}
+\noindent Đọc bộ cấu hình một nhiệt độ. Phân biệt cấu hình cuối, toàn chuỗi và bản tóm tắt trước khi giải phóng bộ nhớ.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function save_checkpoint(path, snapshot)
+\end{Verbatim}
+\noindent Ghi trạng thái trung gian. Ghi thất bại phải để lại dấu hiệu lỗi thay vì xem như đã lưu thành công.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function scan = run_temperature_scan(cfg, material)
+\end{Verbatim}
+\noindent Trả tập bản ghi theo từng tổ hợp tham số. Kiểm tra số dòng với tích số trường hợp và số lần lặp.\par\end{samepage}
+\subsection{Đọc kết quả}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function obs = calculate_observables(trace, N, T, material, statsCfg)
+\end{Verbatim}
+\noindent Chuyển các cột thô thành mômen và sai số khối nếu được cấu hình. Đơn vị đi kèm các trường kết quả.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function estimate = find_critical_temperature(scan, method, opts)
+\end{Verbatim}
+\noindent Trả ước lượng và cờ cảnh báo của phương pháp đã chọn. Trường nhiệt độ hữu hạn không đủ căn cứ ngoại suy.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function figures = plot_results(scan, estimates, opts)
+\end{Verbatim}
+\noindent Đọc bản ghi và lựa chọn thư mục đích. Nếu môi trường thiếu đồ họa, kiểm tra riêng trạng thái tính toán và trạng thái hình.\par\end{samepage}
+\subsection{Các phép thử M03–M05}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function profile_solver()
+\end{Verbatim}
+\noindent Đo chi phí bộ giải M03. Phép đo thời gian phụ thuộc máy và không thay thế kiểm tra kết quả.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function validate_cases(group)
+\end{Verbatim}
+\noindent Chọn nhóm kiểm thử M03. Mô hình hai spin và mạng lập phương là các hệ nhân tạo có mục đích riêng.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function time_octave()
+\end{Verbatim}
+\noindent Đo chi phí cập nhật Octave trong M04, đối chiếu với tệp thời gian theo kích thước.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function compare_reference()
+\end{Verbatim}
+\noindent Tạo đối chứng tham chiếu của M05. So theo cùng đại lượng và nhiệt độ trước khi so trung bình.\par\end{samepage}
+\subsection{Đối chứng M06 và M07}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [peak,U,Q,fit] = indicators(T,chi,z2,z4,m2,m4,L,tstar,nu)
+\end{Verbatim}
+\noindent Đọc lưới nhiệt, mômen và số mũ cố định, trả đỉnh, tỉ số Binder, tỉ số vectơ và kết quả khớp.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function reference6()
+\end{Verbatim}
+\noindent Thực thi đối chứng M06. Phải phân biệt điểm kiểm tra riêng và tập dữ liệu dùng để tìm đỉnh.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [gap, beta0, sensitivity] = exchange7(J, alpha, beta, peaks)
+\end{Verbatim}
+\noindent Đọc hệ số trao đổi, hai số nhân và các đỉnh. So dấu khe năng lượng trước khi tính độ nhạy.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function reference7(model)
+\end{Verbatim}
+\noindent Đối chứng M07 theo tên mô hình. Giá trị thay đổi trong phép thử không được ghi ngược vào dữ liệu gốc.\par\end{samepage}
+\subsection{Phân tích M09}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function [C,en,ea,e,S,Jq] = shell9(spins,lat,nb,offsets,id,mat,q)
+\end{Verbatim}
+\noindent Đo năm lớp, dị hướng và phổ trong cùng một lần đo. Dùng chuẩn hóa trên spin cho năng lượng và kiểm tra lưới sóng.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function check9()
+\end{Verbatim}
+\noindent Kiểm tra cấu hình đặc biệt và dữ liệu đối chứng. Đối chiếu từng cột trước khi xem sai lệch lớn nhất.\par\end{samepage}
+\begin{samepage}\begin{Verbatim}[fontsize=\footnotesize,breaklines=true]
+function reference9()
+\end{Verbatim}
+\noindent Chạy chuỗi tham chiếu ở mốc cuối. Tổng hợp theo seed rồi đọc cờ chất lượng của từng đại lượng.\par\end{samepage}

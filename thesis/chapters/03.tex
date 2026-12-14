@@ -1,0 +1,180 @@
+\chapter{XÂY DỰNG VÀ KIỂM CHỨNG CHƯƠNG TRÌNH}
+\section{Tổ chức một phép tính}
+Một phép tính cần xác định đồng thời bộ tham số vật liệu, hình học, nhiệt độ, trạng thái đầu và chuỗi số ngẫu nhiên. Việc chỉ ghi nhiệt độ cùng giá trị trung bình khiến người đọc khó phát hiện sai lệch từ khởi tạo hoặc thiếu thời gian cân bằng. Vì vậy chương trình tách dữ liệu bất biến của mạng khỏi trạng thái biến đổi sau từng phép thử. Các đoạn mã dưới đây lấy trực tiếp từ bản MATLAB của dự án \cite{repo}. Phiên bản dùng trong chương là \ma{434bf53}. Số bên trái là số dòng trong tệp gốc.
+
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[every node/.style={font=\small,align=center},>=stealth]
+\foreach \x/\y/\k/\t in {0/0/a/{JSON và dữ liệu},3.7/0/b/{Mạng, láng giềng},7.4/0/c/{Khởi tạo spin},7.4/-1.25/d/{Năng lượng},3.7/-1.25/e/{Metropolis},0/-1.25/f/{Cân bằng},0/-2.5/g/{Ghi phép đo},3.7/-2.5/h/{Thống kê},7.4/-2.5/i/{CSV, MAT, hình}}{
+\node[draw,minimum width=32mm,minimum height=8mm] (\k) at (\x,\y) {\t};}
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i}{\draw[->] (\u)--(\v);}
+\end{tikzpicture}
+\caption{Trình tự tính tại một nhiệt độ. Bước Metropolis được lặp cả khi cân bằng và khi ghi phép đo.}
+\end{figure}
+Thư mục \ma{data/standardized} chứa tham số chuẩn hóa. Thư mục \ma{matlab} chứa các hàm dùng chung, \ma{tests} lưu kiểm thử, còn \ma{simulations} chứa cấu hình và chương trình chuyên biệt. Mỗi thư mục \ma{results} theo mốc chứa đầu ra hoặc biên bản lưu trữ bên ngoài. Trong quy trình tăng tốc, các hàm Python thực hiện vòng lặp và hậu xử lý, nhưng không thay đổi tập hằng số gốc.
+\subsection{Đọc cấu hình và tham số vật liệu}
+Hàm \ma{main.m} đọc cấu hình JSON, xác định thư mục dự án và ghi thông tin phiên bản. Mã và dữ liệu đầu vào được kiểm tra với Git để có thể truy ngược lần chạy. Hàm \ma{load_material_data.m} chọn bộ tham số của Nieves, kiểm tra đơn vị, số thực hữu hạn và tính đầy đủ của các lớp. Việc cố định bộ dữ liệu ngăn một giá trị cùng tên của hợp kim khác lọt vào mạng đang tính. Dị hướng theo thể tích và dị hướng trên spin có đơn vị khác nhau. Chỉ giá trị trên spin tham gia phương trình~\eqref{eq:H}.
+
+\ma{run_temperature_scan.m} triển khai các tổ hợp kích thước, giới hạn lớp, nhiệt độ và lần lặp. Chỉ số lần chạy bắt đầu từ một, nên hạt giống được tính bằng \ma{baseSeed} cộng chỉ số rồi trừ một. Quét độc lập khởi tạo lại ở từng nhiệt độ. Kết quả cũ được bảo vệ bằng kiểm tra thư mục đích. Cấu hình tiếp tục một lần chạy dở phải tương thích với thông tin đã lưu.
+
+\begin{table}[H]\bang\caption{Các biến trung tâm trong một chuỗi Monte Carlo}
+\begin{tabularx}{\linewidth}{@{}l c X@{}}\toprule
+Biến & Kích thước & Nội dung và đơn vị\\\midrule
+\ma{lattice.coordinates}&$N\times 3$& Vị trí theo đơn vị ô mạng, bắt đầu từ 0\\
+\ma{spins}&$N\times 3$& Mỗi hàng là một spin đơn vị\\
+\ma{neighbors}&$N\times K$& Chỉ số hàng của spin lân cận, bắt đầu từ 1\\
+\ma{weights}&$K$ phần tử& Hệ số trao đổi ứng với từng cột, meV\\
+\ma{state.H}&1& Năng lượng toàn hệ, meV\\
+\ma{state.S}&$1\times3$& Tổng vectơ spin, chưa chia cho $N$\\
+\ma{state.staggered}&$3\times3$& Ba tổng vectơ có dấu A, C, G\\
+\ma{trace.m}&$n\times3$& Các vectơ từ độ trên spin tại $n$ lần đo\\\bottomrule
+\end{tabularx}
+\src{Ký hiệu $K$ trong bảng là số láng giềng có hướng của một vị trí, bằng 26 với EX05.}
+\end{table}
+
+\section{Biểu diễn mạng và điều kiện biên}
+Hàm \ma{build_lattice.m} tạo ba mảng tọa độ bằng \ma{ndgrid}, rồi xếp mỗi mảng thành một cột. Thứ tự này tương thích với quy ước tuyến tính hóa theo cột của MATLAB. Ba cột dấu lần lượt phụ thuộc tính chẵn lẻ của $z$, $x+y$ và $x+y+z$. Nếu một hướng có chu kỳ lẻ thì dấu xen kẽ theo hướng đó không thể khép kín qua biên. Một đại lượng không tương thích với hình học phải được loại khỏi diễn giải.
+
+Trong \ma{build_neighbors.m}, mỗi cột của bảng láng giềng ứng với một vectơ độ dời. Sau khi chọn số lớp, chương trình đối chiếu từng vectơ với vectơ đối và kiểm tra chúng thuộc cùng lớp.
+\code{matlab/build_neighbors}{35}{38}
+Phép cộng đầu tiên dịch đồng loạt tất cả điểm mạng. Hàm \ma{mod} đưa mỗi tọa độ về miền từ 0 đến kích thước trừ một. Ba phép cộng một sau đó chỉ thực hiện đổi quy ước chỉ số. Chẳng hạn trên mạng $6^3$, dịch $(0,0,0)$ theo $(-1,0,0)$ thu được $(5,0,0)$, tương ứng phần tử tuyến tính số 6. Đi tiếp theo $(1,0,0)$ phải quay về số 1.
+
+Bộ kiểm tra phát hiện tự liên kết, láng giềng trùng trong một hàng và liên kết thiếu chiều ngược. Ví dụ với chiều dài bằng hai ô, hai độ dời $+1$ và $-1$ dẫn đến cùng điểm. Bỏ qua tình huống này sẽ thay đổi số liên kết độc lập. Tạo bảng một lần cho mỗi hình học giúp vòng lặp cập nhật chỉ cần truy cập các hàng đã định sẵn.
+
+\section{Khởi tạo và tính năng lượng}
+\ma{initialize_spins.m} cho phép chọn FM dọc một trục, ngẫu nhiên hoặc ba kiểu AFM. Trường hợp FM cho phép so ngay năng lượng với công thức giải tích. Trạng thái ngẫu nhiên giúp khảo sát mức phụ thuộc của kết quả vào điều kiện ban đầu. Đề xuất ngẫu nhiên một hướng trong \ma{random_unit_vector.m} được viết như sau.
+\code{matlab/random_unit_vector}{4}{7}
+Hai lệnh \ma{rand} sinh hai đại lượng độc lập. Bình phương chuẩn bằng $1-u^2+u^2=1$. Để kiểm tra phân bố, ngoài chuẩn còn phải kiểm tra trung bình từng thành phần gần 0 và mômen bậc hai gần $1/3$. Một bộ sinh chỉ trả về các điểm trên xích đạo vẫn có chuẩn bằng một nhưng sai mômen theo $z$.
+
+Hàm \ma{total_energy.m} tính năng lượng toàn hệ. Biến tích lũy chứa tổng có hướng. Mỗi lượt của vòng lặp xử lý đồng thời toàn bộ các vị trí với cùng một độ dời.
+\code{matlab/total_energy}{5}{9}
+Toán tử \ma{.*} nhân theo phần tử. Lệnh tổng bên trong cộng ba thành phần để tạo tích vô hướng tại mỗi hàng, lệnh tổng bên ngoài cộng qua $N$ hàng. Hệ số một nửa chỉ đặt trước tổng trao đổi. Dị hướng đã được tính một lần tại mỗi vị trí.
+
+Tính lại toàn bộ biểu thức này sau mỗi đề xuất cần cỡ $N^2K$ phép toán cho một sweep. Hàm \ma{delta_energy.m} chỉ truy cập một hàng láng giềng.
+\code{matlab/delta_energy}{5}{7}
+Phép chuyển vị biến trọng số thành hàng $1\times K$. Tích với ma trận $K\times3$ tạo trường cục bộ $1\times3$ của phương trình~\eqref{eq:dE}. Nhờ đó số phép toán trao đổi trong một sweep tỉ lệ với $NK$. Việc kiểm tra định kỳ bằng tổng toàn hệ vẫn cần thiết vì một sai số nhỏ trong cập nhật có thể tích lũy qua nhiều sweep.
+
+\section{Cập nhật Metropolis và ghi chuỗi}
+\subsection{Một phép thử}
+\ma{metropolis_sweep.m} chọn $N$ vị trí có hoàn lại. Vì thế số lần thử tại một vị trí trong một sweep có kỳ vọng bằng một, nhưng xác suất vị trí đó bị bỏ qua là $(1-1/N)^N$. Có thể sinh trước các vị trí và hướng đề xuất. Quyết định chấp nhận vẫn tuần tự vì mỗi thay đổi có thể làm thay đổi trường của lần thử kế tiếp.
+\code{matlab/metropolis_sweep}{36}{50}
+Nhánh \ma{explicit} sử dụng bộ số ngẫu nhiên cung cấp sẵn để phát lại một phép thử và so sánh quyết định. Ở nhánh thông thường, nếu năng lượng tăng thì so $\ln r$ với $-\Delta H/(k_BT)$. Cách so này tránh phải tính hàm mũ rất nhỏ. Nếu từ chối, spin và tất cả tổng trạng thái giữ nguyên. Nếu nhận, hiệu hai vectơ được cộng vào tổng từ và nhân với từng dấu xen kẽ trước khi cộng vào tổng AFM.
+
+Ở 625 K, $k_BT\simeq53{,}86$ meV. Với phép quay một spin trên nền FM ở chương 2, xác suất nhận xấp xỉ $\exp(-223{,}6044/53{,}86)=0{,}0157$. Một số ngẫu nhiên 0,01 dẫn tới nhận, còn 0,02 dẫn tới từ chối. Ví dụ tính tay này cho phép phát hiện nhầm đơn vị J và meV khi thử chương trình.
+
+\subsection{Một nhiệt độ}
+Hàm \ma{run_temperature.m} khởi tạo bộ sinh số ngẫu nhiên, spin, năng lượng và các tổng. Sau mỗi sweep chương trình quyết định kiểm tra, ghi mẫu hoặc lưu trạng thái. Điều kiện ghi trong mã là
+\code{matlab/run_temperature}{84}{96}
+Số mẫu bằng phần nguyên của \ma{nMeasure} chia \ma{stride}. Nếu đặt 200 sweep cân bằng và khoảng lấy mẫu bằng một, dòng đầu tiên phải mang chỉ số 201. Cả các lần đề xuất bị từ chối đều được tính vào thời lượng. Chỉ lưu cấu hình ngay sau lần nhận sẽ làm thay đổi trọng số thống kê của trạng thái bền.
+
+Hàm \ma{save_checkpoint.m} ghi tệp MAT tạm, kiểm tra nội dung rồi chuyển sang đường dẫn đích. Điểm lưu gồm trạng thái bộ sinh số ngẫu nhiên, số sweep hoàn tất, số mẫu và các tổng. Khi tiếp tục, chương trình so các bộ đếm với lịch ghi, khôi phục trạng thái rồi đi từ sweep kế tiếp. Khởi tạo lại bằng seed ban đầu ở giữa chuỗi có thể lặp lại số ngẫu nhiên đã sử dụng.
+
+\section{Từ chuỗi đến đại lượng quan sát}
+\subsection{Hai cách lấy trị tuyệt đối}
+Trong \ma{calculate_observables.m}, biến \ma{e} đã được chia cho $N$. Đối số 1 trong \ma{var} chọn chuẩn hóa theo số mẫu để thực hiện hiệu các mômen.
+\code{matlab/calculate_observables}{95}{98}
+Dòng 98 cho dao động của $|m_z|$. Phân tích đỉnh M09 sử dụng $\chi_m$ từ chuỗi độ lớn $m$ qua mã phân tích Python của dự án \cite{repo}. Có thể thấy sự khác nhau bằng cách xét hai cấu hình FM lần lượt dọc $x$ và $z$ với xác suất bằng nhau. Cả hai cho $m=1$ nên $\chi_m=0$, trong khi $|m_z|$ nhận hai giá trị 0 và 1, cho phương sai $1/4$. Dao động định hướng có thể lớn ngay cả khi độ lớn từ độ đã ổn định.
+
+\ma{find_critical_temperature.m} hỗ trợ xem xét đỉnh, nội suy bậc hai hoặc tìm giao của các đường Binder. Hàm cảnh báo tình huống nhiều nghiệm hoặc không đủ miền kẹp. Các khoảng kẹp theo lưới trong công cụ này khác khoảng bootstrap ở chương 4. Hàm \ma{plot_results.m} tạo đồ thị từ kết quả quét. Việc vẽ đường nối giữa các nút chỉ hỗ trợ quan sát.
+
+\subsection{Đọc một hàng dữ liệu gốc}
+Trong kiểm thử M02, mạng $6^3$ được chạy ở 100, 300, 600, 700 và 900 K với seed 42 đến 46. Mỗi nhiệt độ gồm 200 sweep cân bằng và 500 sweep đo. Tổng số lần thử là $5\times700\times216=756\,000$. Ở 300 K, dòng đầu của \ma{run-002-trace.csv} có $e=-85{,}24763$ meV/spin và $\mathbf m=(-0{,}152895;\,0{,}004170;\,0{,}818393)$. Khi lấy chuẩn vectơ được $m\simeq0{,}8326$, lớn hơn $|m_z|$.
+
+Tổng hợp cả 500 dòng cho $\langle m\rangle=0{,}814844$ và $\langle e\rangle=-83{,}91471$ meV/spin. Giá trị này kiểm tra đường đi của dữ liệu từ bộ nhớ ra tệp. Thời lượng ngắn và một seed ở mỗi nhiệt độ giới hạn ý nghĩa thống kê của phép thử.
+
+\section{Kiểm chứng theo các bài toán độc lập}
+\subsection{Cấu hình đã biết và hệ ít spin}
+\begin{table}[H]\bang\caption{Năng lượng trên spin theo quy ước EX05 ở các cấu hình chuẩn}
+\begin{tabular}{lrr}\toprule
+Cấu hình & $e$ (meV/spin) & $e-e_{\mathrm{FM},z}$ (meV/spin)\\\midrule
+FM dọc $z$ & $-111{,}926412$ & 0\\
+FM dọc $x$ & $-111{,}678000$ & 0,248412\\
+AFM loại A dọc $z$ & $-87{,}922412$ & 24,004\\
+AFM loại C dọc $z$ & $-32{,}578412$ & 79,348\\
+AFM loại G dọc $z$ & 110,721588 & 222,648\\\bottomrule
+\end{tabular}\src{Giá trị giải tích theo bội và dấu liên kết của M01 \cite{repo}.}
+\end{table}
+Các cấu hình có trật tự kiểm tra dấu và bội liên kết. Để kiểm tra lấy mẫu ở nhiệt độ hữu hạn, M03 dùng hai trường hợp giải được. Với 16 spin tự do, các tích chéo có kỳ vọng bằng 0, suy ra $\langle m^2\rangle=1/16=0{,}0625$. Kết quả Monte Carlo là $0{,}063342\pm0{,}001000$. Với một cặp spin và $x=J/(k_BT)$, tích phân theo cosin góc tương đối cho hàm phân hoạch tỉ lệ với $\sinh(x)/x$. Đạo hàm logarit cho tương quan $\coth(x)-1/x$. Tại $x=2$, giá trị lý thuyết 0,537315 cách kết quả $0{,}535228\pm0{,}005816$ khoảng 0,36 sai số chuẩn.
+
+Phép thử mạng lập phương đơn với trao đổi 10 meV và dị hướng bằng không ở M03 kiểm tra xu hướng mất trật tự. Phép thử khởi tạo khác nhau ở 300 K khảo sát trí nhớ định hướng. Hai phép thử này không hiệu chuẩn nhiệt độ chuyển pha của MnAl.
+
+\begin{table}[H]\bang\caption{Kiểm tra phân bố hai spin cho cả hai dấu trao đổi}
+\begin{tabular}{rrrr}\toprule
+$x$&Giải tích & Trung bình MC & SE\\\midrule
+$-2$&$-0{,}537315$&$-0{,}536905$&0,005467\\
+$-1$&$-0{,}313035$&$-0{,}320967$&0,005608\\
+0&0&$-0{,}003370$&0,005584\\
+1&0,313035&0,318971&0,006484\\
+2&0,537315&0,535228&0,005816\\\bottomrule
+\end{tabular}\src{Ca B của M03, ba seed mỗi điểm, 200 sweep cân bằng và 4.000 sweep đo.}
+\end{table}
+Giá trị lệch xa nhất về trị tuyệt đối ở $x=-1$, chênh khoảng 0,00793. So với SE 0,00561, độ lệch khoảng 1,41. Cả hai phía âm và dương đều được kiểm tra để phát hiện lỗi mất dấu khi đọc trao đổi. Tại $x=0$, trung bình khác không một lượng nhỏ hơn một SE, phù hợp với giới hạn giải tích.
+\duong{results/M03/B/comparison.csv}
+
+\subsection{Một kiểm thử chưa đạt cân bằng}
+\begin{table}[H]\bang\caption{Trí nhớ trạng thái đầu trong thử nghiệm D ở 300 K}
+\begin{tabular}{lrrrr}\toprule
+Khởi tạo & $e$ (meV/spin)& $m$ & $m_z$ & ESS của $m_z$\\\midrule
+FM & $-84{,}24$ &0,817&0,704&5,9\\
+Ngẫu nhiên & $-83{,}61$ &0,812&$-0{,}033$&3,5\\
+A-AFM & $-84{,}17$ &0,818&0,225&7,1\\\bottomrule
+\end{tabular}\src{M03, ca D, số trung tâm chỉ dùng chẩn đoán.}
+\end{table}
+Độ lớn giữa ba lần chạy chỉ chênh khoảng 0,006, nhưng hình chiếu dọc trục có thể khác tới 0,737. Thời gian tự tương quan ước tính của $m_z$ ở 300 K là 71–143 sweep, trong khi khối chỉ dài 100 sweep. Sai số từ những khối ấy chưa đáng tin cho suy luận định hướng. Trong 63 phép so thăm dò dùng ngưỡng hai SE, bảy trường hợp bị gắn cờ đều ở 300 K. Đó là lý do chuyển sang kiểm từng kênh, nhiều seed và khối dài hơn ở các lần khảo sát sau.
+\duong{results/M03/D/summary.csv}
+
+\subsection{Đối chiếu bộ giải và phân rã năng lượng}
+Dự án thực thi mã tương thích MATLAB bằng GNU Octave 9.4.0. Các chuỗi dài dùng bộ giải tăng tốc bằng Numba. Trong \ma{shell9.m}, mỗi cặp có hướng được gán về lớp bằng \ma{id}. Hàm trước hết tính trung bình tích vô hướng, sau đó chuyển sang năng lượng và kiểm tra với tổng trực tiếp.
+\code{shell9}{14}{26}
+Các dòng 25–26 chiếu cấu hình và tập liên kết lên cùng vectơ sóng. Hệ số cấu trúc tính từ spin đang đo phụ thuộc nhiệt độ, trong khi phổ trao đổi tính từ các hệ số đầu vào. Phụ lục trình bày cách kiểm tra chuẩn hóa của hai đại lượng.
+
+Trên cùng cấu hình, M09 ghi nhận sai khác lớn nhất giữa hai cách triển khai khoảng $6{,}19\times10^{-12}$. Với các chuỗi ngẫu nhiên độc lập tại $L=4$, 625 K, mỗi bộ giải chạy ba chuỗi gồm 2.000 sweep cân bằng và 5.000 sweep đo. Trong 41 đối chiếu, 30 đạt tiêu chí và 11 chưa đủ bằng chứng. Sự phù hợp số học trên cùng cấu hình kiểm tra công thức. Sự phù hợp thống kê giữa các chuỗi còn phụ thuộc thời gian tương quan. Không dùng kết quả thứ nhất để thay thế kết quả thứ hai.
+
+\section{Sai số số học, tốc độ và độ tin cậy}
+\subsection{Đặt ngưỡng trước khi đọc kết quả}
+Trong kiểm thử M02, khoảng cách và năng lượng trên spin của cấu hình chuẩn được so ở ngưỡng $10^{-8}$ theo đơn vị tương ứng. Với 120 đề xuất cục bộ, sai khác lớn nhất giữa thay đổi tính trực tiếp và thay đổi tính cục bộ là $3{,}41\times10^{-11}$ meV. Trên chuỗi thực, kiểm tra lũy kế của \ma{run_temperature.m} sử dụng các ngưỡng khác.
+\code{matlab/run_temperature}{124}{132}
+Bình phương chuẩn được kiểm tại từng vị trí với ngưỡng $10^{-12}$. Tổng năng lượng được phép sai lệch tối đa $10^{-9}N$ meV. Với $L=8$ ngưỡng là $5{,}12\times10^{-7}$ meV cho toàn hệ. Hai tổng spin có ngưỡng $10^{-10}N$ theo thành phần. Tỉ lệ với $N$ giữ một ngưỡng trên spin tương đương giữa các cỡ. Những ngưỡng này kiểm tra cách cộng dồn số thực, không phải sai số thống kê.
+
+\subsection{Phép thử lập phương đơn và đối chiếu thư mục}
+Theo Peczak, Ferrenberg và Landau \cite{peczak}, tỉ số $J/(k_BT_C)$ của mô hình Heisenberg cổ điển lập phương đơn là $0{,}6929\pm0{,}0001$. Đảo giá trị trung tâm cho $k_BT_C/J\simeq1{,}4432$, tương ứng khoảng 167,5 K nếu riêng bài thử dùng $J=10$ meV. Đối chiếu trang 6087 cho thấy tên tác giả đầu trong báo cáo M03 cần đọc là P. Peczak. Giá trị tham chiếu khớp với tóm tắt gốc.
+
+Khi $k_BT/J$ tăng từ 0,8 lên 1,8, kết quả M03 cho độ lớn từ độ giảm từ 0,801 xuống 0,210 trên mạng $6^3$ và từ 0,783 xuống 0,131 trên mạng $8^3$. Dữ liệu ủng hộ xu hướng nhiệt. Độ chính xác trong phép xác định điểm tới hạn của nghiên cứu gốc còn dựa vào các lần chạy dài và phân tích nhiều biểu đồ tần suất. Không chuyển độ chính xác đó sang phép thử M03.
+
+\subsection{Đối chiếu trình tự cập nhật}
+Trong M04, bộ kiểm phát lại cung cấp cùng các vị trí, hướng đề xuất và số ngẫu nhiên chấp nhận cho cả Octave và Numba. Hai bên trùng quyết định ở 216 lần thử, gồm 134 lần nhận, sai khác lớn nhất của $\Delta H$ bằng không ở độ chính xác ghi. Cách thử này tách lỗi logic khỏi khác biệt bộ sinh số. Cùng một số seed của hai thư viện không nhất thiết tạo cùng dãy số.
+
+Numba biên dịch hàm số học khi gặp kiểu đối số cụ thể lần đầu. Vòng lặp tuần tự trên các spin dùng bảng láng giềng đã tính trước và số thực 64 bit. Cần đổi chỉ số từ 1 sang 0 đúng một lần khi trao dữ liệu với MATLAB. Thực hiện đồng thời các chuỗi độc lập không thay đổi quy tắc một bước. Nếu đồng thời quyết định hai phép thử ở hai vị trí kề nhau bằng cùng cấu hình cũ thì phép thử sau sẽ không thấy spin mới của phép thử trước.
+
+\begin{table}[H]\bang\caption{Tốc độ đo trong thử nghiệm M04, lượt thử mỗi giây}
+\begin{tabular}{rrrr}\toprule
+$L$ & Octave gốc & Octave sinh theo lô & Numba\\\midrule
+6 &9.606&33.602&6.655.200\\
+8 &9.841&35.689&9.998.253\\
+12&10.082&36.682&10.371.998\\
+16&10.453&39.058&9.895.362\\\bottomrule
+\end{tabular}\src{M04, trung bình hai lần đo tám sweep tại 650 K từ FM, có ghi trong bộ nhớ.}
+\end{table}
+Lần làm nóng có một sweep mất 1,057 s. Một lần đo biên dịch riêng mất 1,111 s. Ở $L=8$, tỉ số tốc độ sau làm nóng so với Octave sinh theo lô khoảng 280. Với chương trình ngắn, chi phí biên dịch có thể chi phối. Không nhân tỉ số này với thời lượng toàn dự án vì đọc, ghi và phân tích không nằm trong cùng phép đo. Nhật ký M04 ghi Numba 0.68.1, NumPy 2.3.5, SciPy 1.17.0 và Matplotlib 3.10.8. Chưa có nhật ký MATLAB thương mại.
+
+\duong{results/M04/performance/numba.csv}
+\duong{results/M04/performance/octave.csv}
+\hinh{515}{So sánh thống kê hai bộ giải ở M05}{Các nhóm độc lập có sai số lấy mẫu. Kiểm này bổ sung phép phát lại M04.}
+Khi hai mã dùng chuỗi độc lập, sai khác trung bình của các đại lượng thay đổi theo seed. Bởi vậy mỗi điểm so cần đi kèm sai số riêng và cờ chất lượng chuỗi. M09 xác nhận năm tương quan lớp, $m$ và $\chi_m$ trong nhóm đạt. Nhóm chưa kết luận gồm $m_z$, $|m_z|$, $m_z^2$, định hướng, Binder, $\chi_z$, dao động $|m_z|$, dị hướng, năng lượng lớp một, trao đổi tổng và năng lượng tổng. Các đại lượng có liên quan với nhau. Một sai lệch hướng kéo dài có thể tác động đồng thời lên nhiều kênh.
+
+\section{Cách nhận biết một phép phân tích không đủ dữ liệu}
+\subsection{Khối thời gian trong hàm MATLAB}
+\code{matlab/calculate_observables}{37}{51}
+Với $b$ mẫu mỗi khối và $B$ khối đầy đủ, chỉ số đang xét chạy đến $bB$. Biểu thức logic giữ các mẫu trước hoặc sau khối thứ $j$. Cùng mặt nạ được dùng cho năng lượng, ba thành phần từ độ và ba vectơ so le. Hàm tổng hợp được gọi lại trên chuỗi rút gọn. Trường động cho phép dùng cùng một vòng lặp với cả đại lượng vô hướng và nhiều thành phần.
+
+Nếu có 503 mẫu với độ dài khối 25 thì chỉ có 20 khối hoàn chỉnh. Phần tính sai số trong hàm này dùng 500 mẫu đầu, trong khi giá trị trung tâm được tính từ chuỗi ban đầu. Người dùng phải kiểm chiều dài và kiểm tra độ nhạy đối với các khối thiếu trước khi so hai ước lượng. Mặc định không truyền độ dài khối thì các trường sai số chưa ước lượng giữ giá trị thiếu. Không thể coi đó là sai số bằng không.
+
+\subsection{Tình huống đỉnh biên và đồng cực đại}
+\code{matlab/find_critical_temperature}{33}{50}
+Ở dòng tìm chỉ số cực đại, phép so bằng áp dụng trực tiếp cho các giá trị đã nhập. Hai nút có trung bình giống hệt nhau tạo trạng thái mơ hồ. Nếu hai trung bình chỉ khác nhau rất ít nhưng nhỏ hơn sai số chuẩn, hàm vẫn thấy một cực đại số học. Lấy mẫu lại là bước cần thiết để biết độ tin cậy của sự lựa chọn này.
+
+Nếu cực đại nằm ở đầu hoặc cuối, chương trình trả cờ đỉnh biên. Ở nút trong, lấy ba nhiệt độ quanh đỉnh và trừ nhiệt độ trung tâm giúp giảm độ lớn các biến trong đa thức. Đỉnh parabol chỉ được xét khi hệ số bậc hai âm và tọa độ nằm trong miền ba điểm. Phép nội suy cục bộ này được tách khỏi quy trình chọn nút rời rạc trong M09.
+
+\section{Giao diện các hàm theo thứ tự đọc}
+Các chữ ký dưới đây là dòng đầu của chính các tệp nguồn. Trong mã MATLAB, danh sách bên trái dấu bằng là đầu ra. Trong hàm không có đầu ra, tác dụng cần kiểm tra nằm ở tệp ghi hoặc điều kiện kiểm thử. Các hàm kiểm riêng được gọi theo thư mục từng mốc để tránh trùng tên.
+\input{chapters/functions}

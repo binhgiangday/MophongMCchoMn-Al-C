@@ -1,0 +1,10 @@
+434bf53 Merge pull request #10 from binhgiangday/milestone-09-scientific-contribution
+octave-cli -qf --eval "disp(version);addpath('matlab'); main('milestones/M10_Thesis/demo/config.json');"
+9.4.0
+M10 demo only - no convergence claim
+3 runs, 259200 attempted updates, 27.984 summed run seconds
+
+real	0m28.172s
+user	0m28.033s
+sys	0m0.129s
+exit=0

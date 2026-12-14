@@ -1,0 +1,26 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper,oneside]{report}
+\input{packages}\input{formatting}
+\begin{document}
+\pagestyle{empty}\pagenumbering{roman}
+\input{frontmatter/dau}
+\begingroup\makeatletter\let\ps@plain\ps@empty\makeatother
+\clearpage\tableofcontents\thispagestyle{empty}\clearpage
+\listoffigures\thispagestyle{empty}\clearpage
+\listoftables\thispagestyle{empty}\clearpage
+\endgroup\input{frontmatter/kyhieu}\clearpage\pagestyle{plain}\pagenumbering{arabic}
+\input{chapters/01}
+\input{chapters/02}
+\input{chapters/03}
+\input{chapters/04}
+\input{chapters/05}
+\appendix\renewcommand{\chaptername}{PHỤ LỤC}
+\input{appendices/phuluc}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\bibname}
+\begingroup\setlength{\parskip}{0pt}\let\oldbib\thebibliography\renewcommand{\thebibliography}[1]{\oldbib{#1}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}\renewcommand{\baselinestretch}{0.98}\normalsize
+\bibliographystyle{ieeetr}
+\bibliography{bibliography/references}
+\endgroup\clearpage\thispagestyle{empty}\null\vfill
+\begin{center}\small ĐẠI HỌC BÁCH KHOA HÀ NỘI\\Kỹ thuật vật liệu\\Nguyễn Hữu Bình Giang\end{center}
+\end{document}

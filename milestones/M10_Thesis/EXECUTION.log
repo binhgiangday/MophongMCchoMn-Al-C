@@ -1,0 +1,29 @@
+git ls-remote origin refs/heads/main -> 434bf538c627f7a8d8807e7e0825017c339fc287
+git fetch origin main && git switch -c milestone-10-graduation-thesis 434bf53 (exit 0)
+git log --first-parent 434bf53 (M09 through M00, local mirror at 434bf53)
+Verified sha256 results/M08/analysis.sha256 51/51 OK
+Verified sha256 results/M09/analysis.sha256 120/120 OK
+XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)
+BibTeX 0.99d (TeX Live 2025/dev/Debian)
+cd thesis && make (xelatex, bibtex, xelatex, xelatex)
+PASS M08 manifest 51 files
+PASS M09 manifest 120 files
+PASS exact copies of MATLAB listings and M09 tables
+PASS L 8 grid peak 625 K
+PASS L 12 grid peak 635 K
+PASS L 16 grid peak 625 K
+PASS L 20 grid peak 625 K
+PASS 30/41 supported comparisons, 11 inconclusive
+PASS 6 finite differences and signs of conditional intervals
+PASS arithmetic for 310 class energies and 62 mean energies. Convergence 307/310 correlations.
+Scope: committed summaries, no regeneration of raw chains.
+LaTeX ZIP CRC PASS, 92 files
+Clean extraction make exit=0, same text on all 104 pages. No warnings, undefined refs, overfull boxes or missing characters.
+Figures: 45 tables: 46 references: 23
+8bae1f417f2e7414c2766072fe37e8cb664f84b169e040d8e26497bbf1cab3de Do_an_tot_nghiep_Nguyen_Huu_Binh_Giang.pdf
+92cb9667d9f811b01463e2f7c00c8888eb2dcd52c917b104b750413f28d98955 Do_an_tot_nghiep_LaTeX.zip
+M10D demo: GNU Octave 9.4.0, live main at 434bf53 (config stored later). See demo/run.log, demo/config.json, demo/observed. 28.172 s wall, 259200 attempts, exit=0.
+octave-cli -qf --eval "disp(version);addpath('milestones/M10_Thesis/demo'); online_single" -> 8.707 s wall, exit=0. MAT trace 101:400, mean norm matches CSV row 2 within 1e-10.
+bash milestones/M10_Thesis/guides/make.sh reader qa run -> exit=0, XeLaTeX twice, 37/13/4 pages, no missing characters, overfull boxes or unresolved references. Commercial MATLAB and online plotting NOT RUN.
+M10E: local Artifact Tool PPTX export and 20 PNG renders at 1920 x 1080; 20-page PDF via PyMuPDF. Checked montage, PPTX CRC and 20 notes parts. PowerPoint desktop NOT RUN.
+Git main rechecked by ls-remote: 434bf538c627f7a8d8807e7e0825017c339fc287. First-parent log inspected at this SHA (origin/main).

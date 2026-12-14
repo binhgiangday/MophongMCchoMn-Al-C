@@ -1,0 +1,87 @@
+\chapter{TỔNG QUAN VÀ CÂU HỎI NGHIÊN CỨU}
+\section{Từ vật liệu nam châm đến bài toán trật tự spin}
+Một hợp kim có thể giữ được cấu trúc tinh thể mong muốn ở nhiệt độ cao hơn nhưng lại mất trật tự từ ở nhiệt độ thấp hơn. Hệ Mn–Al–C cho phép khảo sát trực tiếp sự phân biệt này. Trong dãy thành phần do Kim và cộng sự nghiên cứu, độ bền pha $\tau$ thuận lợi nhất ở 2,33 phần trăm nguyên tử C trong các mẫu họ xét, còn nhiệt độ Curie tính theo trường trung bình thấp hơn khoảng 95 K so với hợp kim nhị nguyên \cite{kim}. Việc đồng nhất độ bền pha với độ bền trật tự từ sẽ dẫn đến dự đoán sai về chiều thay đổi này.
+
+Pha $\tau$ có trật tự hóa học kiểu L1$_0$ là ứng viên cho nam châm không chứa đất hiếm. Mômen từ của Mn và dị hướng tinh thể tạo điều kiện cho vật liệu có từ độ lớn với một trục ưu tiên \cite{sakuma,nieves}. Trong mẫu thực, khả năng giữ từ sau khi bỏ trường còn phụ thuộc vào cách chế tạo, định hướng hạt và các khuyết tật. Bởi vậy, đường từ độ theo nhiệt độ của tinh thể lý tưởng chỉ giải quyết một phần bài toán vật liệu.
+
+Đồ án đặt ba câu hỏi. Thứ nhất, trên các mạng hữu hạn, nhiệt độ nào làm dao động độ lớn từ độ mạnh nhất và kết quả nhạy ra sao với cách lấy mẫu? Thứ hai, tại sao thay đổi hai tương tác cùng nối các mặt phẳng Mn lại dịch đỉnh theo hai chiều ngược nhau? Thứ ba, phần nào của các kết quả ấy có thể đối chiếu với dữ liệu về cacbon?
+
+\input{chapters/vatlieu}
+\section{Cấu trúc tứ phương và lựa chọn ô cơ sở}
+Trong cấu trúc L1$_0$, các mặt giàu hai nguyên tố luân phiên theo trục $c$. Có thể mô tả cùng một mạng bằng ô quy ước bốn nguyên tử hoặc ô tứ phương nhỏ hơn với hai nguyên tử \cite{laughlin,edstrom}. Đổi giữa hai cách chọn trục trong mặt đáy làm thay đổi chiều dài cạnh một hệ số $\sqrt{2}$. Vì thế hai giá trị $c/a$ khác nhau chưa đủ để suy ra một mẫu đã bị biến dạng.
+
+Trong quy ước ô nhỏ dùng ở đây, Mn ở gốc và Al ở vị trí phân số $(1/2,1/2,1/2)$. Từ Bảng I của Nieves và cộng sự \cite{nieves}, $a=b=2{,}755$ Å, $c=3{,}473$ Å. Thể tích $a^2c=26{,}360156825$ Å$^3$ thuộc một đơn vị công thức. Đưa mômen của một đơn vị công thức vào thể tích ô lớn mà không đổi số mômen sẽ làm từ độ tính được nhỏ đi hai lần.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,scale=.95]
+\foreach \dx/\sgn/\lab in {0/1/{FM},5/-1/{A-AFM}}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \z in {0,1.8}{
+\draw[gray!70] (0,\z)--(2.6,\z)--(3.35,\z+.48)--(.75,\z+.48)--cycle;}
+\foreach \x/\y in {0/0,2.6/0,.75/.48,3.35/.48}{
+\draw[gray!55] (\x,\y)--(\x,\y+1.8);
+\foreach \z/\dir in {0/1,1.8/\sgn}{
+\fill[blue!65!black] (\x,\y+\z) circle (.075);
+\draw[->,blue!65!black,thick] (\x,\y+\z)--++(0,.65*\dir);}}
+\fill[orange!80!black] (1.675,1.14) circle (.09);
+\node at (1.675,-.38) {\small \lab};
+\end{scope}}
+\draw[->](-.45,0)--(-.45,1.8) node[midway,left] {$c$};
+\end{tikzpicture}
+\caption[Hai cách sắp xếp mômen giữa các mặt Mn]{Hai cách sắp xếp mômen giữa các mặt Mn. Chấm xanh chỉ Mn, chấm cam chỉ Al. Hình vẽ theo quy ước ô nhỏ của \cite{nieves,edstrom}.}
+\label{f:cell}
+\end{figure}
+
+Hình~\ref{f:cell} minh họa hai cấu hình có trật tự mạnh trong mỗi mặt. Với sắt từ (FM), các mômen cùng chiều. Với phản sắt từ loại A (A-AFM), các mặt kề ngược chiều. Mỗi mặt có thể vẫn từ hóa mạnh dù tổng mômen của hai mặt triệt tiêu. Đây là lý do phải đo đồng thời từ độ tổng và từ độ so le.
+
+\section{Mômen cục bộ, dị hướng và sai vị trí}
+Ở cấu hình thẳng hàng, phép tính cấu trúc điện tử cho hình chiếu mômen trên Mn bằng $2{,}352\,\mu_B$, trên Al bằng $-0{,}056\,\mu_B$ \cite{nieves}. Tổng $2{,}296\,\mu_B$ được gắn với một spin hiệu dụng. Phép rút gọn loại bỏ chuyển động tương đối của hai mômen trong ô. Nó cũng bỏ qua biến thiên độ lớn mômen theo môi trường hóa học.
+
+Sakuma \cite{sakuma} tính năng lượng dị hướng $0{,}26\pm0{,}01$ meV trên đơn vị công thức và cho thấy sự phụ thuộc mạnh vào tỉ số trục. Mật độ năng lượng dị hướng $K_u$ tính bằng J/m$^3$, còn tham số $k_u$ trong mô hình nguyên tử là năng lượng trên một spin. Với một spin mỗi ô, phép quy đổi là $k_u=K_u a^2c$. Độ lớn này nhỏ hơn các liên kết trao đổi chính, nhưng quyết định hướng ưu tiên khi cả hệ quay gần như đồng thời.
+
+Nguyên tử Mn chiếm vị trí của Al có thể mang mômen ngược chiều mạng Mn chính. Trong hệ pha tạp thay thế, Zhao và cộng sự \cite{zhao} chỉ ra ưu tiên vị trí khác nhau của Co, Cu và Ga. Với cacbon xen kẽ, Javaid và cộng sự \cite{javaid} phân biệt Mn đúng vị trí, Mn sai vị trí và Mn gần C. Một hệ số nhân chung cho mọi liên kết sẽ xóa mất sự phân biệt giữa các môi trường này.
+
+\section{Từ độ đo được và điều kiện so sánh}
+Từ độ bão hòa $M_s$ là mômen trên đơn vị thể tích ở trạng thái bão hòa. Từ dư $M_r$ được xác định sau một lịch sử từ hóa cụ thể. Lực kháng từ $H_c$ đặc trưng cho quá trình đảo từ. Khác biệt về kích thước hạt, phương đo và xử lý nhiệt có thể làm thay đổi đường trễ dù thành phần danh định gần nhau \cite{jian}. Trong phép đo bột của Kohmoto và cộng sự \cite{kohmoto}, từ độ chưa bão hòa ở 16 kOe nên cần ngoại suy theo $1/H$. Gắn trực tiếp điểm đo trường hữu hạn với $M_s$ sẽ bỏ qua bước ngoại suy đó.
+
+Các báo cáo thành phần có thể sử dụng phần trăm khối lượng. Khi đối chiếu với tính toán theo phần trăm nguyên tử, cần biết số mol của từng nguyên tố. Tương tự, muốn chuyển từ độ riêng theo khối lượng thành A/m phải có khối lượng riêng của chính mẫu. Đồ án giữ các đơn vị công bố khi chưa đủ thông tin quy đổi.
+
+\subsection{Ảnh hưởng của hướng đo và thành phần pha}
+Jian, Skokov và Gutfleisch \cite{jian} khảo sát bột Mn$_{53,3}$Al$_{45}$C$_{1,7}$. Trong hồ sơ thực nghiệm của M08, mẫu nghiền năm giờ rồi ủ ở 773 K trong 30 phút được định hướng ở 1 T và đo tới 2 T tại nhiệt độ phòng. Giá trị từ dư riêng theo khối lượng là 54,8 A\,m$^2$/kg và lực kháng từ nội tại viết theo $\mu_0 H_{cJ}$ là 0,28 T. Tác giả không hiệu chỉnh khử từ. Muốn đối chiếu với bột khác cần xác định cùng hướng đo và cùng chuẩn trường.
+
+Trong nghiên cứu của Kohmoto \cite{kohmoto}, với bột không C ở điều kiện được xét, ngoại suy cho khoảng 66 emu/g. Khi thêm C tới thành phần Mn$_{53}$Al$_{43}$C$_4$, tác giả cho mức đo ở 16 kOe khoảng 40 emu/g nhưng giá trị ngoại suy khoảng 52 emu/g. Như vậy riêng lựa chọn lấy điểm cuối hay ngoại suy có thể làm thay đổi trị số 12 emu/g. Không nên coi độ chênh đó là ảnh hưởng nội tại của C.
+
+\begin{table}[H]\bang\caption{Câu hỏi cần kiểm tra trước khi so hai phép đo từ}
+\begin{tabularx}{.96\linewidth}{@{}p{30mm}XX@{}}\toprule
+Thành phần hồ sơ & Thông tin cần giữ & Hệ quả khi bỏ qua\\\midrule
+Đặc trưng mẫu & Phần pha, thành phần kim loại và C, khối lượng riêng & Độ giảm tín hiệu do pha phụ bị gán cho spin\\
+Từ nhiệt & Nhánh nung hoặc nguội, trường và tốc độ & Mốc biến đổi cấu trúc có thể bị nhầm với mốc từ\\
+Đường trễ & Trường cực đại, hướng, hiệu chỉnh khử từ & Trường trong mẫu và trường đặt bị đồng nhất\\
+Trị bão hòa & Phương pháp ngoại suy hoặc điểm đo cao nhất & Đánh giá thấp từ độ khi mẫu chưa bão hòa\\\bottomrule
+\end{tabularx}\src{Tổng hợp điều kiện trong các nghiên cứu của Wei, Pasko, Jian và Kohmoto.}
+\end{table}
+Các phép đo này cho thấy một nguyên tắc đối chiếu thực tế. Trước hết phải chọn đúng loại đại lượng và điều kiện trường. Sau đó mới đối chiếu đơn vị và nhiệt độ. Cuối cùng mới xem xét sai khác giữa mô hình và số đo. Làm ngược trình tự có thể dẫn tới việc tối ưu một tham số vi mô để bù cho sai khác của quy trình đo.
+
+\duong{data/experimental/samples.csv}
+\duong{data/experimental/measurements.csv}
+
+\section{Cơ sở lựa chọn bộ tương tác}
+Một bộ trao đổi dùng được phải xác định cặp nguyên tử, vectơ nối, bội, quy ước spin, dấu, đơn vị và phạm vi cắt. Với MnAl, bản thảo của Choi và cộng sự \cite{choi} cho tổng $J_0=4{,}88$ mRy. Nhiều bộ $J_n$ có thể cho cùng tổng $\sum_n z_nJ_n$, nhưng khác nhau về liên kết giữa các mặt. Vì thế một giá trị $J_0$ không xác định được xu hướng A-AFM.
+
+Đồ thị theo khoảng cách trong nghiên cứu của Adhikary và cộng sự \cite{adhikary} còn bao gồm hệ có Fe. Không có căn cứ ghép các giá trị đó vào các lớp láng giềng của MnAl lý tưởng. Bộ Nieves \cite{nieves} cung cấp đồng thời các vectơ đại diện, bội, dấu và mômen, cho phép kiểm tra độc lập năng lượng của những cấu hình chuẩn.
+
+\input{chapters/dft}
+\section{Phân biệt pha tạp thay thế và pha tạp xen kẽ}
+Zhao và cộng sự \cite{zhao} cho thấy Co và Cu có xu hướng chiếm vị trí 1a, trong khi Ga ưu tiên vị trí 1d. Với hệ có trật tự nền, thay thế nguyên tử ở hai phân mạng khác nhau có thể tác động vào hai loại môi trường liên kết. Ngay cả khi tỉ lệ chất pha tạp bằng nhau, bộ cặp Mn có thể thay đổi theo hai cách khác nhau. Vì vậy một đường xu hướng theo phần trăm nguyên tử cần đi cùng giả thiết về vị trí.
+
+Bản thảo Choi và cộng sự \cite{choi} nêu dị hướng 1,77 MJ/m$^3$ cho Mn$_{16}$Al$_{16}$ và 2,5 MJ/m$^3$ cho Mn$_8$Fe$_8$Al$_{16}$. Sử dụng các trị số đã làm tròn, độ tăng tương đối là $(2{,}5-1{,}77)/1{,}77\simeq41{,}2\%$. Phép so liên quan đến thay thế Mn bằng Fe trong ô cụ thể. Không thể suy cùng hệ số tăng cho một vị trí xen kẽ C, càng không thể nhân các hệ số trao đổi với tỉ lệ của phần dị hướng.
+
+Trong bài của Adhikary và cộng sự \cite{adhikary}, mômen tính được thay đổi từ 2,327 $\mu_B$ trên đơn vị công thức của MnAl đến 2,452 $\mu_B$ của MnAl$_{1-x}$Fe$_x$C$_{0,015}$ tại $x=0{,}046$. Vì mẫu sau có cả Fe và C, hiệu giữa hai giá trị không phải một phép đo tác dụng riêng của C. Ngay giá trị nền cũng khác mức 2,296 $\mu_B$ dùng trong EX05. Sự khác nhau này phải được giữ lại như khác biệt giữa các mô hình điện tử.
+
+\subsection{Giới hạn thông tin khi chỉ biết tổng trao đổi}
+Giả sử chỉ đo được một tổng $J_0$ và hình học năm lớp đã biết. Với một số gia năng lượng $\delta$, thay $J_1$ bằng $J_1+2\delta$ và $J_4$ bằng $J_4-\delta$ thì thay đổi tổng bằng $4(2\delta)-8\delta=0$. Tuy nhiên khe giữa A và FM thay đổi $-8\delta$ vì lớp một không nối các mặt. Đây là một phản ví dụ đại số cho tính duy nhất của phép đảo. Không có hệ số nào của phản ví dụ được đưa vào mô phỏng.
+
+Trong siêu ô mất trật tự, số ẩn còn lớn hơn vì có thể có nhiều môi trường ở cùng khoảng cách. Hướng xử lý phù hợp là yêu cầu dữ liệu phân giải liên kết trước khi xây dựng Hamiltonian đa phân mạng, đồng thời kiểm tra tổng theo từng vị trí sau khi lập danh sách láng giềng. Một giá trị tổng lúc này có ích cho kiểm tra tính nhất quán, ngay cả khi nó không đủ để xác định từng phần tử.
+
+\section{Giới hạn của phép đối chiếu MnAlC}
+Phép tính chính áp dụng cho Mn$_{50}$Al$_{50}$ lý tưởng. Dữ liệu thực nghiệm trên dải phun nhanh của Pasko và cộng sự \cite{pasko} cùng các kết quả tính toán của Kim và Javaid được dùng để xem xét vai trò của C. Các phép thay riêng $J_4$ hoặc $J_5$ chỉ định lượng độ nhạy của mô hình. Để suy ra một quan hệ theo nồng độ C còn cần cấu trúc đã tối ưu và bộ tương tác phân giải theo từng cặp ở mỗi thành phần.

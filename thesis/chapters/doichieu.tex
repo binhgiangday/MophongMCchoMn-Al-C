@@ -1,0 +1,97 @@
+\section{Đối chiếu với mô phỏng và thực nghiệm}
+\subsection{Giữ đúng định nghĩa của từ độ}
+\hinh{802}{Từ độ trên thang chuẩn hóa riêng của mỗi nghiên cứu}{M08 số hóa Hình 8 của Nieves \cite{nieves} và Hình 2 của Javaid \cite{javaid}. Mỗi khung có chuẩn gốc riêng.}
+Trên thang chuẩn hóa của Nieves, giá trị đọc từ đường động lực học spin nguyên tử ở $301{,}8\pm2{,}0$ K xấp xỉ $0{,}801\pm0{,}008$. Điểm thực nghiệm của Mn$_{55}$Al$_{45}$ thể hiện lại trên cùng hình ở $299{,}8\pm4{,}0$ K cho $0{,}937\pm0{,}008$ trong trường 0,8 T. Những sai số này mô tả bề rộng khi đọc hình. Các giá trị không mang đơn vị tesla và chưa cho phép so từ độ tuyệt đối.
+
+Mô hình hiện tại lấy chuẩn tổng vectơ trước khi lấy trung bình. Trường ngoài bằng không cho phép quay hướng tập thể. Trong thí nghiệm, trường có thể chọn hướng đômen và làm mẫu gần bão hòa hơn. Chuẩn hóa bằng giá trị ở một nhiệt độ thấp cũng làm mất thông tin về phần pha, mômen tuyệt đối và mật độ. Sự khác biệt giữa hai đường ở Hình~\ref{f:802} không xác định duy nhất một hệ số trao đổi cần sửa.
+
+Động lực học spin và Monte Carlo đều có thể được dùng để khảo sát tính chất theo nhiệt độ. Tuy nhiên bước tích phân phương trình chuyển động và bước thử Metropolis có ý nghĩa khác nhau. Khi so đường nhiệt, phải kiểm tra xem quá trình lấy mẫu đã đại diện cho phân bố cân bằng hay chưa. Đồ án không đổi số sweep thành thời gian thư giãn của mẫu.
+
+\duong{data/digitized/normalized.csv}
+
+\subsection{Phân cực ở nhiệt độ phòng}
+\hinh{803}{Đối chiếu ở 300 K theo thể tích và khối lượng}{M08. Các cột bên trái biểu diễn phân cực. Các điểm bên phải biểu diễn từ độ riêng theo khối lượng.}
+Với mạng $8^3$ ở 300 K, M05 cho thang phân cực biên độ $0{,}82294$ T, khoảng lấy mẫu $[0{,}82224,0{,}82370]$ T theo M08. Kết quả sử dụng mômen cố định $2{,}296\,\mu_B$ trên ô. Chia cho thang bão hòa của mô hình 1,015082 T được biên độ rút gọn xấp xỉ 0,811. Dữ liệu này khác lần kiểm đường đi của tệp ở $6^3$ trong chương 3.
+
+Bảng 1 của Javaid và cộng sự \cite{javaid} cho phân cực 0,81 T ở 300 K trên nền Mn$_{100}$Al$_{100}$. Chênh lệch số học khoảng 0,013 T lớn hơn độ rộng sai số lấy mẫu của riêng mô hình hiện tại. Khoảng hẹp của một ước lượng không bao hàm sai số bộ tham số, khác biệt mômen cục bộ, mô hình nhiệt và làm tròn của công trình kia. Vì thế chỉ kết luận hai kết quả cùng thang độ lớn.
+
+Điểm đo của Wei \cite{wei} quy đổi được 0,8174 T cho mẫu giàu Mn trong trường 7 T. Dù giá trị còn gần hơn, khác biệt thành phần và điều kiện trường khiến mẫu này không phải phép đo chuẩn để chọn bộ tham số. Do đó không dùng độ gần về số học làm tiêu chí xác nhận Hamiltonian.
+
+\duong{results/M09/tables/07_literature.csv}
+
+\subsection{Nhiệt độ nào có thể đặt cạnh nhau?}
+\begin{table}[H]\bang\caption{Đối chiếu nhiệt độ theo đối tượng và phương pháp}
+\begin{tabularx}{\linewidth}{@{}p{30mm}Xp{29mm}@{}}\toprule
+Nguồn & Hệ và phương pháp & Nhiệt độ (K)\\\midrule
+Mô hình nền & MC, các nút cực đại hữu hạn & 625 hoặc 635\\
+Nieves \cite{nieves} & MnAl, động lực học spin $40^3$ & 660\\
+Koch \cite{koch} & Mẫu đúc đã xử lý, đường từ nhiệt & 653,15 quy đổi\\
+Edström \cite{edstrom}& Mn$_{1,14}$Al$_{0,86}$, tính cho hệ lệch hợp thức & 670\\
+Javaid \cite{javaid}& Mn$_{100}$Al$_{100}$, MC công bố & 600\\
+Kim \cite{kim}& Nền nhị nguyên, trường trung bình & 685\\
+Wei \cite{wei}& Mn$_{54}$Al$_{46}$, Bảng IV & 648,25 quy đổi\\
+Pasko \cite{pasko}& Mn$_{54}$Al$_{44}$C$_2$, nhánh nguội 1,4 T & 592\\\bottomrule
+\end{tabularx}
+\src{Giữ phương pháp của từng nguồn. Các mốc của công trình khác mang định nghĩa của tác giả.}
+\end{table}
+Khi hai công trình khác nhau cả thành phần lẫn mô hình, hiệu hai giá trị chứa nhiều yếu tố. Mức 670 K của Edström áp dụng cho Mn$_{1,14}$Al$_{0,86}$. Sử dụng nó như một mốc hợp thức sẽ bỏ qua cơ chế sai vị trí. Với Kim và Javaid, ngay cả nền nhị nguyên đã có hai cách tính nhiệt khác nhau. Trường trung bình thay môi trường dao động bằng một trường hiệu dụng, trong khi MC giữ dao động cục bộ trong mạng hữu hạn.
+
+Trong thí nghiệm của Pasko, giá trị 592 K là giao suy từ phía sắt từ của đường phân cực bình phương. Giao phía thuận từ ở 610 K là mốc Curie–Weiss. Chu trình đo 5 K/phút có thể đi qua chuyển cấu trúc, nên đường nung và đường nguội không tương đương. Mô hình spin giữ mạng cố định không có bậc tự do mô tả quá trình đó. Không lấy bất kỳ giá trị nào trong bảng làm mẫu số để tính phần trăm sai số của nhiệt độ Curie khối của dự án.
+
+\subsection{Thách thức từ bằng chứng phản sắt từ}
+Sato và Irie \cite{sato19} khảo sát bột MnAl chế tạo bằng điện kết tủa và ủ sau đó. Mẫu ủ 400 $^\circ$C có lực kháng từ 12,3 kOe theo bài gốc. Trong khoảng ủ 450–550 $^\circ$C xuất hiện đáp ứng kiểu metamagnetic, rõ nhất gần 500 $^\circ$C khi tham số trật tự hóa học đạt 0,90. Nhiệt độ ủ là điều kiện chế tạo, không phải nhiệt độ xuất hiện đỉnh $\chi_m$ trong phép tính tại cân bằng.
+
+Sato và cộng sự \cite{sato} dùng nhiễu xạ neutron ở 293 K để khảo sát mẫu gần hợp thức. Phân tích mẫu ủ 500 $^\circ$C trong 16 giờ cho cấu trúc từ có chu kỳ sáu ô dọc $c$. Thành phần của pha $\tau$ được khảo sát cần phân biệt với thành phần trung bình của mọi pha trong bột. Tham số trật tự hóa học ký hiệu $S$ trong công trình cũng khác hệ số cấu trúc từ $S(\mathbf q)$ trong mô hình.
+
+\begin{table}[H]\bang\caption{Hình chiếu mômen Mn trong một chu kỳ được Sato báo cáo}
+\begin{tabular}{lrrrrrr}\toprule
+Vị trí kế tiếp&1&2&3&4&5&6\\\midrule
+Mômen ($\mu_B$)&3,86&0,86&$-0{,}86$&$-3{,}86$&$-0{,}86$&0,86\\\bottomrule
+\end{tabular}\src{Hình 3 và phần thảo luận của Sato và cộng sự \cite{sato}.}
+\end{table}
+Tổng các hình chiếu bằng không nhưng độ lớn thay đổi theo vị trí. Đổi dấu xen kẽ của một spin cố định giữa các mặt chỉ tạo chu kỳ hai ô và không tái hiện điều biến biên độ này. Trong phép tính đồng trục riêng của Sato, cấu hình A thấp hơn FM 42,8 meV/nguyên tử với MnAl trật tự hoàn hảo. Phép tính này không bao gồm điều biến sáu ô. Khe của EX05 có chiều ngược lại và báo theo meV trên spin hiệu dụng. Khác biệt về chuẩn năng lượng phải được giữ rõ, song ngay dấu của ưu thế cũng là lý do cần xem xét giới hạn mô hình.
+
+Thực nghiệm trên không bị phủ định bởi việc một chuỗi Monte Carlo lấy mẫu đúng phân bố của EX05. Ngược lại, dữ liệu cho thấy câu hỏi liệu bộ năm lớp có mô tả được một mẫu cụ thể hay không phải được kiểm tra độc lập với tính đúng của thuật toán.
+
+\duong{results/M09/literature/sato.csv}
+
+\section{Cacbon và phạm vi suy luận cho nam châm Mn–Al–C}
+\subsection{Thay thành phần kim loại trước khi thêm cacbon}
+\begin{table}[H]\bang\caption{Ba hệ của Javaid và cộng sự}
+\begin{tabular}{lrrr}\toprule
+Siêu ô & $T_C$ (K)& $\mu_0M_s$ (T)& $K_u$ (MJ/m$^3$)\\\midrule
+Mn$_{100}$Al$_{100}$ &600&0,81&0,83\\
+Mn$_{104}$Al$_{96}$ &630&0,80&1,02\\
+Mn$_{104}$Al$_{96}$C$_2$ &610&0,78&0,95\\\bottomrule
+\end{tabular}\src{Bảng 1 của Javaid và cộng sự \cite{javaid}. Hai cột cuối ở 300 K. Dị hướng dùng giả thiết Callen–Callen của tác giả.}
+\end{table}
+Trong siêu ô $5\times5\times4$, thay bốn Al bằng Mn làm nhiệt độ tính tăng 30 K dù phân cực ở 300 K giảm 0,01 T. Giữ nguyên số nguyên tử kim loại rồi thêm hai C làm nhiệt độ giảm 20 K, phân cực giảm 0,02 T và dị hướng giảm 0,07 MJ/m$^3$. Đây là cặp so sánh trực tiếp hơn về C. Nếu so luôn hàng thứ ba với hàng thứ nhất, nhiệt độ lại tăng 10 K do thay đổi đồng thời hai yếu tố.
+
+\hinh{20}{Phân cực và nhiệt độ trật tự theo nghiên cứu}{M09 đặt kết quả có cùng loại đơn vị cạnh nhau. Các ký hiệu khác nhau thể hiện các phương pháp khác nhau.}
+Hình~\ref{f:20} cho thấy các giá trị của Javaid và Kim không tạo thành một đường chung duy nhất. Mỗi dãy có thành phần nền, cách tính điện tử và cách ước lượng nhiệt độ khác nhau. Nối tùy ý các điểm giữa hai dãy sẽ gán cho nồng độ cacbon cả phần sai khác của phương pháp.
+
+\subsection{Độ bền pha và từ tính của dãy nền 50:50}
+\hinh{807}{Nhiệt độ tính theo trường trung bình của dãy Kim}{M08 dựng từ Bảng 3 bản tạp chí \cite{kim}. Chỉ các điểm trên hình là số công bố.}
+\begin{table}[H]\bang\caption{Dữ liệu lý thuyết của Kim theo phần nguyên tử C}
+\begin{tabular}{rrrr}\toprule
+C (at.\%)& $T_C^{\rm MFA}$ (K)& $\sigma_s$ (emu/g) & $K_u$ (MJ/m$^3$)\\\midrule
+0&685&137,96&1,11\\
+0,78&642&135,50&1,07\\
+1,54&614&132,64&1,05\\
+2,33&590&129,14&1,02\\
+3,03&572&126,42&1,01\\\bottomrule
+\end{tabular}\src{Bảng 3 của Kim và cộng sự \cite{kim}. Hai cột cuối ở 300 K.}
+\end{table}
+Trên nền kim loại có tỉ lệ Mn và Al bằng nhau, nhiệt độ trường trung bình giảm tổng cộng 113 K từ đầu tới cuối dãy. Riêng tại 2,33 at.\% C, mốc được nghiên cứu đánh giá thuận lợi về độ bền pha, mức giảm so với hệ không C là 95 K. Việc ổn định khung tinh thể và việc giữ trật tự từ khi gia nhiệt do đó cần hai chỉ tiêu đánh giá riêng.
+
+Bản thảo của cùng công trình ghi 1,02 kJ/m$^3$ ở kết luận trong khi Bảng 3 sử dụng MJ/m$^3$. Sai khác hệ số một nghìn ảnh hưởng trực tiếp tới ước lượng trường dị hướng. Đồ án dùng nhất quán cột đơn vị của bảng và không dùng điểm này làm đầu vào hiệu chỉnh. Hai phiên bản chỉ tạo một mục tài liệu tham khảo.
+\duong{results/M09/mnalc_discussion/published.csv}
+
+\subsection{Khả năng áp dụng và điều kiện để mở rộng}
+\hinh{808}{Biến thiên từ độ riêng và dị hướng theo lượng C}{M08 dựng từ số liệu 300 K của Kim và cộng sự \cite{kim}. Không đổi sang tesla khi thiếu khối lượng riêng của từng mẫu.}
+Từ độ riêng và dị hướng trong dãy lý thuyết của Kim giảm khi lượng C tăng. Trong mẫu nhiều pha, từ độ của phần thể tích từ cứng có thể giảm nhưng tổng tín hiệu của mẫu vẫn tăng nếu phần pha $\tau$ tăng đủ lớn. Với hai thành phần có thể tích cộng được, trong phép đo cùng trường và cùng hướng, mô hình trộn đơn giản cho $M_{\text{mẫu}}=f_\tau M_\tau+(1-f_\tau)M_{\text{khác}}$, trong đó các chỉ số chữ chỉ tên pha. Nếu chỉ biết từ độ toàn mẫu thì không thể đồng thời suy $f_\tau$ và $M_\tau$.
+
+Đối với một mô hình mở rộng, cần biết cấu trúc và độ chiếm chỗ, mômen theo môi trường, các cặp nguyên tử kể cả qua biên tuần hoàn, giá trị trao đổi cùng chuẩn spin, dị hướng và cách lấy trung bình trên các cấu hình khuyết tật. Sau đó phải kiểm riêng giới hạn nồng độ bằng không. Cũng cần đối chiếu mẫu có điều kiện ủ và tỉ phần pha tương ứng.
+
+\phan{Phân loại đóng góp}
+Đảo dấu khe khi bỏ lớp năm là kết quả tái hiện. Phép phát lại, đối chiếu Octave và phân rã năng lượng kiểm chứng cách thực hiện. Việc bổ sung sườn nóng ở $L=20$, định lượng đáp ứng ở hai cỡ và đo các tương quan cùng cấu hình là các kết quả số của dự án. Khả năng đóng góp cho một bài báo nằm ở sự kết hợp các phép đo này. Xếp hạng độ nhạy, xác lập nhiệt độ Curie khối và lập giản đồ pha vẫn là câu hỏi mở. Không có phép tính trong chương này dự đoán đường trễ hoặc lực kháng từ của hợp kim chứa cacbon.

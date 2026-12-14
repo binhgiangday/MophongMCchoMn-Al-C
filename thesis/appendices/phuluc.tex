@@ -1,0 +1,454 @@
+\chapter{MẠNG LÁNG GIỀNG VÀ PHÉP KIỂM ĐƠN VỊ}
+\section{Danh sách độ dời của một spin}
+Mỗi hàng dưới đây mô tả một cột của ma trận láng giềng, theo đúng thứ tự của \ma{build_neighbors.m}. Chỉ số nghịch là cột đưa một spin trở về điểm xuất phát khi đi từ láng giềng vừa tìm. Các khoảng cách được lấy từ dữ liệu chuẩn hóa M00.
+\begin{table}[H]\bang\caption{Các vectơ có hướng của EX05}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Cột & Lớp & $d_x$ & $d_y$ & $d_z$ & Å & meV & Nghịch\\\midrule
+1 & 1 & $1$ & $0$ & $0$ & $2{,}75500$ & $34{,}749$ & 2\\
+2 & 1 & $-1$ & $0$ & $0$ & $2{,}75500$ & $34{,}749$ & 1\\
+3 & 1 & $0$ & $1$ & $0$ & $2{,}75500$ & $34{,}749$ & 4\\
+4 & 1 & $0$ & $-1$ & $0$ & $2{,}75500$ & $34{,}749$ & 3\\
+5 & 2 & $0$ & $0$ & $1$ & $3{,}47300$ & $20{,}926$ & 6\\
+6 & 2 & $0$ & $0$ & $-1$ & $3{,}47300$ & $20{,}926$ & 5\\
+7 & 3 & $1$ & $1$ & $0$ & $3{,}89616$ & $15{,}089$ & 10\\
+8 & 3 & $1$ & $-1$ & $0$ & $3{,}89616$ & $15{,}089$ & 9\\
+9 & 3 & $-1$ & $1$ & $0$ & $3{,}89616$ & $15{,}089$ & 8\\
+10 & 3 & $-1$ & $-1$ & $0$ & $3{,}89616$ & $15{,}089$ & 7\\
+11 & 4 & $1$ & $0$ & $1$ & $4{,}43303$ & $-7{,}456$ & 14\\
+12 & 4 & $1$ & $0$ & $-1$ & $4{,}43303$ & $-7{,}456$ & 13\\
+13 & 4 & $-1$ & $0$ & $1$ & $4{,}43303$ & $-7{,}456$ & 12\\
+14 & 4 & $-1$ & $0$ & $-1$ & $4{,}43303$ & $-7{,}456$ & 11\\
+15 & 4 & $0$ & $1$ & $1$ & $4{,}43303$ & $-7{,}456$ & 18\\
+16 & 4 & $0$ & $1$ & $-1$ & $4{,}43303$ & $-7{,}456$ & 17\\
+17 & 4 & $0$ & $-1$ & $1$ & $4{,}43303$ & $-7{,}456$ & 16\\
+18 & 4 & $0$ & $-1$ & $-1$ & $4{,}43303$ & $-7{,}456$ & 15\\
+19 & 5 & $1$ & $1$ & $1$ & $5{,}21937$ & $5{,}225$ & 26\\
+20 & 5 & $1$ & $1$ & $-1$ & $5{,}21937$ & $5{,}225$ & 25\\
+21 & 5 & $1$ & $-1$ & $1$ & $5{,}21937$ & $5{,}225$ & 24\\
+22 & 5 & $1$ & $-1$ & $-1$ & $5{,}21937$ & $5{,}225$ & 23\\
+23 & 5 & $-1$ & $1$ & $1$ & $5{,}21937$ & $5{,}225$ & 22\\
+24 & 5 & $-1$ & $1$ & $-1$ & $5{,}21937$ & $5{,}225$ & 21\\
+25 & 5 & $-1$ & $-1$ & $1$ & $5{,}21937$ & $5{,}225$ & 20\\
+26 & 5 & $-1$ & $-1$ & $-1$ & $5{,}21937$ & $5{,}225$ & 19\\\bottomrule
+\end{tabular}
+\src{M00, Bảng I của Nieves và cộng sự. Độ dời theo trục của ô nhỏ.}\end{table}
+Với mạng $8^3$ có 13.312 cặp có hướng. Ghép hai hướng cho 6.656 liên kết. Tại mỗi vị trí, tổng trọng số theo cột phải bằng 223,356 meV và tổng ba thành phần độ dời đều bằng không.
+\clearpage
+\section{Ba phép kiểm độc lập}
+\phan{Thể tích và mômen}
+Từ hằng số mạng, $V=26{,}360156825\times10^{-30}$ m$^3$. Lấy một magneton Bohr xấp xỉ $9{,}27401\times10^{-24}$ A\,m$^2$ cho mômen một ô bằng $2{,}1293\times10^{-23}$ A\,m$^2$. Từ độ bão hòa tương ứng xấp xỉ $8{,}08\times10^5$ A/m. Thay đồng thời hai lần mômen và hai lần thể tích theo ô lớn cho cùng kết quả. Khi kiểm mã, cần thử cả hai cách viết này để phát hiện sai số do chọn ô cơ sở.
+
+\phan{Trường cục bộ}
+Sau khi tạo mạng, chọn một spin ở góc và một spin trong lòng hộp. Với cấu hình đồng nhất, hai trường phải cùng hướng và cùng độ lớn. Nếu lấy biên hở thay vì tuần hoàn, trường tại góc sẽ giảm vì thiếu liên kết. Lặp lại với A-AFM cho trường dọc trục cục bộ bằng $138{,}996-41{,}852+60{,}356+59{,}648-41{,}800=175{,}348$ meV theo hướng spin tại chỗ. Năng lượng cặp trên spin khi đó là $-87{,}674$ meV.
+
+\phan{Dị hướng}
+Với mômen dọc trục dễ, đóng góp dị hướng bằng $-k_u$. Với mômen dọc trục đáy, đóng góp bằng 0. Sử dụng $K_u=1{,}51\times10^6$ J/m$^3$ và thể tích ô tính từ các cạnh cho xấp xỉ $3{,}9804\times10^{-23}$ J. Phép tính độc lập này gần giá trị mục III của nguồn. Quy trình vẫn đọc trực tiếp $39{,}8\times10^{-24}$ J đã chọn, không tái hiệu chỉnh theo số làm tròn.
+
+\phan{Dấu liên kết}
+\begin{table}[H]\bang\caption{Dấu tích vô hướng của các cặp trong bốn cấu hình}
+\begin{tabular}{lccccc}\toprule
+Cấu hình & Lớp 1 & Lớp 2 & Lớp 3 & Lớp 4 & Lớp 5\\\midrule
+FM & $+$&$+$&$+$&$+$&$+$\\
+A & $+$&$-$&$+$&$-$&$-$\\
+C & $-$&$+$&$+$&$-$&$+$\\
+G & $-$&$-$&$+$&$+$&$-$\\\bottomrule
+\end{tabular}\src{Suy ra từ chẵn lẻ độ dời, đối chiếu chương trình check9.}\end{table}
+\chapter{ĐỐI CHIẾU HAI BỘ GIẢI}
+\section{Trật tự và các mômen}
+M09 đối chiếu ba chuỗi mỗi bộ giải trên mạng $4^3$, 625 K, 2.000 sweep cân bằng và 5.000 sweep đo. Dấu $\pm$ đi với một sai số chuẩn. Cột cuối dùng Đ cho đạt tiêu chí và C cho chưa kết luận. Cờ dựa trên cả điều kiện chuỗi. So hai trung bình bằng mắt không thay thế quyết định này.
+\begin{table}[H]\bang\caption{Kết quả đối chứng độc lập, nhóm 1}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Trường & Octave & Numba & Cờ\\\midrule
+\ma{A} & $0{,}18853\pm0{,}00202$ & $0{,}18499\pm0{,}00193$ & Đ\\
+\ma{A2} & $0{,}04200\pm0{,}00087$ & $0{,}04079\pm0{,}00082$ & Đ\\
+\ma{C} & $0{,}10185\pm0{,}00071$ & $0{,}10194\pm0{,}00065$ & Đ\\
+\ma{C2} & $0{,}01234\pm0{,}00017$ & $0{,}01237\pm0{,}00015$ & Đ\\
+\ma{C4minus5} & $-0{,}01725\pm0{,}00179$ & $-0{,}01699\pm0{,}00128$ & Đ\\
+\ma{Cv} & $0{,}13075\pm0{,}00360$ & $0{,}12761\pm0{,}00435$ & Đ\\
+\ma{G} & $0{,}06561\pm0{,}00036$ & $0{,}06577\pm0{,}00030$ & Đ\\
+\ma{G2} & $0{,}00510\pm0{,}00005$ & $0{,}00510\pm0{,}00005$ & Đ\\
+\ma{Qm} & $1{,}22047\pm0{,}01657$ & $1{,}21044\pm0{,}01199$ & Đ\\
+\ma{abs_z} & $0{,}23881\pm0{,}00763$ & $0{,}23402\pm0{,}00821$ & C\\
+\ma{accept} & $0{,}38775\pm0{,}00176$ & $0{,}38639\pm0{,}00232$ & Đ\\
+\ma{binder} & $0{,}28061\pm0{,}02286$ & $0{,}28060\pm0{,}02588$ & C\\
+\ma{chi_A} & $0{,}00767\pm0{,}00021$ & $0{,}00781\pm0{,}00043$ & Đ\\
+\ma{chi_C} & $0{,}00234\pm0{,}00005$ & $0{,}00235\pm0{,}00004$ & Đ\\
+\ma{chi_G} & $0{,}00094\pm0{,}00002$ & $0{,}00092\pm0{,}00001$ & Đ\\
+\ma{chi_abs} & $0{,}02884\pm0{,}00101$ & $0{,}02721\pm0{,}00109$ & C\\
+\ma{chi_m} & $0{,}01853\pm0{,}00104$ & $0{,}01778\pm0{,}00083$ & Đ\\
+\ma{chi_z} & $0{,}09641\pm0{,}00497$ & $0{,}09192\pm0{,}00507$ & C\\
+\ma{corr1} & $0{,}42317\pm0{,}00600$ & $0{,}42740\pm0{,}00351$ & Đ\\
+\ma{corr2} & $0{,}23119\pm0{,}00612$ & $0{,}23562\pm0{,}00621$ & Đ\\
+\ma{corr3} & $0{,}37650\pm0{,}00414$ & $0{,}38257\pm0{,}00370$ & Đ\\\bottomrule
+\end{tabular}
+\src{Năng lượng theo meV/spin, bình phương năng lượng theo đơn vị bình phương, dao động từ theo meV$^{-1}$ và nhiệt dung theo meV/(spin K).}\end{table}
+\duong{results/M09/backend_comparison/sampling.csv}
+\clearpage
+\section{Tương quan, năng lượng và định hướng}
+Các trường bắt đầu bằng corr là tương quan, en là năng lượng mỗi lớp. Các trường ea, ex và et lần lượt là dị hướng, trao đổi và toàn phần ở lịch đo thưa. Trường e dùng lịch đo năng lượng thông thường. Vì vậy cờ của e và et có thể khác nhau trong cùng lần chạy.
+\begin{table}[H]\bang\caption{Kết quả đối chứng độc lập, nhóm 2}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Trường & Octave & Numba & Cờ\\\midrule
+\ma{corr4} & $0{,}17988\pm0{,}00615$ & $0{,}18464\pm0{,}00618$ & Đ\\
+\ma{corr5} & $0{,}19713\pm0{,}00580$ & $0{,}20163\pm0{,}00590$ & Đ\\
+\ma{e} & $-44{,}45668\pm0{,}28473$ & $-44{,}66785\pm0{,}25075$ & Đ\\
+\ma{e2} & $2045{,}16520\pm25{,}15678$ & $2062{,}33400\pm20{,}86559$ & Đ\\
+\ma{ea} & $-0{,}08368\pm0{,}00079$ & $-0{,}08257\pm0{,}00078$ & C\\
+\ma{en1} & $-29{,}40944\pm0{,}41717$ & $-29{,}70365\pm0{,}24379$ & C\\
+\ma{en2} & $-4{,}83781\pm0{,}12802$ & $-4{,}93064\pm0{,}12992$ & Đ\\
+\ma{en3} & $-11{,}36213\pm0{,}12505$ & $-11{,}54513\pm0{,}11167$ & Đ\\
+\ma{en4} & $5{,}36475\pm0{,}18355$ & $5{,}50674\pm0{,}18418$ & Đ\\
+\ma{en5} & $-4{,}12006\pm0{,}12113$ & $-4{,}21403\pm0{,}12341$ & Đ\\
+\ma{et} & $-44{,}44838\pm0{,}50984$ & $-44{,}96929\pm0{,}37437$ & C\\
+\ma{ex} & $-44{,}36469\pm0{,}50972$ & $-44{,}88672\pm0{,}37458$ & C\\
+\ma{m} & $0{,}46325\pm0{,}00572$ & $0{,}46935\pm0{,}00530$ & Đ\\
+\ma{m2} & $0{,}23020\pm0{,}00478$ & $0{,}23525\pm0{,}00460$ & Đ\\
+\ma{m4} & $0{,}06467\pm0{,}00213$ & $0{,}06699\pm0{,}00212$ & Đ\\
+\ma{mz} & $0{,}01297\pm0{,}02075$ & $-0{,}01753\pm0{,}03424$ & C\\
+\ma{mz2} & $0{,}08130\pm0{,}00421$ & $0{,}07766\pm0{,}00443$ & C\\
+\ma{mz4} & $0{,}01427\pm0{,}00114$ & $0{,}01302\pm0{,}00114$ & Đ\\
+\ma{orient} & $0{,}51150\pm0{,}01358$ & $0{,}49780\pm0{,}01561$ & C\\
+\ma{q2norm} & $0{,}04289\pm0{,}00155$ & $0{,}04258\pm0{,}00175$ & Đ\\\bottomrule
+\end{tabular}
+\src{Năng lượng theo meV/spin, bình phương năng lượng theo đơn vị bình phương, dao động từ theo meV$^{-1}$ và nhiệt dung theo meV/(spin K).}\end{table}
+\duong{results/M09/backend_comparison/sampling.csv}
+\chapter{BẢNG NHIỆT ĐỘ VÀ ĐỘ BẤT ĐỊNH}
+\section{Lưới EX05 với L=8}
+Ba chuỗi độc lập tại mỗi nút, đầu FM, bộ giải Numba. Dấu $\dagger$ chỉ một kênh chưa đạt tiêu chí riêng tại nút đó. Giá trị không gắn dấu vẫn phải kiểm tra hai điểm kề trước khi dùng làm đỉnh. Bảng trình bày trung bình và một SE, theo thứ tự từ thấp lên cao.
+\begin{table}[H]\bang\caption{Biên độ và dao động ở $L=8$}
+\begin{tabular}{@{}lrrr@{}}\toprule
+K & $\langle m\rangle$ & $\chi_m$ (meV$^{-1}$) & $C_V$\\\midrule
+575 & $0{,}4753\pm0{,}0017$ & $0{,}0417\pm0{,}0043$ & $0{,}1737\pm0{,}0022$\\
+585 & $0{,}4549\pm0{,}0017$ & $0{,}0453\pm0{,}0022$ & $0{,}1782\pm0{,}0036$$^{\dagger}$\\
+590 & $0{,}4365\pm0{,}0020$ & $0{,}0527\pm0{,}0032$ & $0{,}1843\pm0{,}0027$\\
+595 & $0{,}4211\pm0{,}0021$ & $0{,}0594\pm0{,}0029$ & $0{,}1822\pm0{,}0030$\\
+600 & $0{,}4104\pm0{,}0024$ & $0{,}0538\pm0{,}0030$ & $0{,}1795\pm0{,}0025$\\
+605 & $0{,}3951\pm0{,}0022$ & $0{,}0609\pm0{,}0030$ & $0{,}1831\pm0{,}0027$\\
+610 & $0{,}3777\pm0{,}0026$ & $0{,}0688\pm0{,}0024$ & $0{,}1807\pm0{,}0026$\\
+615 & $0{,}3643\pm0{,}0025$ & $0{,}0689\pm0{,}0025$ & $0{,}1790\pm0{,}0025$\\
+620 & $0{,}3431\pm0{,}0022$ & $0{,}0733\pm0{,}0018$ & $0{,}1770\pm0{,}0022$\\
+625 & $0{,}3329\pm0{,}0022$ & $0{,}0752\pm0{,}0023$ & $0{,}1729\pm0{,}0031$\\
+630 & $0{,}3232\pm0{,}0021$ & $0{,}0693\pm0{,}0020$ & $0{,}1665\pm0{,}0019$\\
+635 & $0{,}3044\pm0{,}0022$ & $0{,}0737\pm0{,}0017$ & $0{,}1618\pm0{,}0017$\\
+640 & $0{,}2884\pm0{,}0030$ & $0{,}0698\pm0{,}0017$ & $0{,}1533\pm0{,}0017$\\
+645 & $0{,}2742\pm0{,}0021$ & $0{,}0717\pm0{,}0015$ & $0{,}1485\pm0{,}0020$\\
+650 & $0{,}2636\pm0{,}0027$ & $0{,}0686\pm0{,}0013$ & $0{,}1448\pm0{,}0018$\\
+655 & $0{,}2504\pm0{,}0017$ & $0{,}0646\pm0{,}0012$ & $0{,}1359\pm0{,}0017$\\
+675 & $0{,}2130\pm0{,}0019$ & $0{,}0525\pm0{,}0008$ & $0{,}1125\pm0{,}0013$\\\bottomrule
+\end{tabular}
+\src{$C_V$ theo meV/(spin K). Số đã làm tròn, tìm đỉnh trên số gốc.}\end{table}
+\begin{table}[H]\bang\caption{Lịch và độ tin cậy ở $L=8$}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+K & Seed đầu & Bỏ đầu & Đo & ESS $\chi_m$ & $\langle e\rangle$\\\midrule
+575 & 50010 & 20000 & 50000 & $437{,}7$ & $-48{,}418\pm0{,}056$\\
+585 & 50300 & 20000 & 50000 & $422{,}7$ & $-46{,}789\pm0{,}052$$^{\dagger}$\\
+590 & 50700 & 20000 & 50000 & $363{,}4$ & $-45{,}666\pm0{,}060$\\
+595 & 50303 & 20000 & 50000 & $363{,}7$ & $-44{,}803\pm0{,}058$\\
+600 & 50013 & 20000 & 50000 & $542{,}4$ & $-43{,}909\pm0{,}074$\\
+605 & 50306 & 20000 & 50000 & $401{,}2$ & $-42{,}983\pm0{,}067$\\
+610 & 50703 & 20000 & 50000 & $483{,}4$ & $-42{,}105\pm0{,}068$\\
+615 & 50309 & 20000 & 50000 & $358{,}6$ & $-41{,}211\pm0{,}073$\\
+620 & 50706 & 20000 & 50000 & $386{,}5$ & $-40{,}134\pm0{,}055$\\
+625 & 50000 & 20000 & 50000 & $386{,}9$ & $-39{,}386\pm0{,}051$\\
+630 & 50709 & 20000 & 50000 & $537{,}4$ & $-38{,}625\pm0{,}070$\\
+635 & 50312 & 20000 & 50000 & $408{,}2$ & $-37{,}727\pm0{,}049$\\
+640 & 50712 & 20000 & 50000 & $475{,}3$ & $-36{,}828\pm0{,}055$\\
+645 & 50315 & 20000 & 50000 & $588{,}2$ & $-36{,}107\pm0{,}049$\\
+650 & 50016 & 20000 & 50000 & $614{,}8$ & $-35{,}404\pm0{,}050$\\
+655 & 50318 & 20000 & 50000 & $646{,}8$ & $-34{,}648\pm0{,}048$\\
+675 & 50019 & 20000 & 50000 & $727{,}3$ & $-32{,}196\pm0{,}054$\\\bottomrule
+\end{tabular}
+\src{Số sweep theo từng chuỗi. ESS nhỏ nhất của các kênh dùng cho $\chi_m$. Năng lượng theo meV/spin.}\end{table}
+\duong{results/M09/baseline_completion/grid.csv}
+\clearpage
+\section{Lưới EX05 với L=12}
+Ba chuỗi độc lập tại mỗi nút, đầu FM, bộ giải Numba. Dấu $\dagger$ chỉ một kênh chưa đạt tiêu chí riêng tại nút đó. Giá trị không gắn dấu vẫn phải kiểm tra hai điểm kề trước khi dùng làm đỉnh. Bảng trình bày trung bình và một SE, theo thứ tự từ thấp lên cao.
+\begin{table}[H]\bang\caption{Biên độ và dao động ở $L=12$}
+\begin{tabular}{@{}lrrr@{}}\toprule
+K & $\langle m\rangle$ & $\chi_m$ (meV$^{-1}$) & $C_V$\\\midrule
+575 & $0{,}4549\pm0{,}0016$ & $0{,}0645\pm0{,}0047$ & $0{,}1873\pm0{,}0032$\\
+600 & $0{,}3790\pm0{,}0016$ & $0{,}0995\pm0{,}0066$ & $0{,}1982\pm0{,}0046$\\
+605 & $0{,}3575\pm0{,}0023$ & $0{,}1248\pm0{,}0090$ & $0{,}2062\pm0{,}0044$\\
+610 & $0{,}3373\pm0{,}0026$ & $0{,}1326\pm0{,}0069$ & $0{,}2092\pm0{,}0035$\\
+615 & $0{,}3112\pm0{,}0030$ & $0{,}1613\pm0{,}0080$ & $0{,}2103\pm0{,}0031$\\
+620 & $0{,}2945\pm0{,}0026$ & $0{,}1547\pm0{,}0062$ & $0{,}1985\pm0{,}0037$\\
+625 & $0{,}2725\pm0{,}0029$ & $0{,}1615\pm0{,}0061$ & $0{,}1941\pm0{,}0028$\\
+630 & $0{,}2498\pm0{,}0025$ & $0{,}1625\pm0{,}0051$ & $0{,}1827\pm0{,}0030$\\
+635 & $0{,}2281\pm0{,}0040$ & $0{,}1636\pm0{,}0082$ & $0{,}1750\pm0{,}0042$\\
+640 & $0{,}2121\pm0{,}0024$ & $0{,}1476\pm0{,}0044$ & $0{,}1613\pm0{,}0025$\\
+645 & $0{,}1952\pm0{,}0056$ & $0{,}1419\pm0{,}0037$ & $0{,}1522\pm0{,}0037$\\
+650 & $0{,}1798\pm0{,}0022$ & $0{,}1281\pm0{,}0033$ & $0{,}1390\pm0{,}0021$\\
+675 & $0{,}1303\pm0{,}0012$ & $0{,}0773\pm0{,}0013$ & $0{,}1004\pm0{,}0010$\\\bottomrule
+\end{tabular}
+\src{$C_V$ theo meV/(spin K). Số đã làm tròn, tìm đỉnh trên số gốc.}\end{table}
+\begin{table}[H]\bang\caption{Lịch và độ tin cậy ở $L=12$}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+K & Seed đầu & Bỏ đầu & Đo & ESS $\chi_m$ & $\langle e\rangle$\\\midrule
+575 & 50100 & 20000 & 50000 & $227{,}1$ & $-48{,}001\pm0{,}046$\\
+600 & 50103 & 20000 & 50000 & $235{,}6$ & $-43{,}283\pm0{,}030$\\
+605 & 50400 & 20000 & 50000 & $176{,}2$ & $-42{,}247\pm0{,}040$\\
+610 & 50800 & 20000 & 50000 & $153{,}9$ & $-41{,}161\pm0{,}047$\\
+615 & 50403 & 20000 & 50000 & $147{,}2$ & $-40{,}135\pm0{,}056$\\
+620 & 50803 & 20000 & 50000 & $177{,}1$ & $-39{,}174\pm0{,}044$\\
+625 & 50106 & 20000 & 50000 & $157{,}5$ & $-38{,}241\pm0{,}048$\\
+630 & 50806 & 20000 & 50000 & $178{,}3$ & $-37{,}264\pm0{,}041$\\
+635 & 50406 & 20000 & 50000 & $161{,}9$ & $-36{,}351\pm0{,}047$\\
+640 & 50809 & 20000 & 50000 & $233{,}7$ & $-35{,}545\pm0{,}039$\\
+645 & 50409 & 20000 & 50000 & $313{,}5$ & $-34{,}777\pm0{,}079$\\
+650 & 50109 & 20000 & 50000 & $320{,}9$ & $-34{,}036\pm0{,}036$\\
+675 & 50112 & 20000 & 50000 & $421{,}1$ & $-31{,}064\pm0{,}019$\\\bottomrule
+\end{tabular}
+\src{Số sweep theo từng chuỗi. ESS nhỏ nhất của các kênh dùng cho $\chi_m$. Năng lượng theo meV/spin.}\end{table}
+\duong{results/M09/baseline_completion/grid.csv}
+\clearpage
+\section{Lưới EX05 với L=16}
+Ba chuỗi độc lập tại mỗi nút, đầu FM, bộ giải Numba. Dấu $\dagger$ chỉ một kênh chưa đạt tiêu chí riêng tại nút đó. Giá trị không gắn dấu vẫn phải kiểm tra hai điểm kề trước khi dùng làm đỉnh. Bảng trình bày trung bình và một SE, theo thứ tự từ thấp lên cao.
+\begin{table}[H]\bang\caption{Biên độ và dao động ở $L=16$}
+\begin{tabular}{@{}lrrr@{}}\toprule
+K & $\langle m\rangle$ & $\chi_m$ (meV$^{-1}$) & $C_V$\\\midrule
+575 & $0{,}4485\pm0{,}0011$ & $0{,}0652\pm0{,}0034$ & $0{,}1814\pm0{,}0022$\\
+600 & $0{,}3683\pm0{,}0019$ & $0{,}1124\pm0{,}0065$ & $0{,}2022\pm0{,}0031$\\
+615 & $0{,}2927\pm0{,}0025$ & $0{,}2125\pm0{,}0186$ & $0{,}2131\pm0{,}0038$\\
+620 & $0{,}2631\pm0{,}0021$ & $0{,}2775\pm0{,}0174$ & $0{,}2145\pm0{,}0031$\\
+625 & $0{,}2319\pm0{,}0036$ & $0{,}2957\pm0{,}0337$ & $0{,}2054\pm0{,}0037$\\
+630 & $0{,}2051\pm0{,}0024$ & $0{,}2913\pm0{,}0079$ & $0{,}1942\pm0{,}0024$\\
+635 & $0{,}1812\pm0{,}0028$ & $0{,}2571\pm0{,}0086$ & $0{,}1735\pm0{,}0030$\\
+650 & $0{,}1290\pm0{,}0017$ & $0{,}1702\pm0{,}0047$ & $0{,}1305\pm0{,}0018$\\
+675 & $0{,}0838\pm0{,}0009$ & $0{,}0848\pm0{,}0027$ & $0{,}0904\pm0{,}0010$\\\bottomrule
+\end{tabular}
+\src{$C_V$ theo meV/(spin K). Số đã làm tròn, tìm đỉnh trên số gốc.}\end{table}
+\begin{table}[H]\bang\caption{Lịch và độ tin cậy ở $L=16$}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+K & Seed đầu & Bỏ đầu & Đo & ESS $\chi_m$ & $\langle e\rangle$\\\midrule
+575 & 50210 & 20000 & 50000 & $180{,}6$ & $-47{,}907\pm0{,}018$\\
+600 & 50213 & 20000 & 50000 & $119{,}1$ & $-43{,}056\pm0{,}036$\\
+615 & 50600 & 20000 & 50000 & $111{,}5$ & $-39{,}883\pm0{,}031$\\
+620 & 60060 & 40000 & 100000 & $201{,}6$ & $-38{,}751\pm0{,}026$\\
+625 & 50200 & 20000 & 50000 & $121{,}6$ & $-37{,}694\pm0{,}032$\\
+630 & 71000 & 40000 & 100000 & $172{,}8$ & $-36{,}738\pm0{,}025$\\
+635 & 50603 & 20000 & 50000 & $111{,}8$ & $-35{,}793\pm0{,}032$\\
+650 & 50203 & 20000 & 50000 & $227{,}3$ & $-33{,}509\pm0{,}023$\\
+675 & 50220 & 20000 & 50000 & $453{,}1$ & $-30{,}770\pm0{,}014$\\\bottomrule
+\end{tabular}
+\src{Số sweep theo từng chuỗi. ESS nhỏ nhất của các kênh dùng cho $\chi_m$. Năng lượng theo meV/spin.}\end{table}
+\duong{results/M09/baseline_completion/grid.csv}
+\clearpage
+\section{Lưới EX05 với L=20}
+Ba chuỗi độc lập tại mỗi nút, đầu FM, bộ giải Numba. Dấu $\dagger$ chỉ một kênh chưa đạt tiêu chí riêng tại nút đó. Giá trị không gắn dấu vẫn phải kiểm tra hai điểm kề trước khi dùng làm đỉnh. Bảng trình bày trung bình và một SE, theo thứ tự từ thấp lên cao.
+\begin{table}[H]\bang\caption{Biên độ và dao động ở $L=20$}
+\begin{tabular}{@{}lrrr@{}}\toprule
+K & $\langle m\rangle$ & $\chi_m$ (meV$^{-1}$) & $C_V$\\\midrule
+615 & $0{,}2826\pm0{,}0018$ & $0{,}2827\pm0{,}0159$ & $0{,}2244\pm0{,}0032$\\
+625 & $0{,}2106\pm0{,}0017$ & $0{,}4069\pm0{,}0258$ & $0{,}2155\pm0{,}0050$\\
+635 & $0{,}1448\pm0{,}0030$ & $0{,}3916\pm0{,}0138$ & $0{,}1762\pm0{,}0024$\\
+645 & $0{,}1053\pm0{,}0019$ & $0{,}2406\pm0{,}0057$ & $0{,}1343\pm0{,}0029$\\\bottomrule
+\end{tabular}
+\src{$C_V$ theo meV/(spin K). Số đã làm tròn, tìm đỉnh trên số gốc.}\end{table}
+\begin{table}[H]\bang\caption{Lịch và độ tin cậy ở $L=20$}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+K & Seed đầu & Bỏ đầu & Đo & ESS $\chi_m$ & $\langle e\rangle$\\\midrule
+615 & 81001 & 80000 & 200000 & $312{,}5$ & $-39{,}743\pm0{,}024$\\
+625 & 71009 & 40000 & 100000 & $189{,}8$ & $-37{,}488\pm0{,}017$\\
+635 & 71012 & 40000 & 100000 & $206{,}9$ & $-35{,}508\pm0{,}019$\\
+645 & 91000 & 40000 & 100000 & $213{,}8$ & $-33{,}947\pm0{,}020$\\\bottomrule
+\end{tabular}
+\src{Số sweep theo từng chuỗi. ESS nhỏ nhất của các kênh dùng cho $\chi_m$. Năng lượng theo meV/spin.}\end{table}
+\duong{results/M09/baseline_completion/grid.csv}
+\phan{Kiểm tra lịch không đồng nhất}
+Ở 615 K lịch dài gấp đôi các nút còn lại. Mỗi nút được ước lượng riêng, không gộp các cấu hình từ những nhiệt độ khác nhau theo số mẫu. Nếu ghép tất cả chuỗi thành một bảng rồi lấy trung bình không phân nhóm, nút 615 K sẽ có trọng số cao bất hợp lý trong mô tả đường nhiệt.
+\chapter{DỮ LIỆU PHÂN BIỆT CÁC CƠ CHẾ}
+\section{Điều kiện chọn cực đại khi thay đổi liên kết}
+Các dòng dưới dùng mã lo cho hệ số 0,9 và hi cho hệ số 1,1. Dùng số nhân đối với cả hệ số âm. Các xác suất biên là tần suất chọn một trong hai nút ngoài cùng trong 1.500 lần lấy mẫu lại. Cửa sổ lưới phụ được xác định sau quét thô.
+\begin{table}[H]\bang\caption{Toàn bộ cửa sổ năm nút của phép đo độ nhạy}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$L$ & Hệ & Bước & Nút (K) & Đỉnh & Biên (\%)\\\midrule
+8 & EX05 & 10 & 605, 615, 625, 635, 645 & 625 & $4{,}20$\\
+8 & EX05 & 5 & 615, 620, 625, 630, 635 & 625 & $25{,}80$\\
+8 & J4hi & 10 & 575, 585, 595, 605, 615 & 595 & $9{,}40$\\
+8 & J4hi & 5 & 585, 590, 595, 600, 605 & 590 & $0{,}00$\\
+8 & J4lo & 10 & 635, 645, 655, 665, 675 & 655 & $8{,}73$\\
+8 & J4lo & 5 & 645, 650, 655, 660, 665 & 655 & $30{,}40$\\
+8 & J5hi & 10 & 635, 645, 655, 665, 675 & 645 & $0{,}27$\\
+8 & J5hi & 5 & 635, 640, 645, 650, 655 & 645 & $16{,}73$\\
+8 & J5lo & 10 & 575, 585, 595, 605, 615 & 605 & $4{,}27$\\
+8 & J5lo & 5 & 595, 600, 605, 610, 615 & 605 & $39{,}27$\\
+12 & EX05 & 10 & 605, 615, 625, 635, 645 & 635 & $0{,}00$\\
+12 & EX05 & 5 & 625, 630, 635, 640, 645 & 635 & $26{,}07$\\
+12 & J4hi & 10 & 575, 585, 595, 605, 615 & 595 & $1{,}00$\\
+12 & J4lo & 10 & 635, 645, 655, 665, 675 & 665 & $1{,}33$\\
+12 & J5hi & 10 & 635, 645, 655, 665, 675 & 655 & $6{,}13$\\
+12 & J5lo & 10 & 575, 585, 595, 605, 615 & 605 & $0{,}07$\\\bottomrule
+\end{tabular}
+\src{Số nhiệt độ theo K. Đỉnh nền ở đây được chọn trên cửa sổ tương ứng, khác đường nền đầy đủ của phụ lục trước.}\end{table}
+\duong{results/M09/exchange_sensitivity/peaks.csv}
+\phan{Ví dụ đọc hàng nền}
+Khi chỉ xét các nút của lưới đáp ứng, khoảng chọn của mô hình nền có thể rộng hơn so với lúc có đủ lưới nhiệt. Với $L=8$, bước 10 K, đỉnh nền là 625 K nhưng khoảng lấy mẫu là 625–645 K. Việc đưa khoảng 620–635 K từ lưới nền đầy đủ vào phép tính sai số của độ nhạy sẽ trộn hai phép thiết kế khác nhau.
+\clearpage\section{Đối chiếu lớp cạnh tranh, nhóm 1}
+\begin{table}[H]\bang\caption{Tương quan và năng lượng lớp bốn, nhóm 1}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Hệ & $L$ & K & Seed đầu & $C_4$ & $e_4$\\\midrule
+EX04 & 8 & 300 & 93150 & $-0{,}6568\pm0{,}0008$ & $-19{,}589\pm0{,}024$\\
+EX04 & 8 & 600 & 93153 & $-0{,}1534\pm0{,}0018$$^{\dagger}$ & $-4{,}575\pm0{,}053$$^{\dagger}$\\
+EX04 & 8 & 700 & 93156 & $-0{,}0562\pm0{,}0007$ & $-1{,}676\pm0{,}022$\\
+EX05 & 4 & 625 & 94021 & $0{,}1846\pm0{,}0062$ & $5{,}507\pm0{,}184$\\
+EX05 & 8 & 100 & 93100 & $0{,}8974\pm0{,}0003$ & $26{,}763\pm0{,}008$\\
+EX05 & 8 & 300 & 93103 & $0{,}6763\pm0{,}0010$ & $20{,}171\pm0{,}029$\\
+EX05 & 8 & 500 & 93106 & $0{,}4040\pm0{,}0012$ & $12{,}049\pm0{,}035$\\
+EX05 & 8 & 575 & 93109 & $0{,}2683\pm0{,}0011$ & $8{,}000\pm0{,}033$\\
+EX05 & 8 & 600 & 93112 & $0{,}2126\pm0{,}0022$ & $6{,}341\pm0{,}065$\\
+EX05 & 8 & 625 & 93006 & $0{,}1581\pm0{,}0010$ & $4{,}714\pm0{,}031$\\
+EX05 & 8 & 625 & 93000 & $0{,}1599\pm0{,}0010$ & $4{,}768\pm0{,}031$\\
+EX05 & 8 & 625 & 93003 & $0{,}1578\pm0{,}0009$ & $4{,}706\pm0{,}028$\\
+EX05 & 8 & 650 & 93115 & $0{,}1153\pm0{,}0014$ & $3{,}439\pm0{,}041$\\
+EX05 & 8 & 700 & 93118 & $0{,}0622\pm0{,}0007$ & $1{,}854\pm0{,}022$\\
+EX05 & 8 & 900 & 93121 & $0{,}0101\pm0{,}0004$ & $0{,}302\pm0{,}011$\\
+EX05 & 20 & 645 & 91000 & $0{,}0949\pm0{,}0004$ & $2{,}830\pm0{,}011$\\
+EX05 & 4 & 625 & 94001 & $0{,}1799\pm0{,}0062$ & $5{,}365\pm0{,}184$\\
+J4hi & 8 & 585 & 92053 & $0{,}1698\pm0{,}0013$ & $5{,}572\pm0{,}042$\\
+J4hi & 8 & 590 & 95010 & $0{,}1567\pm0{,}0011$ & $5{,}141\pm0{,}035$\\
+J4hi & 8 & 595 & 92056 & $0{,}1474\pm0{,}0011$ & $4{,}835\pm0{,}037$\\
+J4hi & 8 & 600 & 95013 & $0{,}1374\pm0{,}0011$ & $4{,}508\pm0{,}036$\\\bottomrule
+\end{tabular}
+\src{Numba, mỗi 25 sweep. $e_4$ theo meV/spin. Dấu $\dagger$ chỉ kênh chưa kết luận. Mỗi giá trị đi kèm một SE.}\end{table}
+Theo dõi EX04 ở 600 K cần phân biệt cờ của từng tương quan với cờ kiểm tra tổng. Năng lượng lớp bốn vẫn được tính từ đúng tích vô hướng của cấu hình dù chuỗi chưa lấy mẫu đủ. Các dòng cùng nhiệt độ nhưng seed khác thuộc các nhóm độc lập hoặc khác trạng thái đầu, được giữ nguyên theo bảng gốc.
+\duong{results/M09/tables/05_correlations.csv}
+\duong{results/M09/tables/06_energies.csv}
+\clearpage\section{Đối chiếu lớp cạnh tranh, nhóm 2}
+\begin{table}[H]\bang\caption{Tương quan và năng lượng lớp bốn, nhóm 2}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Hệ & $L$ & K & Seed đầu & $C_4$ & $e_4$\\\midrule
+J4hi & 8 & 605 & 92059 & $0{,}1298\pm0{,}0009$ & $4{,}257\pm0{,}029$\\
+J4hi & 8 & 615 & 92062 & $0{,}1123\pm0{,}0015$ & $3{,}684\pm0{,}050$\\
+J4hi & 12 & 575 & 92450 & $0{,}1870\pm0{,}0008$ & $6{,}135\pm0{,}026$\\
+J4hi & 12 & 585 & 92453 & $0{,}1613\pm0{,}0014$ & $5{,}290\pm0{,}045$\\
+J4hi & 12 & 595 & 92456 & $0{,}1354\pm0{,}0008$ & $4{,}441\pm0{,}027$\\
+J4hi & 12 & 605 & 92459 & $0{,}1148\pm0{,}0008$ & $3{,}765\pm0{,}025$\\
+J4hi & 12 & 615 & 92462 & $0{,}0961\pm0{,}0006$ & $3{,}152\pm0{,}019$\\
+J4lo & 8 & 635 & 92000 & $0{,}2026\pm0{,}0010$ & $5{,}439\pm0{,}027$\\
+J4lo & 8 & 645 & 92003 & $0{,}1801\pm0{,}0012$ & $4{,}834\pm0{,}033$\\
+J4lo & 8 & 650 & 95000 & $0{,}1738\pm0{,}0009$ & $4{,}665\pm0{,}023$\\
+J4lo & 8 & 655 & 92006 & $0{,}1608\pm0{,}0013$ & $4{,}317\pm0{,}034$\\
+J4lo & 8 & 660 & 95003 & $0{,}1538\pm0{,}0009$ & $4{,}128\pm0{,}025$\\
+J4lo & 8 & 665 & 92009 & $0{,}1444\pm0{,}0010$ & $3{,}875\pm0{,}027$\\
+J4lo & 12 & 635 & 92400 & $0{,}1955\pm0{,}0007$ & $5{,}248\pm0{,}018$\\
+J4lo & 12 & 645 & 92403 & $0{,}1715\pm0{,}0008$ & $4{,}602\pm0{,}022$\\
+J4lo & 12 & 655 & 92406 & $0{,}1489\pm0{,}0008$ & $3{,}997\pm0{,}020$\\
+J4lo & 12 & 665 & 92409 & $0{,}1278\pm0{,}0008$ & $3{,}430\pm0{,}022$\\
+J4lo & 12 & 675 & 92412 & $0{,}1097\pm0{,}0010$ & $2{,}946\pm0{,}026$\\
+J5hi & 8 & 635 & 92150 & $0{,}1815\pm0{,}0010$ & $5{,}412\pm0{,}030$\\
+J5hi & 8 & 640 & 95030 & $0{,}1715\pm0{,}0019$ & $5{,}114\pm0{,}057$\\
+J5hi & 8 & 645 & 92153 & $0{,}1607\pm0{,}0010$ & $4{,}794\pm0{,}029$\\\bottomrule
+\end{tabular}
+\src{Numba, mỗi 25 sweep. $e_4$ theo meV/spin. Dấu $\dagger$ chỉ kênh chưa kết luận. Mỗi giá trị đi kèm một SE.}\end{table}
+Khi so giữa các hệ số nhân, phải thay cả hệ số nhân trong biểu thức năng lượng. Lấy hệ số nền nhân trực tiếp với tương quan J4hi sẽ cho sai độ lớn dù dấu có thể đúng. Chỉ các hàng cùng kích thước và nhiệt độ mới tách được ảnh hưởng của hai biến này.
+\duong{results/M09/tables/05_correlations.csv}
+\duong{results/M09/tables/06_energies.csv}
+\clearpage\section{Đối chiếu lớp cạnh tranh, nhóm 3}
+\begin{table}[H]\bang\caption{Tương quan và năng lượng lớp bốn, nhóm 3}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Hệ & $L$ & K & Seed đầu & $C_4$ & $e_4$\\\midrule
+J5hi & 8 & 650 & 95033 & $0{,}1518\pm0{,}0018$ & $4{,}528\pm0{,}055$\\
+J5hi & 8 & 655 & 92156 & $0{,}1430\pm0{,}0011$ & $4{,}265\pm0{,}031$\\
+J5hi & 8 & 665 & 92159 & $0{,}1266\pm0{,}0009$ & $3{,}775\pm0{,}026$\\
+J5hi & 12 & 635 & 92550 & $0{,}1707\pm0{,}0007$ & $5{,}090\pm0{,}022$\\
+J5hi & 12 & 645 & 92553 & $0{,}1490\pm0{,}0008$ & $4{,}445\pm0{,}025$\\
+J5hi & 12 & 655 & 92556 & $0{,}1274\pm0{,}0007$ & $3{,}799\pm0{,}020$\\
+J5hi & 12 & 665 & 92559 & $0{,}1089\pm0{,}0006$ & $3{,}248\pm0{,}018$\\
+J5hi & 12 & 675 & 92562 & $0{,}0943\pm0{,}0005$ & $2{,}812\pm0{,}015$\\
+J5lo & 8 & 585 & 92103 & $0{,}1961\pm0{,}0011$ & $5{,}849\pm0{,}034$\\
+J5lo & 8 & 595 & 92106 & $0{,}1734\pm0{,}0012$ & $5{,}172\pm0{,}037$\\
+J5lo & 8 & 600 & 95020 & $0{,}1618\pm0{,}0011$ & $4{,}826\pm0{,}032$\\
+J5lo & 8 & 600 & 96000 & $0{,}1631\pm0{,}0007$ & $4{,}863\pm0{,}019$\\
+J5lo & 8 & 605 & 92109 & $0{,}1509\pm0{,}0010$ & $4{,}499\pm0{,}029$\\
+J5lo & 8 & 610 & 95023 & $0{,}1418\pm0{,}0011$ & $4{,}229\pm0{,}031$\\
+J5lo & 8 & 615 & 92112 & $0{,}1341\pm0{,}0009$ & $4{,}000\pm0{,}027$\\
+J5lo & 12 & 575 & 92500 & $0{,}2167\pm0{,}0010$ & $6{,}463\pm0{,}029$\\
+J5lo & 12 & 585 & 92503 & $0{,}1911\pm0{,}0014$ & $5{,}699\pm0{,}041$\\
+J5lo & 12 & 595 & 92506 & $0{,}1652\pm0{,}0009$ & $4{,}926\pm0{,}028$\\
+J5lo & 12 & 605 & 92509 & $0{,}1399\pm0{,}0008$ & $4{,}172\pm0{,}023$\\
+J5lo & 12 & 615 & 92512 & $0{,}1190\pm0{,}0006$ & $3{,}549\pm0{,}019$\\\bottomrule
+\end{tabular}
+\src{Numba, mỗi 25 sweep. $e_4$ theo meV/spin. Dấu $\dagger$ chỉ kênh chưa kết luận. Mỗi giá trị đi kèm một SE.}\end{table}
+Các thay đổi của lớp năm vẫn có thể làm năng lượng lớp bốn dịch chuyển do các liên kết cùng tác động lên spin. Muốn xác định hiệu giữa hai mô hình phải dùng các nhóm độc lập. Trong cùng mô hình, hiệu hai lớp được đo theo từng cấu hình để giữ hiệp phương sai.
+\duong{results/M09/tables/05_correlations.csv}
+\duong{results/M09/tables/06_energies.csv}
+\chapter{MÃ THAM CHIẾU VÀ TÁI LẬP}
+Các đoạn mã dưới được lấy từ phiên bản \ma{434bf53}. Các lệnh kiểm tra là một phần của giao diện dữ liệu. Khi điều kiện sai, phải dừng để xem đơn vị và cấu hình trước khi giải thích một con số đầu ra.
+\section{Bộ nạp và lựa chọn tham số}
+Bắt đầu từ mã bộ vật liệu, kiểm tra các trường và tách dữ liệu cấu trúc khỏi tương tác.
+\duong{matlab/load_material_data.m}
+\code{matlab/load_material_data}{1}{40}
+\clearpage
+\section{Đọc bảng lớp và kiểm tra giá trị}
+Xem liên hệ giữa bội và khoảng cách. Các đại lượng đã chuẩn hóa được dùng chung cho mọi kích thước.
+\duong{matlab/load_material_data.m}
+\code{matlab/load_material_data}{41}{80}
+\clearpage
+\section{Lập bảng độ dời tuần hoàn}
+Các dòng 13–19 xác định thứ tự cột của bảng ở phụ lục đầu.
+\duong{matlab/build_neighbors.m}
+\code{matlab/build_neighbors}{1}{45}
+\clearpage
+\section{Một sweep đầy đủ}
+Các nhánh sinh số khác nhau cùng đi tới một phép cập nhật cục bộ.
+\duong{matlab/metropolis_sweep.m}
+\code{matlab/metropolis_sweep}{1}{55}
+\clearpage
+\section{Khôi phục hoặc tạo trạng thái ban đầu}
+Chỉ số đo đã lưu phải thống nhất với số sweep hoàn thành trước khi đọc tiếp.
+\duong{matlab/run_temperature.m}
+\code{matlab/run_temperature}{45}{82}
+\clearpage
+\section{Cửa sổ đo và lưu dữ liệu}
+Các phép đo sau cân bằng được ghi ở đúng bội của khoảng lấy mẫu.
+\duong{matlab/run_temperature.m}
+\code{matlab/run_temperature}{84}{119}
+\clearpage
+\section{Mômen trên chuỗi đã ghi}
+Kiểm tra đơn vị qua hệ số quy đổi và nhận biết các kênh dọc trục.
+\duong{matlab/calculate_observables.m}
+\code{matlab/calculate_observables}{59}{108}
+\clearpage
+\section{Tương quan, năng lượng và phổ}
+Kiểm tra vectơ sóng trước khi dùng hệ số cấu trúc.
+\duong{simulations/M09_scientific_contribution/shell9.m}
+\code{shell9}{1}{27}
+\clearpage
+\section{Kiểm tra phép phân rã}
+Giữ cùng cấu hình chuẩn cho hai cách tính và xác định từng cột cần so.
+\duong{simulations/M09_scientific_contribution/check9.m}
+\code{check9}{1}{33}
+\clearpage
+\section{Chuỗi Octave đối chứng M09}
+Đây là mã của phép đối chứng độc lập, không phải cấu hình minh họa M10.
+\duong{simulations/M09_scientific_contribution/reference9.m}
+\code{reference9}{1}{40}
+\clearpage\section{Nhật ký và phạm vi có thể tái lập}
+Mã nền đã kiểm tra nằm tại kho \href{https://github.com/binhgiangday/MophongMCchoMn-Al-C/tree/434bf538c627f7a8d8807e7e0825017c339fc287}{MophongMCchoMn-Al-C} với định danh đầy đủ
+\begin{center}\ma{434bf538c627f7a8d8807e7e0825017c339fc287}\end{center}
+Nhánh tài liệu có thêm cấu hình minh họa và hồ sơ kiểm tra. Mã tính cùng dữ liệu ban đầu được bảo toàn. Để kiểm tra các bảng đã lưu trong một bản sao Git, chạy tại thư mục gốc
+\begin{Verbatim}[fontsize=\small]
+sha256sum -c results/M08/analysis.sha256
+sha256sum -c results/M09/analysis.sha256
+\end{Verbatim}
+Kết quả đối chiếu trong quá trình biên soạn là 51/51 và 120/120 tệp tương ứng. SHA-256 xác nhận các byte khớp danh sách kiểm. Nó không chứng minh thuật toán đúng hoặc tái lập lại được toàn bộ chuỗi.
+
+\phan{Dữ liệu nằm ngoài Git}
+\begin{table}[H]\bang\caption{Các tệp thô chưa có trong phiên làm việc}
+\begin{tabular}{@{}lrr@{}}\toprule
+Mốc & Tệp & Đầu SHA-256 dự kiến\\\midrule
+M04 & \ma{equilibration.zip} & \ma{e491ffb75f92}\\
+M04 & \ma{temperature_scan.zip} & \ma{64e814d1c6db}\\
+M04 & \ma{extended8.zip} & \ma{7fe1317d5cfb}\\
+M05 & \ma{raw_L4.zip} & \ma{6cf412c63000}\\
+M05 & \ma{raw_L8.zip} & \ma{922b07fc0e2f}\\
+M05 & \ma{raw_L12.zip} & \ma{f47d4eebadca}\\
+M05 & \ma{raw_L16.zip} & \ma{24416397b1a9}\\
+M06 & \ma{M06_raw.zip} & \ma{308aa133102c}\\
+M07 & \ma{M07_raw.zip} & \ma{d96d32bca388}\\
+M08 & \ma{M08_raw.zip} & \ma{e66f2e2fbebd}\\
+M09 & \ma{M09_raw.zip} & \ma{5eca9fb08818}\\
+M09 & \ma{M09_shell_samples.zip} & \ma{26613f4dd56d}\\\bottomrule
+\end{tabular}
+\src{Xem tệp ARCHIVES.md của M10 để lấy đủ 64 ký tự. Chưa kiểm lại 12 ZIP này.}\end{table}
+Khi chưa có tệp thô, có thể kiểm lại phép đổi đơn vị, chọn cực đại từ các bảng, tính đáp ứng và đối chiếu sai số đã công bố. Để tính lại mọi hàm tự tương quan hoặc kiểm tra từng lần thử cần đúng dữ liệu tương ứng. Demo nhỏ chỉ xác nhận quy trình chạy và đọc đầu ra.

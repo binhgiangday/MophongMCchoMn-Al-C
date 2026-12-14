@@ -1,0 +1,11 @@
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.log
+*.xdv
+*.fls
+*.fdb_latexmk

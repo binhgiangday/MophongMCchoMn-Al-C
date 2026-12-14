@@ -1,0 +1,90 @@
+\section{Không gian trạng thái và cân bằng nhiệt}
+\subsection{Chọn số thành phần của spin}
+Nếu chỉ giữ hai hình chiếu trên trục dễ, mỗi vị trí có hai trạng thái như trong mô hình Ising. Một đề xuất đảo dấu chuyển trực tiếp giữa hai trạng thái đó. Trong mô hình XY, spin có thể quay liên tục nhưng bị giới hạn trong một mặt phẳng. Trong mô hình Heisenberg cổ điển, hai góc tự do cho phép hướng spin thay đổi trên mặt cầu. Ở đây dị hướng đơn trục chỉ đánh trọng số các hướng. Loại hẳn hai thành phần ngang sẽ thay đổi số trạng thái nhiệt và cả nhiệt dung.
+
+Tại 625 K, tỉ số $k_u/(k_BT)$ chỉ khoảng 0,00461 cho một spin. Tuy nhiên nếu $N$ spin cùng hướng quay kết hợp, chênh lệch năng lượng giữa hai phương đặc biệt tăng thành $Nk_u$. Với 512 spin thẳng hàng, tỉ số tương ứng khoảng 2,36. Ví dụ giới hạn này giải thích tại sao dị hướng cục bộ yếu vẫn có thể đi kèm chuyển động chậm của hướng từ độ tổng. Trong chuỗi nhiệt, mức độ đồng hướng thay đổi nên không thể dùng trực tiếp $Nk_u$ làm rào thế đo được.
+
+\subsection{Hàm phân hoạch}
+Đặt $\beta_T=1/(k_BT)$ để phân biệt với hệ số nhân trao đổi ở chương kết quả. Một cấu hình $X$ gồm $N$ điểm trên mặt cầu. Lấy độ đo đồng đều $d\omega_i=d\Omega_i/(4\pi)$, ta có
+\begin{equation}
+ Z=\int \exp[-\beta_T H(X)]\prod_i d\omega_i,\qquad
+ \langle F\rangle=\frac{1}{Z}\int F(X)\exp[-\beta_T H(X)]\prod_i d\omega_i .
+\end{equation}
+Chia mỗi mặt cầu thành $p$ hướng rời rạc khiến tổng trực tiếp chứa $p^N$ số hạng. Ngay cả giới hạn chỉ có hai hướng trên mạng $6^3$ đã có $2^{216}$ cấu hình. Lấy mẫu theo trọng số Boltzmann cho phép tập trung phép tính vào vùng cấu hình đóng góp đáng kể, không cần biết riêng giá trị $Z$.
+
+Trạng thái kế tiếp của chuỗi Markov phụ thuộc cấu hình hiện tại và phép rút ngẫu nhiên. Gọi $g(X,Y)$ là mật độ đề xuất và $A(X,Y)$ là xác suất nhận. Một điều kiện đủ để phân bố đích bất biến là
+\begin{equation}
+ \pi(X)g(X,Y)A(X,Y)=\pi(Y)g(Y,X)A(Y,X).
+\end{equation}
+Lấy tích phân hai vế theo $X$ và cộng phần ở lại do từ chối cho mật độ tại $Y$ sau một bước đúng bằng $\pi(Y)$. Với phép chọn độc lập vị trí và hướng mới, hai mật độ đề xuất thuận nghịch bằng nhau. Thương hai trọng số Boltzmann làm mất thừa số $Z$. Đó là lý do chỉ cần biết hiệu năng lượng.
+
+\subsection{Khả năng tiếp cận và thời gian trộn}
+Ở nhiệt độ dương, với tương tác hữu hạn và mạng hữu hạn, mỗi miền hướng có góc khối dương đều có xác suất đề xuất dương. Có thể lần lượt chọn mọi vị trí và nhận các bước cần thiết với xác suất dương. Cùng với khả năng ở lại do từ chối, điều này giải thích cơ sở của việc lấy mẫu dài hạn. Tại nhiệt độ bằng không, lập luận trên không còn đúng vì xác suất tăng năng lượng triệt tiêu. Các kiểm tra ở không độ trong đồ án là tính năng lượng cấu hình.
+
+Khả năng tới một miền cấu hình trong giới hạn lâu dài không cho biết một chuỗi hữu hạn đã thăm đủ miền đó. Ví dụ một chuỗi có thể dao động nhanh quanh phương $+z$ trong khi thời gian chuyển sang $-z$ rất dài. Trung bình năng lượng hai miền có thể tương tự nhưng trung bình $m_z$ trái dấu. Đó là lý do có cả phép kiểm khởi tạo ngẫu nhiên và phản sắt từ.
+
+\section{Suy dẫn từ dao động và đáp ứng}
+\subsection{Nhiệt dung trên mỗi spin}
+Khi $H$ không chứa nhiệt độ tường minh, lấy đạo hàm dưới dấu tích phân cho
+\begin{equation}
+ -\partial_{\beta_T}\ln Z=\langle H\rangle,\qquad
+ \partial^2_{\beta_T}\ln Z=\langle H^2\rangle-\langle H\rangle^2.
+\end{equation}
+Sử dụng $\partial_T\beta_T=-1/(k_BT^2)$ cho nhiệt dung toàn hệ rồi chia $N$. Vì $H=Ne$, phương sai năng lượng biến đổi theo $N^2$. Do đó khi tính với năng lượng trên spin phải nhân phương sai với $N$. Nếu thay vào biểu thức này các giá trị tổng năng lượng, sai số sẽ tăng theo bình phương kích thước hệ tính bằng số spin.
+
+Phép suy dẫn trên còn cho phép kiểm tra định tính đường năng lượng. Ở cân bằng, trong mô hình có hệ số không đổi theo nhiệt độ, đạo hàm theo nhiệt độ của năng lượng trung bình không âm. Một đoạn giảm vượt đáng kể sai số giữa hai nhiệt độ kế tiếp cần được rà soát về cân bằng, đơn vị và cấu hình. Mệnh đề này không buộc từng cấu hình tức thời ở nhiệt độ cao phải có năng lượng lớn hơn.
+
+\subsection{Độ cảm theo trục và hệ số quy đổi}
+Thêm trường liên hợp có đơn vị năng lượng $h$ vào biểu thức thử $H_h=H-hNm_z$. Đạo hàm tỉ số hai tích phân ở $h=0$ cho
+\begin{equation}
+ \left.\partial_h\langle m_z\rangle_h\right|_0
+ =\frac{N}{k_BT}\left(\langle m_z^2\rangle-\langle m_z\rangle^2\right)=\chi_z .
+\end{equation}
+Nếu sử dụng joule trong phương trình này và đặt $h=\mu_0\mu_{\rm eff}H_{\rm int}$, độ cảm SI của từ độ thể tích nhận thêm thừa số $\mu_0\mu_{\rm eff}^2/(a^2c)$. Với kết quả theo meV$^{-1}$ cần đổi nghịch đảo đơn vị năng lượng trước. Đạo hàm chỉ là phép suy luận tại trường bằng không. Không có lần quét trường trong dữ liệu chính.
+
+Độ lớn $\|\mathbf m\|$ không phải thành phần liên hợp với trường đều theo một phương cố định. Thay $m_z$ bằng $m$ tạo một độ đo dao động tập trung vào mất đồng hướng. Giá trị của nó nhạy với cả cỡ mạng và hình dạng phân bố. Vì vậy dùng vị trí đỉnh làm chỉ báo hữu hạn là thích hợp hơn suy một độ cảm SI từ đường cong này.
+
+\subsection{Ví dụ hai trạng thái có cùng trọng số}
+Xét hai quan sát giả định để kiểm tra phép tính, với $N=8$, $k_BT=50$ meV, $m$ lần lượt 0,8 và 0,4, $e$ lần lượt $-60$ và $-40$ meV/spin. Đây là ví dụ đại số, không phải dữ liệu chạy trên mạng hai ô. Trung bình $m$ là 0,6, mômen bậc hai bằng 0,4 nên $\chi_m=8(0{,}4-0{,}36)/50=0{,}0064$ meV$^{-1}$. Nếu đổi theo thang mômen EX05, phân cực biên độ là $0{,}6\times1{,}01508\simeq0{,}609$ T.
+
+Năng lượng trung bình là $-50$ meV/spin, phương sai chuẩn hóa theo số quan sát bằng 100 (meV/spin)$^2$. Suy ra $C_V/k_B=8\times100/50^2=0{,}32$ trên spin. Nếu dùng mặc định ước lượng phương sai mẫu với mẫu số $n-1$, cả hai giá trị dao động sẽ gấp đôi trong ví dụ hai điểm này. Việc tính trực tiếp hiệu các mômen và việc ước lượng sai số của hiệu là hai thao tác khác nhau.
+
+\section{Hình học của trật tự từ}
+\subsection{Mặt phẳng và mode xen kẽ}
+Đặt $\mathbf m_\ell$ là trung bình các spin thuộc mặt $z=\ell$. Từ độ tổng bằng trung bình vectơ của các mặt, trong khi $\overline m_{\rm layer}=L^{-1}\sum_\ell\|\mathbf m_\ell\|$ lấy chuẩn trước. Bất đẳng thức tam giác cho $m\le\overline m_{\rm layer}$. Nếu mỗi mặt hoàn toàn đồng hướng nhưng hai mặt kế tiếp đối nhau thì mạng chẵn có $m=0$ và $\overline m_{\rm layer}=1$. Mạng có các mặt độc lập cũng có thể cho $m$ nhỏ. Để phân biệt cần xét thêm pha tương đối giữa các mặt.
+
+Với trật tự A, bội của những độ dời có $d_z$ lẻ bằng $2+8+8=18$. Nếu lấy một liên kết lớp bốn trong trạng thái này thì tích vô hướng bằng $-1$. Với mọi liên kết lớp bốn như vậy, $C_4=-1$ và $e_4=-29{,}824$ meV/spin. Khi chuyển sang FM, $C_4=+1$ và $e_4=+29{,}824$ meV/spin. Chênh lệch bằng $-59{,}648$ meV/spin theo thứ tự A trừ FM. Các lớp hai và năm có dấu trao đổi ngược với lớp bốn nên phải tính đồng thời.
+
+\subsection{Phân giải Fourier trên mạng hữu hạn}
+Mạng tuần hoàn chỉ hỗ trợ các hài $q_z=2\pi k/L$. Với chu kỳ sáu ô cần $k=L/6$ nguyên. Trong hai mạng sử dụng cho phép kiểm theo lớp, $L=12$ có $k=2$ còn $L=8$ không có giá trị nguyên tương ứng. Làm tròn $k$ sẽ đổi bước sóng đang kiểm tra.
+
+Nếu các spin hoàn toàn song song, tổng pha tại $\mathbf q=0$ có độ lớn $N$, suy ra $S(0)=N$. Với các spin độc lập đẳng hướng, trung bình các tích chéo triệt tiêu, chỉ còn $N$ số hạng đường chéo, cho $\langle S(\mathbf q)\rangle=1$. Chia thêm $N$ tạo một thước đo có giới hạn bằng một khi trật tự hoàn hảo và giảm theo $1/N$ khi mất tương quan. Số đo hữu hạn khác không vì vậy chưa đủ để kết luận trật tự xa.
+
+\section{Ước lượng sai số và so sánh mô hình}
+\subsection{Vì sao phải dùng khối thời gian}
+Đặt $X_t$ là quan sát ở lần ghi thứ $t$. Với chuỗi dừng, phương sai trung bình chứa cả các hiệp phương sai
+\begin{equation}
+ {\rm Var}(\bar X)=\frac{\sigma_X^2}{n}\left[1+2\sum_{t=1}^{n-1}
+ (1-t/n)\rho(t)\right].
+\end{equation}
+Mỗi độ trễ có $n-t$ cặp, do đó tổng có hệ số giảm dần. Đuôi của ước lượng $\rho$ thường nhiều nhiễu. Quy trình M05 sử dụng các cặp ban đầu dương để giới hạn tổng. Sai số chuẩn của trung bình được kiểm tra thêm bằng độ phân tán giữa các trung bình khối liên tiếp.
+
+Lấy $n=50\,000$ và 20 khối, bề rộng mỗi khối là 2.500. Nếu thời gian tương quan tích phân là 300 lần đo, điều kiện độ rộng năm lần vẫn thỏa nhưng ESS chỉ khoảng 83. Vì vậy cần cả hai điều kiện. Ngược lại, chia quá nhiều khối có thể làm các khối cạnh nhau phụ thuộc mạnh. Tăng từ 20 lên 40 khối để kiểm độ ổn định giúp phát hiện trường hợp này.
+
+\subsection{Trôi theo thời gian và khác biệt giữa chuỗi}
+Hai trung bình ở các nửa đầu và cuối được so để phát hiện chuỗi còn trôi. So sánh giữa các seed sử dụng độ lệch chuẩn hóa $|x_a-x_b|/\sqrt{s_a^2+s_b^2}$ cho hai ước lượng độc lập. Mốc M05 đặt ngưỡng bốn sai số chuẩn kết hợp kèm điều kiện về độ ổn định khi thay đổi chiều dài chuỗi. Cùng vượt một kiểm tra không bảo đảm hai chuỗi đều đã thoát khỏi miền cấu hình khởi tạo.
+
+Đối với $\chi_m$, mỗi lần lấy mẫu lại phải giữ cặp $(m,m^2)$ của cùng khối. Nếu chọn riêng hai khối cho hai mômen, ta đánh mất hiệp phương sai và có thể nhận phương sai âm. Khi so hai lớp trên cùng cấu hình, phương sai hiệu bằng tổng phương sai trừ hai lần hiệp phương sai. Đối với hai lần chạy độc lập ở hai bộ tham số, không có cơ sở ghép theo thứ tự dòng chỉ vì nhiệt độ bằng nhau.
+
+\subsection{Sai phân độ nhạy trên lưới nhiệt}
+Gọi $f$ là số nhân của riêng $J_i$ và $T_i^*(f)$ là nút đỉnh trên lưới quy định. Sai phân tâm chuẩn hóa được định nghĩa bằng
+\begin{equation}\label{eq:response}
+ S_i=\frac{T_i^*(1{,}1)-T_i^*(0{,}9)}{0{,}2\,T_i^*(1)}.
+\end{equation}
+Nếu có một hàm đỉnh trơn và bước đủ nhỏ, biểu thức gần với đạo hàm logarit theo độ lớn tương tác. Trong nghiên cứu này, chênh lệch hai đầu là 20\% của trị nền, còn vị trí đỉnh chỉ nhận một số hữu hạn giá trị. Bởi thế $S_i$ là đáp ứng sai phân của chỉ báo được chọn. Đối với $J_4<0$, tăng $f$ làm $J_4$ âm hơn. Đảo cách hiểu này sẽ đảo toàn bộ diễn giải vật lý.
+
+\subsection{Giới hạn của quy luật kích thước}
+Khi độ dài tương quan $\xi$ tăng gần nhiệt độ tới hạn, mạng chỉ quan sát được các tương quan tới thang chiều dài do kích thước của nó quy định. Nếu $\xi\propto|T-T_C|^{-\nu}$ và đặc trưng xét xuất hiện ở tỉ số $L/\xi$ gần cố định, ta thu được dịch chuyển bậc $L^{-1/\nu}$. Các hiệu chỉnh cỡ nhỏ hoặc miền chuyển tiếp từ gần đẳng hướng sang dị hướng đơn trục có thể làm giả thiết này chưa phù hợp.
+
+Giá trị tham chiếu của Hasenbusch \cite{hasen} và Campostrini cùng cộng sự \cite{campo} thuộc các lớp phổ quát ba chiều khác nhau. Dùng chúng làm hai phép thử độ ổn định tránh phải ước lượng quá nhiều tham số từ bốn điểm. Để phân biệt hai lớp cần những quan sát khác như sự thay đổi độ dốc tỉ số mômen theo cỡ, cùng bằng chứng đã kiểm soát hiệu chỉnh kích thước và lấy mẫu hướng.
+

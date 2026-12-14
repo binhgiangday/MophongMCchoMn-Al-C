@@ -1,0 +1,31 @@
+{
+  "datasetId": "nieves2017_tau_mnal",
+  "dims": [
+    6,
+    6,
+    6
+  ],
+  "cutoff": 5,
+  "temperatures": [
+    300,
+    625,
+    900
+  ],
+  "nEquil": 100,
+  "nMeasure": 300,
+  "stride": 1,
+  "baseSeed": 10031,
+  "replicates": 1,
+  "initialization": "fm",
+  "axis": [
+    0,
+    0,
+    1
+  ],
+  "checkEvery": 50,
+  "checkpointEvery": 100,
+  "label": "M10 demo only - no convergence claim",
+  "outputDir": "results/M10/demo",
+  "resume": false,
+  "plots": false
+}
