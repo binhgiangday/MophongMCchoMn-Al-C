@@ -1,0 +1,38 @@
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13pt}{16.5pt}\abovedisplayskip=7pt\belowdisplayskip=7pt\abovedisplayshortskip=5pt\belowdisplayshortskip=5pt}
+\makeatother
+\normalsize
+\setlength\parindent{10mm}\setlength\parskip{3pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}
+\renewcommand{\appendixname}{PHỤ LỤC}
+\titleformat{\chapter}[block]{\centering\bfseries\fontsize{14}{17}\selectfont}{\chaptername\ \thechapter.}{.45em}{}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\chapter}{0pt}{6pt}{12pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setcounter{tocdepth}{1}
+\captionsetup{font={normalsize,it},justification=centering,labelsep=space,skip=5pt}
+\DeclareCaptionFont{muoihai}{\fontsize{12}{14}\selectfont}
+\captionsetup{font={muoihai,it}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\fontsize{12}{14}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\intextsep}{8pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\bang}{\centering\fontsize{11.6}{14.2}\selectfont\setlength{\tabcolsep}{5pt}}
+\newcommand{\ma}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\taumn}{$\tau$-MnAl}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\hinh}[3]{\begin{figure}[H]\centering\includegraphics[width=.75\linewidth]{figures/#1.pdf}\caption[#2]{#2. #3}\label{f:#1}\end{figure}}
+\newcommand{\src}[1]{\par{\centering\fontsize{10.7}{12.7}\selectfont\itshape #1\par}}
+\newcommand{\code}[3]{\VerbatimInput[firstnumber=#2,firstline=#2,lastline=#3,numbers=left,numbersep=5pt,xleftmargin=14pt,fontsize=\footnotesize,breaklines=true,breakanywhere=true]{code/#1.m}}
+
+\newcommand{\phan}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak}
+\newcommand{\dong}[2]{\par\noindent\textbf{#1}\quad #2\par}
+\newcommand{\duong}[1]{\par\noindent{\footnotesize\itshape Nguồn trong kho mã \nolinkurl{#1}}\par}
+\newcommand{\trang}[1]{\clearpage\subsection{#1}}
