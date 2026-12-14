@@ -23,6 +23,6 @@ Trạng thái đánh giá đúng phạm vi từng phép kiểm. Các kết quả
 | 17. Bảo vệ | PASS | 44 câu có đáp án |
 | 18. Cấu trúc | PASS | Đề cương năm chương và hai chỉ mục, chưa đổi tên |
 | 19. Bảo quản | PASS trong môi trường | Khối, lệnh, seed, SHA-256, kho đầy đủ tạm thời và bản đo gọn ngoài Git. Chưa có nơi lưu trữ công khai dài hạn |
-| 20. Pull request | Theo trạng thái GitHub | [Nhánh M09 vào main](https://github.com/binhgiangday/MophongMCchoMn-Al-C/pulls?q=is%3Apr+head%3Amilestone-09-scientific-contribution), không tự hợp nhất |
+| 20. Pull request | PASS | [PR số 10 vào main](https://github.com/binhgiangday/MophongMCchoMn-Al-C/pull/10), không tự hợp nhất |
 
 FAIL kỹ thuật lịch sử gồm thiếu đoạn cuối ba chuỗi kiểm thử và xuất bảng kiểu hỗn hợp. Đã sửa và kiểm lại, giữ nhật ký. NOT RUN gồm MATLAB thương mại, mở rộng L24+, tinh chỉnh mới J₁–J₃, DFT, MC vật lý MnAlC và M10. Không gửi yêu cầu dữ liệu.
