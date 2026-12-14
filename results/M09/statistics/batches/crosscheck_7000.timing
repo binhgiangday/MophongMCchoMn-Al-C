@@ -1,0 +1,24 @@
+{
+  "attempts": 1344000,
+  "wall": 0.8687470570002915,
+  "records": [
+    {
+      "seed": 94021,
+      "stop": 7000,
+      "last": "cc67b1ed2acd22b8f654faae0e0df0098fb33d09ed9dc9d696d1fbe5d714f593",
+      "seconds": 0.6124000850031734
+    },
+    {
+      "seed": 94022,
+      "stop": 7000,
+      "last": "1b742ac141f5a7e09e99ea79a8c7aa18bf0cfd476c0cc79cacb841421814cbd4",
+      "seconds": 0.416707778997079
+    },
+    {
+      "seed": 94023,
+      "stop": 7000,
+      "last": "ba47a123d08737d40990c021a9c1615688e656015e19ecc3575bd4c169c6f924",
+      "seconds": 0.1961513450005441
+    }
+  ]
+}

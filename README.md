@@ -4,7 +4,15 @@
 
 *Temperature-dependent magnetic properties of Mn–Al–C permanent magnet materials investigated by Monte Carlo simulations*
 
-The approximately 30-day research project aims to build an atomistic Monte Carlo model for τ-MnAl, establish numerical convergence, examine competing exchange interactions, and compute temperature-dependent magnetization, energy, susceptibility, specific heat, and critical temperature for comparison with literature. A MnAlC extension depends on validated composition-specific exchange data.
+The approximately 30-day research project aims to build an atomistic Monte Carlo model for τ-MnAl, establish numerical convergence, examine competing exchange interactions, and compute temperature-dependent magnetization, energy, susceptibility, specific heat, and critical temperature for comparison with literature. Published MnAlC evidence provides the application context. The simulation scope is ideal τ-MnAl.
+
+## M09 · Kết quả nghiên cứu và phạm vi đồ án
+
+Các đỉnh hữu hạn của τ-MnAl nằm ở 625–635 K. Tăng độ lớn J₄ làm đỉnh dịch xuống và tăng J₅ làm đỉnh dịch lên ở hai cỡ. Tc khối và thứ hạng độ nhạy chưa xác lập. MnAlC chỉ được đối chiếu qua tài liệu công bố.
+
+[Báo cáo M09](milestones/M09_ScientificContribution/REPORT_VI.md) · [English](milestones/M09_ScientificContribution/REPORT_EN.md) · [Dữ liệu và tái lập](results/M09/README.md) · [Hình](milestones/M09_ScientificContribution/THESIS_FIGURE_INDEX.md) · [Bảng](milestones/M09_ScientificContribution/THESIS_TABLE_INDEX.md) · [Phạm vi đồ án](milestones/M09_ScientificContribution/THESIS_SCOPE_LIMITATIONS.md)
+
+## Milestone 0
 
 Milestone 0 standardizes input data and checks the analytic bulk energy. The Nieves τ-MnAl dataset is the sole simulation-eligible dataset. The research assistant independently verified it against the supervisor-supplied PDF. See the [source verification record](docs/source_verification_nieves2017.md).
 

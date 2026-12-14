@@ -1,0 +1,173 @@
+{
+  "name": "backend",
+  "jobs": [
+    {
+      "L": 4,
+      "T": 625,
+      "model": "EX05",
+      "seed": 94011,
+      "equil": 2000,
+      "measure": 5000,
+      "start": "fm"
+    },
+    {
+      "L": 4,
+      "T": 625,
+      "model": "EX05",
+      "seed": 94012,
+      "equil": 2000,
+      "measure": 5000,
+      "start": "fm"
+    },
+    {
+      "L": 4,
+      "T": 625,
+      "model": "EX05",
+      "seed": 94013,
+      "equil": 2000,
+      "measure": 5000,
+      "start": "fm"
+    }
+  ],
+  "revision": "5ce9d2b8c233eb5f2a06c89626b64ca0b6986048",
+  "versions": {
+    "python/solver.py": "f2bf5de4482f36f498b701a3ff6e504748bc6fe3dd2608caddb8e7a6bf42166f",
+    "python/simulation.py": "6b9db3705a7e3b5c60c2cac0dbba7c1e103870f9d268188c353db5fea34ea8b6",
+    "simulations/M09_scientific_contribution/run9.py": "4da236c9bb5f135d13312c29213517c1eea5ce4f9c1be5789953c2268dafcf93",
+    "simulations/M09_scientific_contribution/core9.py": "c9780f570ab8e6f335fa98a61ad25f0ddd4f9c60ca2daaf472c9f7b8a3b30931",
+    "simulations/M07_exchange/models7.py": "5bcf0d56986807527b09b558814b23c336a80a15fe75834a8a300986da6fcc13"
+  },
+  "models": {
+    "EX04": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        0.0
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "EX04",
+      "category": "D"
+    },
+    "EX05": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "EX05",
+      "category": "A"
+    },
+    "J4lo": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -6.710400000000001,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J4lo",
+      "category": "D"
+    },
+    "J4hi": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -8.201600000000001,
+        5.225
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J4hi",
+      "category": "D"
+    },
+    "J5lo": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        4.7025
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J5lo",
+      "category": "D"
+    },
+    "J5hi": {
+      "dataset": "nieves2017_tau_mnal",
+      "DOI": "10.1103/PhysRevB.96.224411",
+      "hashes": [
+        "c6bfadeb5e6712f5d48506961533d268e057412780be1b9b0f88ec5945506717",
+        "2604eb38ac1a625020fcb036a420f263c4fd365b2664bb5f7a0c6cd7010fbb79"
+      ],
+      "J": [
+        34.749,
+        20.926,
+        15.089,
+        -7.456,
+        5.7475000000000005
+      ],
+      "kB": 0.08617333262,
+      "ku": 0.2484120611635383,
+      "Ms": 807776.9511087573,
+      "mu0": 1.25663706127e-06,
+      "model": "J5hi",
+      "category": "D"
+    }
+  },
+  "stride": 25,
+  "backend": "Numba float64 PCG64",
+  "numpy": "2.3.5",
+  "numba": "0.68.1",
+  "python": "3.12.14"
+}
