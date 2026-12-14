@@ -1,10 +1,26 @@
-\section{Từ cấu trúc điện tử đến tương tác trao đổi}
-\subsection{Các mức gần đúng trong bài toán nhiều hạt}
+\chapter{TỔNG QUAN TÍNH TOÁN DFT VÀ TƯƠNG TÁC TRAO ĐỔI \texorpdfstring{$J_{ij}$}{Jij}}
+\section{Cơ sở lý thuyết phiếm hàm mật độ}
+\subsection{Từ hàm sóng nhiều hạt đến mật độ}
 Một ô mạng gồm Mn và Al có các electron hóa trị chuyển động trong thế do hạt nhân và do các electron khác tạo ra. Tính chất từ phụ thuộc độ lấp đầy vùng năng lượng, lai hóa và phân cực spin. Thay đổi vị trí C hoặc tạo sai vị trí Mn làm thay đổi thế này. Vì vậy không thể suy ra độ lớn các liên kết quanh C chỉ từ khoảng cách hình học.
 
 Trong gần đúng Born–Oppenheimer, xét các vị trí hạt nhân $\{\mathbf R_I\}$ cố định khi giải bài toán điện tử. Với mỗi cấu trúc, năng lượng trạng thái cơ bản điện tử cộng lực đẩy hạt nhân xác định năng lượng để so các cấu hình nguyên tử. Tối ưu vị trí nguyên tử và khảo sát đồng thời trật tự từ có thể làm đổi kết quả so với giữ cố định cấu trúc. Các công trình dùng cấu trúc khác nhau cần được đọc trong điều kiện đó \cite{sakuma,edstrom,javaid}.
 
-Hai định lý Hohenberg–Kohn đặt cơ sở cho việc dùng mật độ electron trạng thái cơ bản làm biến trung tâm và tìm năng lượng bằng nguyên lý biến phân. Theo cách biểu diễn Kohn–Sham, trong đơn vị nguyên tử và khi chưa viết tường minh tương tác spin–quỹ đạo, có thể mô tả phiếm hàm ở trường hợp đồng trục dưới dạng
+Trong đơn vị nguyên tử, phương trình Schrödinger điện tử cho các hạt nhân cố định có dạng
+\begin{equation}
+ \left[-\tfrac12\sum_i\nabla_i^2-\sum_{i,I}\frac{Z_I}{|\mathbf r_i-\mathbf R_I|}
+ +\sum_{i<j}\frac1{|\mathbf r_i-\mathbf r_j|}\right]\Psi=E_{\rm el}\Psi .
+\end{equation}
+Ba hạng lần lượt là động năng electron, lực hút của hạt nhân điện tích $Z_I$ và lực đẩy giữa electron. Chỉ số $i,j$ đếm electron, $I$ đếm hạt nhân. Năng lượng $E_{\rm el}$ chưa gồm lực đẩy hạt nhân. Hàm sóng phụ thuộc đồng thời vị trí và spin của mọi electron. Nếu tăng gấp đôi ô để biểu diễn hai mặt Mn có spin ngược chiều, số biến của hàm sóng cũng tăng theo số electron.
+
+Gọi $x=(\mathbf r,\sigma)$ gồm vị trí và spin. Với hàm sóng chuẩn hóa, mật độ thu được bằng cách lấy tích phân trên các tọa độ còn lại và cộng theo spin,
+\begin{equation}
+ n(\mathbf r)=N_e\sum_\sigma\int|\Psi(x,x_2,\ldots,x_{N_e})|^2\,dx_2\cdots dx_{N_e}.
+\end{equation}
+Ký hiệu $dx_j$ bao gồm tổng theo spin. Điều kiện $\int n(\mathbf r)d^3r=N_e$ giữ thông tin về số electron. Hai mạng có cùng tổng số electron vẫn có thể có phân bố mật độ khác nhau quanh hốc xen kẽ. Đếm electron hóa trị không đủ để dự đoán vị trí C.
+
+Định lý thứ nhất của Hohenberg và Kohn \cite{hk} cho biết ở tương tác electron cố định, mật độ trạng thái cơ bản xác định thế ngoài vô hướng tới một hằng số cộng. Định lý thứ hai cho nguyên lý cực tiểu. Tại thế ngoài đã cho, năng lượng của mật độ thử hợp lệ có đúng số electron không thấp hơn năng lượng cơ bản. Việc tìm phiếm hàm đủ chính xác vẫn là bài toán khó, đặc biệt khi xếp hạng các pha có năng lượng gần nhau.
+\subsection{Hệ phụ Kohn–Sham}
+Theo Kohn và Sham \cite{ks}, phần lớn động năng được tính qua orbital của một hệ phụ có cùng mật độ. Trong mô tả spin đồng trục, ta viết
 \begin{align}
  E[n_\uparrow,n_\downarrow]={}&T_s+\int v_{\rm ext}(\mathbf r)n(\mathbf r)\,d^3r
  +E_{\rm H}[n]\notag\\
@@ -12,7 +28,6 @@ Hai định lý Hohenberg–Kohn đặt cơ sở cho việc dùng mật độ el
 \end{align}
 Ở đây $n=n_\uparrow+n_\downarrow$, $T_s$ là động năng hệ phụ không tương tác, $E_{\rm H}$ là năng lượng Coulomb cổ điển, $E_{\rm ion}$ là năng lượng đẩy giữa hạt nhân. Thành phần trao đổi và tương quan $E_{\rm xc}$ còn chứa phần chênh động năng so với hệ phụ. Tên gọi trao đổi trong phiếm hàm không có nghĩa có thể đọc trực tiếp $J_{ij}$ từ giá trị $E_{\rm xc}$.
 
-\subsection{Tự hợp và phân cực spin}
 Với mỗi kênh spin $\sigma$, biến phân có ràng buộc trực chuẩn cho hệ phương trình một hạt
 \begin{equation}
  \left[-\tfrac12\nabla^2+v_{\rm ext}+v_{\rm H}
@@ -23,12 +38,153 @@ Thế phụ thuộc vào mật độ chưa biết. Trong tính toán tự hợp,
 
 Xấp xỉ mật độ địa phương dùng mật độ tại điểm đang xét. Gần đúng gradient suy rộng còn sử dụng biến thiên mật độ. Wei và cộng sự \cite{wei} dùng phương pháp tính vùng với GGA-PBE để khảo sát ảnh hưởng thể tích ô. Các đường mật độ trạng thái và mômen theo thể tích trong Hình 9–10 của họ giải thích vì sao một thay đổi mạng có thể tác động lên mômen. Đồ án chỉ dùng kết quả công bố và không thực hiện vòng lặp tự hợp mới.
 
-\subsection{Tương tác spin–quỹ đạo và năng lượng dị hướng}
+Với LDA, người ta tích phân tích của mật độ và năng lượng trao đổi tương quan trên một electron của khí điện tử đồng nhất ở mật độ địa phương. Phiên bản phân cực spin thường gọi là LSDA. Gradient trong GGA giúp phân biệt hai điểm có cùng mật độ nhưng một điểm nằm ở tâm liên kết, điểm kia ở rìa vùng mật độ thay đổi nhanh. PBE là một dạng GGA thỏa các ràng buộc vật lý \cite{pbe}. Cải thiện một hằng số mạng không tự động bảo đảm cải thiện hiệu năng lượng dị hướng nhỏ hơn nhiều bậc.
+\subsection{Vòng tự hợp và thư giãn cấu trúc}
+\begin{table}[H]\bang\caption{Đọc quy trình DFT của vật liệu từ}
+\begin{tabularx}{\linewidth}{@{}p{28mm}XX@{}}\toprule
+Bước & Đại lượng & Câu hỏi kiểm tra đối với MnAl\\\midrule
+Dựng ô & Vị trí và độ chiếm chỗ & Ô có đủ mặt để biểu diễn trạng thái so le?\\
+Khởi tạo & Mật độ và mômen thử & Mn dư khởi đầu cùng hay ngược mạng chính?\\
+Lập thế & Thế ngoài, Hartree, trao đổi tương quan & Các cấu hình dùng cùng phiếm hàm và mô tả lõi?\\
+Giải orbital & Mức riêng và độ chiếm từng spin & Lưới điểm sóng có phân giải vùng gần mức Fermi?\\
+Trộn và lặp & Mật độ, năng lượng, mômen & Sau hội tụ các cấu hình ban đầu còn phân biệt được?\\
+Thư giãn & Lực và ứng suất & So ở cùng mạng hay ở từng cực tiểu riêng?\\\bottomrule
+\end{tabularx}\src{Tổng hợp từ Kohn–Sham và cách tiếp cận của Nieves, Kim và Sato \cite{ks,nieves,kim,sato}.}\end{table}
+Ví dụ ở lần lặp $p$, phép trộn tuyến tính dùng $n^{p+1}=(1-\lambda)n^p+\lambda n_{\rm out}^p$ với $0<\lambda\leq1$. Hệ số nhỏ làm giảm dao động mật độ nhưng có thể tăng số bước. Nếu hai phép tính khởi đầu FM và AFM cùng trở về một cấu hình cuối, chúng không cung cấp hai năng lượng độc lập để suy tương tác.
+
+Nieves \cite{nieves} thư giãn thể tích rồi thư giãn hình dạng ở các thể tích cố định. Nhóm sử dụng lưới $15\times15\times12$ và năng lượng cắt 450 eV ở bước cấu trúc. Độ cong đường năng lượng theo thể tích trong Hình 1 của công trình cho môđun nén khối 127,6 GPa. Đây là kiểm tra cơ học quanh cấu trúc xác định. Độ cong dương chưa chứng minh độ bền so với hỗn hợp hai pha khác.
+
+\section{Phân cực spin và cấu trúc điện tử}
+\subsection{Cách đọc mật độ trạng thái}
+Trong hệ đồng trục, thế hiệu dụng của hai kênh có thể khác nhau do năng lượng trao đổi tương quan phụ thuộc vào $n_\uparrow$ và $n_\downarrow$. Chênh lệch giữa các mức cùng đặc trưng orbital thuộc hai kênh gọi là tách trao đổi. Với trọng số điểm sóng $w_{\mathbf k}$ chuẩn hóa trên vùng Brillouin, mật độ trạng thái trên ô là
+\begin{equation}
+ D_\sigma(E)=\sum_{n,\mathbf k}w_{\mathbf k}\delta(E-\epsilon_{n\mathbf k\sigma}).
+\end{equation}
+Chỉ số $n$ đếm vùng. Hàm delta chọn các mức ở năng lượng $E$. Diện tích tới mức Fermi $E_F$ ở 0 K đếm trạng thái bị chiếm. Để thu PDOS, mỗi đóng góp được nhân với trọng số chiếu lên nguyên tử và orbital xác định. Khi kênh spin xuống được vẽ ở nửa trục âm, dấu âm là quy ước vẽ. Số trạng thái vẫn không âm.
+
+Bỏ qua mômen quỹ đạo, dùng cùng miền chiếu cho hai kênh, mômen spin quy ước tại nguyên tử $i$ được ước lượng bằng
+\begin{equation}
+ \mu_i^{\rm spin}\simeq\mu_B\int_{-\infty}^{E_F}
+ [D_{i\uparrow}(E)-D_{i\downarrow}(E)]\,dE .
+\end{equation}
+Phần mật độ giữa các nguyên tử có thể chưa được gán hết cho các miền chiếu. Do đó các tác giả có thể thu được mômen cục bộ khác nhau ngay khi tổng mômen trên ô gần nhau. Trong cấu hình phản sắt từ, hai nguyên tử tương đương hóa học có thể có hai hiệu tích phân trái dấu.
+\anh{dos}
+Hình~\ref{rv:dos} cho mật độ trạng thái riêng phần theo năng lượng của Mn-3d và Al-3p trong cấu hình A-AFM. Hai thang tung độ khác nhau. Trạng thái Mn có cường độ lớn quanh mức Fermi, kênh Al có trọng số nhỏ hơn. Các trạng thái cùng xuất hiện trong một khoảng năng lượng ở phía trên mức Fermi. Các tác giả giải thích bằng lai hóa $3d$–$3p$ và đối chiếu với phép tính bỏ Al ở cùng hình học \cite{sato}. Phổ trên phân giải theo orbital, chưa tách hai kênh spin để tích phân ra mômen.
+
+Ở phép đối chứng bỏ Al, Sato thu $E_{\rm A}-E_{\rm FM}=+55{,}5$ meV/nguyên tử, trong khi ở MnAl trật tự hoàn hảo hiệu này âm. Thay đổi môi trường điện tử khi giữ khoảng cách Mn–Mn đã đảo thứ tự hai trạng thái. Đây là cơ sở cho cách giải thích siêu trao đổi qua Al của tác giả. Phép bỏ nguyên tố thay đổi cả số electron lẫn thế mạng, nên phép so riêng lẻ chưa tách được từng tích phân trao đổi.
+
+\subsection{Khi hốc xen kẽ có cacbon}
+Hình 6 của Kim và cộng sự \cite{kim} so bốn thành phần 0, 1,54, 2,33 và 3,03 at.\% C. Trong hợp kim nhị nguyên, mức Fermi nằm trong vùng mật độ trạng thái thấp của cả hai kênh. Với 2,33 at.\% C xuất hiện đỉnh sâu gần $-11$ eV. Nhóm tác giả gán vùng từ $-11$ đến $-8{,}5$ eV chủ yếu cho trạng thái $s$ của C. Phần cao hơn tới mức Fermi chủ yếu có đóng góp của Mn. Vùng trũng gần mức Fermi không đồng nghĩa với khe cấm hoàn chỉnh.
+
+Muốn phân biệt thay đổi phổ do giãn mạng với tác động của C, về nguyên tắc cần so ô nhị nguyên đã thư giãn, nền giữ hình học sau pha tạp nhưng bỏ C và ô đầy đủ có C. Khi so năng lượng còn cần quy về cùng chuẩn số nguyên tử và mốc hóa học. Các đường DOS theo thành phần không tự tách được những đóng góp này.
+
+\section{Năng lượng hình thành và độ ổn định pha}
+Ở 0 K và áp suất nhỏ, với ô có $n_i$ nguyên tử loại $i$, một định nghĩa năng lượng hình thành trên nguyên tử là
+\begin{equation}
+ \Delta e_f=\frac{E_{\text{ô}}-\sum_i n_i\mu_i^{\rm ref}}{\sum_i n_i}.
+\end{equation}
+Ở đây $\mu_i^{\rm ref}$ là năng lượng trên nguyên tử của trạng thái tham chiếu. Thay mốc C hoặc dùng nền hợp kim thay nguyên tố tinh khiết sẽ thay đổi giá trị báo cáo. Khi so hai cách đặt cùng số C trong hai hốc của cùng siêu ô, các hạng tham chiếu triệt tiêu. Khi so hai nồng độ, chúng không còn tự triệt tiêu.
+
+Kim \cite{kim} dùng năng lượng các cấu trúc thư giãn để tìm hệ số khai triển cụm theo biến chiếm chỗ. Các biến này cho biết nút nào chứa nguyên tử thuộc một loại xác định. Hệ số cụm biểu thị chi phí hóa học của cấu hình. Dù đôi khi cũng ký hiệu là $J$, đó là hệ số của biến chiếm chỗ, khác hệ số của tích vô hướng spin trong mô hình Heisenberg.
+\begin{table}[H]\bang\caption{Một số điểm năng lượng hình thành theo quy chiếu của Kim}
+\begin{tabular}{@{}rrl@{}}\toprule
+C (at.\%) & $\Delta e_f$ (eV/nguyên tử) & Vị trí trên dãy khảo sát\\\midrule
+0 &0& Nền MnAl\\
+1,54 & $-0{,}74$& Nhánh giảm\\
+2,33 & $-1{,}04$& Gần cực tiểu\\
+5,88 & $-0{,}89$& Nhánh tăng\\
+11,11 & $-0{,}61$& Nhánh tăng\\\bottomrule
+\end{tabular}\src{Đọc gần đúng từ Hình 5, tr. 25 bản thảo Kim \cite{kim}. Thang chia 0,2 eV/nguyên tử, độ phân giải đọc ước khoảng 0,03 eV/nguyên tử.}\end{table}
+Giá trị tại 2,33 at.\% thấp hơn tại 5,88 at.\% khoảng 0,15 eV/nguyên tử theo đồ thị. Kết luận này phụ thuộc không gian cấu hình và quy chiếu của bài. Để kiểm ổn định trước phân hủy, cần so mọi tổ hợp pha có cùng thành phần tổng. Nếu hai pha $A,B$ phối hợp theo tỷ phần nguyên tử $\lambda,1-\lambda$, năng lượng hỗn hợp là $\lambda e_A+(1-\lambda)e_B$. Một điểm có năng lượng hình thành âm vẫn có thể nằm phía trên đoạn nối này. Với ba nguyên tố phải xét cả các mặt của bao lồi. Ở nhiệt độ hữu hạn, entropy và rào động học còn ảnh hưởng pha quan sát được.
+
+\subsection{Tạo khuyết tật khác với tạo hợp kim}
+Với khuyết tật trung hòa, đặt $\Delta n_i$ dương khi thêm nguyên tử. Năng lượng tạo khuyết tật là $E_{\text{lỗi}}-E_{\text{sạch}}-\sum_i\Delta n_i\mu_i$. Thay một Al bằng Mn làm xuất hiện phần $-\mu_{\rm Mn}+\mu_{\rm Al}$. Đổi chỗ hai nguyên tử mà không thay số lượng làm phần này bằng không. Vì vậy các đường năng lượng có độ dốc khác nhau theo thế hóa học trong Hình 3 của Javaid \cite{javaid}. Nhóm tác giả báo năng lượng tạo cặp sai vị trí Mn giảm từ 2,30 xuống 0,27 eV khi $\Delta\mu_{\rm Al}$ chuyển từ gần 0 tới khoảng $-0{,}5$ eV. Đó là năng lượng cho khuyết tật cụ thể, không so trực tiếp với năng lượng trên nguyên tử trong bảng trên.
+
+\section{Mômen từ và năng lượng dị hướng từ DFT}
+Ở cấu hình thẳng hàng, phép tính cấu trúc điện tử cho hình chiếu mômen trên Mn bằng $2{,}352\,\mu_B$, trên Al bằng $-0{,}056\,\mu_B$ \cite{nieves}. Tổng $2{,}296\,\mu_B$ được gắn với một spin hiệu dụng. Phép rút gọn loại bỏ chuyển động tương đối của hai mômen trong ô. Nó cũng bỏ qua biến thiên độ lớn mômen theo môi trường hóa học.
+
+Sakuma \cite{sakuma} tính năng lượng dị hướng $0{,}26\pm0{,}01$ meV trên đơn vị công thức và cho thấy sự phụ thuộc mạnh vào tỉ số trục. Mật độ năng lượng dị hướng $K_u$ tính bằng J/m$^3$, còn tham số $k_u$ trong mô hình nguyên tử là năng lượng trên một spin. Với một spin mỗi ô, phép quy đổi là $k_u=K_u a^2c$. Độ lớn này nhỏ hơn các liên kết trao đổi chính, nhưng quyết định hướng ưu tiên khi cả hệ quay gần như đồng thời.
+
+Nguyên tử Mn chiếm vị trí của Al có thể mang mômen ngược chiều mạng Mn chính. Trong hệ pha tạp thay thế, Zhao và cộng sự \cite{zhao} chỉ ra ưu tiên vị trí khác nhau của Co, Cu và Ga. Với cacbon xen kẽ, Javaid và cộng sự \cite{javaid} phân biệt Mn đúng vị trí, Mn sai vị trí và Mn gần C. Một hệ số nhân chung cho mọi liên kết sẽ xóa mất sự phân biệt giữa các môi trường này.
+
 Nếu chỉ có trao đổi đẳng hướng thì quay đồng thời mọi spin giữ nguyên mọi tích vô hướng. Để năng lượng phụ thuộc hướng từ hóa so với tinh thể phải có cơ chế gắn spin với mạng. Tương tác spin–quỹ đạo dạng $\xi\,\mathbf L\cdot\mathbf S$ cung cấp một cơ chế như vậy. Mạng làm các trạng thái quỹ đạo theo các hướng khác nhau có môi trường đối xứng khác nhau. Thay đổi hướng từ hóa khi có SOC có thể làm đổi năng lượng.
 
 Chọn quy ước $\mathrm{MAE}=E_{[100]}-E_{[001]}$. MAE dương ưu tiên trục $c$ trong cặp phương đem so. Nếu báo năng lượng trên ô có hai đơn vị công thức, phải chia hai trước khi đối chiếu với ô một spin. Nếu chỉ có một số hạng dị hướng, phép chia năng lượng cho thể tích cùng ô cho $K_u$. Vì MAE thường là hiệu nhỏ giữa hai năng lượng lớn, cần kiểm tra lưới điểm $\mathbf k$, độ hội tụ điện tử, cấu trúc và quy ước dấu trong từng bài. Mô hình nhiệt giữ $k_u$ cố định trong Hamiltonian. Một hằng số hiệu dụng suy từ năng lượng tự do ở nhiệt độ hữu hạn có thể thay đổi do dao động spin.
 
-\subsection{Hai con đường xác định hệ số cặp}
+\subsection{Đổi đơn vị và kiểm tra dấu}
+Nieves \cite{nieves} khớp sự phụ thuộc góc trong Hình 2 với $K_u=1{,}51$ MJ/m$^3$. Từ thể tích ô đã xác định, hiệu năng lượng theo mô hình bậc nhất là
+\begin{align}
+ E_{[100]}-E_{[001]}&=1{,}51\times10^6\times 2{,}6360\times10^{-29}\ \mathrm J\\
+ &\simeq3{,}9804\times10^{-23}\ \mathrm J\simeq0{,}2484\ \text{meV/ô}.
+\end{align}
+Theo chiều ngược, một meV chia cho 1 Å$^3$ tương ứng $160{,}218$ MJ/m$^3$. Nhân $0{,}2484/26{,}36$ với hệ số đó trả về 1,51 MJ/m$^3$. Trong Hamiltonian viết $-k_u s_z^2$, năng lượng ở [001] bằng $-k_u$ và ở [100] bằng không. Hai cách viết lệch nhau một hằng số và cho cùng hiệu.
+
+\begin{table}[H]\bang\caption{Sự thay đổi của dị hướng theo nhiệt độ trong tính toán của Kim}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$x$ (at.\%) & $\sigma_s(0)$ & $\sigma_s(300)$ & $K_u(0)$ & $K_u(300)$\\\midrule
+0&143,47&137,96&1,37&1,11\\
+0,78&142,53&135,50&1,38&1,07\\
+1,54&140,85&132,64&1,40&1,05\\
+2,33&138,49&129,14&1,42&1,02\\
+3,03&136,73&126,42&1,45&1,01\\\bottomrule
+\end{tabular}
+\src{Kim và cộng sự \cite{kim}, Bảng 2–3. Nhiệt độ theo K, $\sigma_s$ theo emu/g và $K_u$ theo MJ/m$^3$. Nền Mn:Al bằng 1:1.}\end{table}
+Ở 0 K, $K_u$ tăng nhẹ theo C, trong khi ở 300 K thứ tự đổi chiều. Tỷ số $300/T_C$ tăng từ $300/685\simeq0{,}44$ lên $300/572\simeq0{,}52$ giữa hai đầu dãy. Cùng ở nhiệt độ phòng, hợp kim có nhiều C hơn đã ở gần hơn với giới hạn mất trật tự của nó. Đây là lý do cần đọc cùng lúc thang năng lượng cơ bản và quy luật suy giảm nhiệt trong phép ước lượng của Kim.
+\subsection{Thay thế, sai vị trí và xen kẽ}
+Zhao và cộng sự \cite{zhao} cho thấy Co và Cu có xu hướng chiếm vị trí 1a, trong khi Ga ưu tiên vị trí 1d. Với hệ có trật tự nền, thay thế nguyên tử ở hai phân mạng khác nhau có thể tác động vào hai loại môi trường liên kết. Ngay cả khi tỉ lệ chất pha tạp bằng nhau, bộ cặp Mn có thể thay đổi theo hai cách khác nhau. Vì vậy một đường xu hướng theo phần trăm nguyên tử cần đi cùng giả thiết về vị trí.
+
+Bản thảo Choi và cộng sự \cite{choi} nêu dị hướng 1,77 MJ/m$^3$ cho Mn$_{16}$Al$_{16}$ và 2,5 MJ/m$^3$ cho Mn$_8$Fe$_8$Al$_{16}$. Sử dụng các trị số đã làm tròn, độ tăng tương đối là $(2{,}5-1{,}77)/1{,}77\simeq41{,}2\%$. Phép so liên quan đến thay thế Mn bằng Fe trong ô cụ thể. Không thể suy cùng hệ số tăng cho một vị trí xen kẽ C, càng không thể nhân các hệ số trao đổi với tỉ lệ của phần dị hướng.
+
+Trong bài của Adhikary và cộng sự \cite{adhikary}, mômen tính được thay đổi từ 2,327 $\mu_B$ trên đơn vị công thức của MnAl đến 2,452 $\mu_B$ của MnAl$_{1-x}$Fe$_x$C$_{0,015}$ tại $x=0{,}046$. Vì mẫu sau có cả Fe và C, hiệu giữa hai giá trị không phải một phép đo tác dụng riêng của C. Ngay giá trị nền cũng khác mức 2,296 $\mu_B$ dùng trong EX05. Sự khác nhau này phải được giữ lại như khác biệt giữa các mô hình điện tử.
+
+Với trường hợp Mn$_{104}$Al$_{96}$C$_2$, Bảng S1 của Javaid và cộng sự cho mômen Mn thông thường 2,37, Mn sai vị trí $-3{,}01$ và Mn ở gần C $-2{,}02$ theo đơn vị $\mu_B$. Không thể biểu diễn đồng thời những giá trị này bằng cách nhân mọi spin của mô hình nền với một hằng số. Hướng nghiên cứu hợp lý là lập bảng môi trường cục bộ trước, sau đó mới xây dựng mô hình đa phân mạng khi dữ liệu đủ.
+
+
+\begin{table}[H]\bang\caption{Mômen cục bộ và đại lượng từ của ba siêu ô trong nghiên cứu của Javaid}
+\begin{tabular}{@{}lccc@{}}\toprule
+Đại lượng & Mn$_{100}$Al$_{100}$ & Mn$_{104}$Al$_{96}$ & Mn$_{104}$Al$_{96}$C$_2$\\\midrule
+Mn thông thường ($\mu_B$)&2,37&2,37&2,37\\
+Mn sai vị trí ($\mu_B$)&---&$-3{,}01$&$-3{,}01$\\
+Mn(C) ($\mu_B$)&---&---&$-2{,}02$\\
+$\mu_0 M_s$ (T)&1,02 / 0,81&0,96 / 0,80&0,95 / 0,78\\
+$K_u$ (MJ/m$^3$)&1,65 / 0,83&1,77 / 1,02&1,75 / 0,95\\\bottomrule
+\end{tabular}\src{Javaid và cộng sự \cite{javaid}, Bảng S1 và Bảng 1. Hai hàng cuối ghi lần lượt 0 K và 300 K. Dấu gạch chỉ loại vị trí vắng mặt.}\end{table}
+Ở 300 K, chuyển từ ô đẳng nguyên tử sang ô giàu Mn làm phân cực giảm 0,01 T nhưng dị hướng tăng 0,19 MJ/m$^3$. Khi giữ số Mn và Al của ô thứ hai rồi thêm hai C, cả hai đại lượng cùng giảm. Hai phép so này cho thấy vì sao không thể quy toàn bộ chênh lệch giữa cột đầu và cột cuối cho cacbon.
+
+Edström và cộng sự \cite{edstrom} cho một cách đánh giá khác về độ nhạy của phép tính. Trong Bảng I, cùng MnAl có mômen Mn bằng 2,33 và 2,49 $\mu_B$ theo WIEN2k và KKR. Năng lượng dị hướng lần lượt là 275,1 và 320,8 $\mu$eV trên đơn vị công thức, tương ứng 1,67 và 1,95 MJ/m$^3$. Độ chênh giữa hai cách tính cho cùng thành phần cần được xét trước khi so một hiệu ứng pha tạp nhỏ giữa hai công trình dùng phương pháp khác nhau.
+
+\section{Tương tác trao đổi từ giữa các vị trí}
+Trao đổi phản ánh sự thay đổi năng lượng điện tử khi đổi hướng tương đối giữa các mômen. Trong mô hình hiệu dụng, độ lớn mômen được coi đủ bền để có thể theo dõi riêng hướng $\mathbf s_i$. Ở trường ngoài bằng không với trục dễ $z$, quy ước là
+\begin{equation}
+ \mathcal H=-\tfrac12\sum_i\sum_{j\ne i}J_{ij}\,\mathbf s_i\cdot\mathbf s_j
+ -k_u\sum_i s_{iz}^2 .
+\end{equation}
+Mỗi cặp xuất hiện cả $i,j$ và $j,i$. Khi $J_{ij}=J_{ji}$ hai đóng góp bằng nhau. Hệ số một nửa trả lại năng lượng của một cặp duy nhất. Hạng cục bộ chỉ xuất hiện một lần. Các giá trị của Nieves áp dụng cho vectơ đơn vị nên mômen $2{,}296\,\mu_B$ không nhân thêm vào $J_{ij}$ \cite{nieves}.
+
+\begin{table}[H]\bang\caption{Ví dụ đại số cho một cặp với $E=-J\cos\theta$}
+\begin{tabular}{@{}lrrr@{}}\toprule
+$J$ (meV) & $0^\circ$ & $90^\circ$ & $180^\circ$\\\midrule
+$+10$ & $-10$&0&$+10$\\
+$-10$ & $+10$&0&$-10$\\\bottomrule
+\end{tabular}\src{Năng lượng theo meV. Hai giá trị giả định chỉ dùng giải thích dấu.}\end{table}
+Vì cosin lần lượt bằng 1, 0 và $-1$, liên kết dương chọn song song còn liên kết âm chọn đối song. Trong mạng, một spin tham gia nhiều liên kết. Tối thiểu từng cặp độc lập có thể đòi hỏi những hướng không tương thích. Cần so tổng năng lượng của cùng một cấu hình trên tất cả cặp.
+\anh{ord}
+Khung trái Hình~\ref{rv:ord} phân biệt cấu hình FM với các kiểu A, C và G. Ở kiểu A, mỗi mặt Mn có các spin song song và hai mặt liên tiếp ngược nhau. Kiểu C đổi dấu theo hai hướng đáy, kiểu G đổi theo cả ba hướng. Khung phải lấy FM làm gốc và biểu diễn $E_{\rm AFM}-E_{\rm FM}$ theo meV/nguyên tử. Sato và cộng sự \cite{sato} thu $-42{,}8$, $-19{,}7$ và $+111{,}6$ lần lượt cho A, C và G. Trong bốn ứng viên của họ, A thấp nhất. Đây là năng lượng điện tử trên nguyên tử. Không gán các hiệu này cho từng cặp, cũng không đồng nhất cấu hình hai mặt với chu kỳ sáu mặt quan sát bằng neutron.
+
+\section{Các phương pháp xác định tương tác từ DFT}
+\subsection{Ánh xạ năng lượng các cấu hình}
+Với một cặp và hằng số nền $E_0$, ta có $E_{\parallel}=E_0-J$ và $E_{\rm anti}=E_0+J$. Lấy hiệu rồi chia hai thu $J=(E_{\rm anti}-E_{\parallel})/2$. Ví dụ hàng đầu của bảng tính cặp cho $(10-(-10))/2=10$ meV. Nếu phép đảo trong ô tuần hoàn làm đổi đồng thời $p$ liên kết tương đương thì mẫu số trở thành $2p$ với quy ước mỗi liên kết tính một lần.
+
+Trong cấu hình $r$, đặt $A_{rn}=\sum_{\langle ij\rangle_n}\mathbf s_i^{(r)}\cdot\mathbf s_j^{(r)}$ là tổng trên các cặp không hướng lớp $n$. Nếu mọi cấu hình dọc trục dễ, phần dị hướng triệt tiêu khi lấy hiệu. Hệ cần giải là
+\begin{equation}
+ E_r-E_0=-\sum_n (A_{rn}-A_{0n})J_n ,
+\end{equation}
+trong đó chỉ số 0 chỉ cấu hình tham chiếu. Muốn tách năm hệ số cần ít nhất năm hiệu độc lập và ma trận hiệu có hạng năm. Sáu cấu hình chưa chắc đủ nếu các tương quan lặp lại do đối xứng. Khi có nhiều cấu hình hơn số ẩn, phần dư trên các cấu hình giữ lại giúp kiểm tra mô hình cặp. Nếu mômen đổi đáng kể giữa các phép tính, phần dư còn phản ánh sự thay đổi độ lớn spin.
+
+\anh{ene}
+Hai khung trên của Hình~\ref{rv:ene} quét từng cạnh mạng, hai khung dưới lần lượt thay đổi phần Mn và tham số trật tự $S$. Trục đứng trên hình dùng $E_{\rm FM}-E_{\rm AFM}$, đảo dấu so với Hình~\ref{rv:ord}. Thứ tự trong chú thích gốc không hoàn toàn thống nhất với nhãn trục nên ở đây đọc theo trục từng khung. Trong dải biến dạng khoảng 1\% quanh mạng xét, dấu không đổi. Ngược lại, tăng Mn hoặc giảm mức trật tự hóa học có thể đổi dấu. Các mốc khoảng 52,5 at.\% Mn và $S=0{,}88$ là kết quả hai phép quét riêng của Sato \cite{sato}. Không dùng chúng làm ranh giới chung của hợp kim có C.
+
+\subsection{Magnon đóng băng và xoắn spin}
 Với cách tính xoắn spin tĩnh thường gọi là frozen magnon, xét cấu hình thử
 \begin{equation}
  \mathbf s_i=(\sin\theta\cos\varphi_i,\sin\theta\sin\varphi_i,\cos\theta),
@@ -41,10 +197,97 @@ Thế vào mô hình cặp đẳng hướng có đối xứng tịnh tiến, hi�
 \end{equation}
 Khi có đủ vectơ sóng và mô hình cặp thích hợp, có thể khớp các hệ số Fourier để suy ra trao đổi trong không gian thực. Nếu chỉ biết năng lượng FM và A-AFM, một hiệu năng lượng chỉ cho một tổ hợp hệ số. Trong mô hình năm lớp, phép so đó không tách riêng được ba lớp nối mặt.
 
-Phương pháp Liechtenstein–Katsnelson–Antropov–Gubanov (LKAG) sử dụng biến thiên năng lượng do những phép quay nhỏ của các mômen quanh trạng thái tham chiếu. Theo định lý lực từ, biến thiên được ước lượng từ cấu trúc điện tử trong gần đúng thế cố định. Tích các độ tách spin cục bộ và hàm Green truyền giữa hai vị trí cho thông tin theo cặp. Trạng thái tham chiếu, cách định nghĩa mômen và quy ước Hamiltonian có thể làm các con số trích dẫn khác nhau. Đây là mô tả phương pháp, không phải khẳng định tất cả bài trong thư viện dùng cùng một triển khai.
+Tích vô hướng của hai spin trên cùng mặt nón bằng $\cos^2\theta+\sin^2\theta\cos[\mathbf q\cdot(\mathbf r_i-\mathbf r_j)]$. Đặt $J(\mathbf q)=\sum_jJ_{0j}\cos(\mathbf q\cdot\mathbf R_{0j})$, với $\mathbf R_{0j}$ nối tâm tới nút $j$. Trừ năng lượng ở $\mathbf q=0$ làm mất phần không phụ thuộc pha. Ở $\theta=0$, mọi spin nằm dọc trục nên năng lượng không chứa thông tin về $\mathbf q$. Với $\theta=\pi/2$, các spin nằm trong cùng một mặt và hiệu năng lượng có độ nhạy lớn nhất theo công thức trên.
 
-\subsection{Kiểm tra khả năng chuyển tham số}
+Nieves dùng FLEUR với 1089 điểm $\mathbf k$ và 441 điểm $\mathbf q$ trong miền bất khả quy, ngưỡng $k_{\max}=4{,}1$ đơn vị nguyên tử nghịch đảo \cite{nieves}. Điểm $\mathbf k$ lấy mẫu trạng thái điện tử trong khi $\mathbf q$ quy định tốc độ xoắn của hướng từ. Một lưới điện tử dày không bù được số cấu hình xoắn quá ít. Với nhiều phân mạng từ, cần thêm thông tin về pha tương đối. Năm lớp được giữ vì các lớp xa hơn nhỏ trong tính toán đó, không phải vì tương tác trong mọi hợp kim triệt tiêu ở cùng bán kính.
+
+\subsection{Phương pháp Liechtenstein–Katsnelson–Antropov–Gubanov}
+Trong cách tiếp cận LKAG, ta bắt đầu từ trạng thái phân cực spin đã tự hợp. Nếu quay rất nhỏ mômen tại hai vị trí, phần biến thiên năng lượng nào phụ thuộc đồng thời cả hai góc quay? Định lý lực từ cho phép đánh giá gần đúng biến thiên này từ thay đổi năng lượng vùng trong thế hiệu dụng giữ cố định. Đây là xấp xỉ quanh trạng thái tham chiếu, giúp tránh tìm lại mật độ tự hợp cho mọi cặp góc quay \cite{lkag,tbimpl}.
+
+Với trạng thái tham chiếu sắt từ đồng trục, cơ sở trực chuẩn và bỏ qua ghép spin–quỹ đạo, dạng tích phân trên trục năng lượng thực tương ứng hạt nhân của triển khai TB2J \cite{tbimpl} là
+\begin{equation}
+ \mathcal J_{ij}=\frac{1}{4\pi}\operatorname{Im}\int^{E_F}_{-\infty}
+ \operatorname{Tr}_{L}\left[\Delta_i G^\uparrow_{ij}(E)
+ \Delta_j G^\downarrow_{ji}(E)\right]\,dE .
+\end{equation}
+Ký hiệu $\mathcal J$ giữ riêng quy ước của phép trích xuất. Không thay trực tiếp $\mathcal J$ vào mô hình có hệ số một nửa khi chưa đối chiếu cách đếm cặp. Tích phân số có thể đi trên đường trong mặt phẳng phức thay cho trục thực. Công thức biểu diễn trường hợp vô hướng đồng trục, chưa bao gồm trao đổi tensor.
+
+\begin{table}[H]\bang\caption{Các toán tử trong hạt nhân trao đổi đồng trục}
+\begin{tabularx}{\linewidth}{@{}p{26mm}XX@{}}\toprule
+Ký hiệu & Định nghĩa & Vai trò\\\midrule
+$\Delta_i$ & Khối $H^\uparrow_{ii}-H^\downarrow_{ii}$ & Mức tách hai kênh tại vị trí chịu phép quay\\
+$G^\sigma$ & $[(E+\mathrm i0^+)I-H^\sigma]^{-1}$ & Hàm Green trễ của kênh spin $\sigma$\\
+$G_{ij}$, $G_{ji}$ & Hai khối nối hai miền orbital & Biên độ truyền đi và về qua môi trường điện tử\\
+$\operatorname{Tr}_L$ & Tổng phần tử chéo theo orbital & Thu đại lượng vô hướng sau khi ghép các kênh\\
+$\operatorname{Im}$ & Lấy phần ảo & Chọn phần phổ đóng góp khi tích phân\\\bottomrule
+\end{tabularx}\src{Đối chiếu TB2J, tệp \ma{exchangeCL2.py}, khối tạo Delta, tích Green và xử lý phần ảo \cite{tbimpl}.}\end{table}
+Mỗi $\Delta$ có đơn vị năng lượng, mỗi $G$ có đơn vị nghịch đảo năng lượng. Tích dưới dấu vết không có thứ nguyên nên sau tích phân thu được năng lượng. Nếu một vị trí không có độ tách spin, hạt nhân trực tiếp chứa $\Delta_i$ tại đó triệt tiêu. Điều đó không ngăn trạng thái Al tham gia vào $G_{ij}$ giữa hai Mn. Đây là liên hệ với cơ chế lai hóa trong Hình~\ref{rv:dos}.
+
+Trong cơ sở không trực chuẩn, ma trận chồng phủ thay $I$ trong phần nhân với năng lượng. Với mômen ngược chiều, phải kiểm trục cục bộ và dấu chiếu. TB2J dùng dấu tích vô hướng của các mômen tại bước xử lý kết quả đồng trục. Edström và cộng sự \cite{edstrom} sử dụng cách tiếp cận Liechtenstein trong SPR-KKR. Cách biểu diễn tán xạ KKR khác biểu diễn orbital cục bộ trên. So sánh cần dựa vào Hamiltonian đích, định nghĩa phép quay và cấu hình tham chiếu.
+
+\subsection{Từ cấu trúc điện tử đến mô hình nhiệt}
+Tọa độ và độ chiếm chỗ xác định mạng. Phép tính phân cực spin xác định thế và Hamiltonian điện tử. Từ đó có thể xét đáp ứng quay nhỏ bằng LKAG hoặc năng lượng xoắn. Sau khi chuẩn hóa dấu, độ dài mômen và cách đếm cặp, mới lập mô hình Heisenberg để lấy mẫu nhiệt. Dữ liệu của đồ án bắt đầu ở bước tham số đã công bố.
 Giả sử một tài liệu ghi $H'=-\sum_{i<j}\mathcal J_{ij}\boldsymbol\mu_i\cdot\boldsymbol\mu_j$ với mômen có độ lớn cố định. Khi thay $\boldsymbol\mu_i=\mu_i\mathbf s_i$, hệ số trên spin đơn vị là $\mathcal J_{ij}\mu_i\mu_j$. Nếu tài liệu ban đầu đã dùng spin đơn vị thì không còn phép nhân này. Nếu tổng chạy trên cả hai chiều mà thiếu hệ số một nửa, phải kiểm tra thêm hệ số hai. Hai phép đổi là độc lập. Chỉ một trong hai thao tác sai cũng có thể làm sai toàn bộ thang nhiệt.
+
+
+\section{Đối chiếu các bộ trao đổi đã công bố}
+\subsection{Năm lớp của pha nền}
+\begin{table}[H]\bang\caption{Tương tác giữa các vị trí Mn trong ô nhỏ của Nieves}
+\begin{tabular}{@{}clrrrrl@{}}\toprule
+$n$&Độ dời &$r_n$ (Å)&$z_n$& $J_n$ & $z_nJ_n$ & Ưu tiên\\\midrule
+1&(1,0,0)&2,7550&4&34,749&138,996&FM\\
+2&(0,0,1)&3,4730&2&20,926&41,852&FM\\
+3&(1,1,0)&3,8962&4&15,089&60,356&FM\\
+4&(1,0,1)&4,4330&8&$-7{,}456$&$-59{,}648$&AFM\\
+5&(1,1,1)&5,2194&8&5,225&41,800&FM\\\bottomrule
+\end{tabular}\src{Nieves và cộng sự \cite{nieves}, Bảng I, tr. 224411-3. Độ dài và tích tính từ số liệu gốc. Hai cột năng lượng theo meV.}\end{table}
+Bốn hướng trong mặt đáy ở lớp 1 có hai lựa chọn trục và hai dấu. Ở lớp 4 có hai lựa chọn trục trong mặt, hai dấu ngang và hai dấu dọc. Vì vậy lớp 4 có tám hướng dù chỉ có một vectơ đại diện. Lớp 5 cũng có tám hướng vì mỗi thành phần đều có hai dấu. Tổng số hướng là 26.
+
+\anh{jn}
+Trong Hình~\ref{rv:jn}, lớp thứ tư có trao đổi âm dù hai lớp kề theo khoảng cách đều có trao đổi dương. Độ dài liên kết chưa đủ để suy ra dấu của tương tác. Với các mặt Mn đã sắp xếp sắt từ, đảo xen kẽ cả mặt chỉ làm đổi dấu tích vô hướng trên những liên kết nối hai mặt kề nhau. Khi giữ đến lớp bốn, chênh lệch năng lượng A-AFM trừ FM là $41{,}852-59{,}648=-17{,}796$ meV trên spin. Thêm lớp năm làm chênh lệch tăng lên $24{,}004$ meV trên spin. Kết quả so hai cấu hình thẳng hàng này giải thích tại sao một liên kết yếu hơn ở xa vẫn có thể đổi thứ tự năng lượng nhờ bội phối trí lớn \cite{nieves}.
+
+Trong FM, mọi tích vô hướng bằng một. Tổng có hướng trên một tâm là
+\begin{align}
+ J(0)&=138{,}996+41{,}852+60{,}356-59{,}648+41{,}800\\
+ &=223{,}356\ \mathrm{meV},\qquad e_{\rm FM}^{\rm ex}=-111{,}678\ \mathrm{meV/spin}.
+\end{align}
+Ở A-AFM, tích vô hướng trong mặt không đổi. Các lớp 2, 4 và 5 nối hai mặt kề nên đổi dấu. Nhóm trong mặt cho 199,352 meV và nhóm nối mặt cho 24,004 meV. Do đó
+\begin{equation}
+ e_{\rm A}^{\rm ex}=-\tfrac12(199{,}352-24{,}004)=-87{,}674\ \mathrm{meV/spin}.
+\end{equation}
+Hai cấu hình dọc trục dễ cùng nhận $-k_u$ nên hiệu vẫn là $+24{,}004$ meV/spin. FM thấp hơn trong cặp ứng viên của bộ năm lớp. Kết quả trái thứ tự năng lượng DFT của Sato cho thấy mức nhạy với mô hình và cách lập trạng thái tham chiếu. Chuyển đơn vị từ trên nguyên tử sang trên ô không giải quyết được sự khác biệt dấu này. Phép tính đại số cũng không loại trừ một cấu hình xoắn hay điều biến.
+
+\subsection{So từng vectơ thay vì chỉ số lớp}
+Anand và cộng sự \cite{anand} xét Mn$_{0,54}$Al$_{0,46}$ với $a=2{,}771$ Å và $c=3{,}597$ Å. Lớp đầu có vectơ $(1/2,1/2,1/2)$ và khoảng cách 2,659 Å. Trong nền lý tưởng đó là vị trí của Al. Vì vậy so hai hàng cùng mang tên lớp thứ nhất sẽ so hai liên kết khác loại.
+\begin{table}[H]\bang\caption{Đọc hai cột quy ước trao đổi trên cùng các cặp của Anand}
+\begin{tabular}{@{}clrrrr@{}}\toprule
+Lớp gốc & Độ dời & Bội & $r$ (Å)& $J$ (meV)&$J^{H}$ (meV)\\\midrule
+1&$(1/2,1/2,1/2)$&8&2,659&4,423&$-0{,}612$\\
+2&$(1,0,0)$&4&2,771&3,498&0,601\\
+3&$(0,0,1)$&2&3,597&6,746&1,158\\
+4&$(1,1,0)$&4&3,919&5,107&0,877\\
+5&$(1,0,1)$&8&4,541&$-2{,}978$&$-0{,}511$\\
+6&$(3/2,1/2,1/2)$&16&4,736&3,679&$-0{,}509$\\
+7&$(1,1,1)$&8&5,319&1,763&0,3023\\\bottomrule
+\end{tabular}\src{Bảng 1, tr. 236, Anand và cộng sự \cite{anand}. Giữ nguyên cả hai cột của nguồn.}\end{table}
+Bài gốc liên hệ $J=J^H S S_j$ theo spin tham chiếu. Tại lớp 1 và 6, đối tác có hướng ngược nên hai cột trái dấu. Tại lớp 2 và 3, tỷ số lần lượt xấp xỉ 5,82 và 5,83. Không có một phép nhân dương duy nhất áp dụng cho cả bảy lớp. Các bội hình học trong hợp kim mất trật tự cũng không thay thế xác suất chiếm chỗ của Mn dư.
+
+\subsection{Các siêu ô của Javaid}
+\anh{js}
+Hình~\ref{rv:js} dùng khoảng cách Mn–Mn trên trục ngang và trao đổi theo meV trên trục đứng. Ba khung lần lượt là Mn$_{100}$Al$_{100}$, Mn$_{104}$Al$_{96}$ và Mn$_{104}$Al$_{96}$C$_2$. Trên khung đầu, ba tâm điểm ở khoảng 2,75, 3,47 và 3,89 Å có tung độ xấp xỉ 13,9, 10,5 và 6,8 meV. Độ bất định do kích thước dấu khoảng 0,02 Å và 0,6 meV, không phải sai số của DFT \cite{javaid}. Trên hai khung còn lại, nhiều điểm có thể chồng nhau.
+Trong Hình~\ref{rv:js}, hoành độ là khoảng cách vô hướng. Đối với một siêu ô có nhiều loại vị trí, hai cặp cùng khoảng cách có thể thuộc hai môi trường hóa học khác nhau. Ngay cả khi đọc chính xác độ cao mọi điểm, vẫn cần chỉ số hai nguyên tử, vectơ dịch ô và bội để lập ma trận láng giềng. Việc xem một điểm không đọc được là liên kết bằng không sẽ thay đổi cả năng lượng và phổ trao đổi.
+
+Giữa hai siêu ô giàu Mn, nhiệt độ Curie tính bằng Monte Carlo trong Bảng 1 của Javaid giảm từ 630 xuống 610 K khi thêm hai C. Nền đẳng nguyên tử của cùng bài cho 600 K. So 610 với 600 K sẽ trộn hai thay đổi là thay thế bốn Al bằng Mn rồi thêm C. Giá trị của một nhiệt độ chuyển pha không thể xác định riêng phần thay đổi của lớp 4 hay lớp 5.
+\subsection{Giới hạn thông tin khi chỉ biết tổng trao đổi}
+Giả sử chỉ đo được một tổng $J_0$ và hình học năm lớp đã biết. Với một số gia năng lượng $\delta$, thay $J_1$ bằng $J_1+2\delta$ và $J_4$ bằng $J_4-\delta$ thì thay đổi tổng bằng $4(2\delta)-8\delta=0$. Tuy nhiên khe giữa A và FM thay đổi $-8\delta$ vì lớp một không nối các mặt. Đây là một phản ví dụ đại số cho tính duy nhất của phép đảo. Không có hệ số nào của phản ví dụ được đưa vào mô phỏng.
+
+Trong siêu ô mất trật tự, số ẩn còn lớn hơn vì có thể có nhiều môi trường ở cùng khoảng cách. Hướng xử lý phù hợp là yêu cầu dữ liệu phân giải liên kết trước khi xây dựng Hamiltonian đa phân mạng, đồng thời kiểm tra tổng theo từng vị trí sau khi lập danh sách láng giềng. Một giá trị tổng lúc này có ích cho kiểm tra tính nhất quán, ngay cả khi nó không đủ để xác định từng phần tử.
+
+
+\section{Cơ sở lựa chọn thông số từ tài liệu}
+Một bộ trao đổi dùng được phải xác định cặp nguyên tử, vectơ nối, bội, quy ước spin, dấu, đơn vị và phạm vi cắt. Với MnAl, bản thảo của Choi và cộng sự \cite{choi} cho tổng $J_0=4{,}88$ mRy. Nhiều bộ $J_n$ có thể cho cùng tổng $\sum_n z_nJ_n$, nhưng khác nhau về liên kết giữa các mặt. Vì thế một giá trị $J_0$ không xác định được xu hướng A-AFM.
+
+Đồ thị theo khoảng cách trong nghiên cứu của Adhikary và cộng sự \cite{adhikary} còn bao gồm hệ có Fe. Không có căn cứ ghép các giá trị đó vào các lớp láng giềng của MnAl lý tưởng. Bộ Nieves \cite{nieves} cung cấp đồng thời các vectơ đại diện, bội, dấu và mômen, cho phép kiểm tra độc lập năng lượng của những cấu hình chuẩn.
 
 \begin{table}[H]\bang\caption{Mức thông tin về trao đổi và phạm vi sử dụng}
 \begin{tabularx}{\linewidth}{@{}p{31mm}XX@{}}\toprule
@@ -57,10 +300,20 @@ Kim \cite{kim}& Nhiệt độ theo trường trung bình, Bảng 3& So xu hướ
 Adhikary \cite{adhikary}& Cấu hình có pha tạp và thay đổi môi trường& Không ghép vào bộ năm lớp\\\bottomrule
 \end{tabularx}
 \end{table}
-\hinh{810}{Các điểm trao đổi theo khoảng cách của Javaid}{M08 số hóa Hình S2 \cite{javaid}. Các nhóm điểm gần nhau chưa phân giải được từng liên kết.}
-Trong Hình~\ref{f:810}, hoành độ là khoảng cách vô hướng. Đối với một siêu ô có nhiều loại vị trí, hai cặp cùng khoảng cách có thể thuộc hai môi trường hóa học khác nhau. Ngay cả khi đọc chính xác độ cao mọi điểm, vẫn cần chỉ số hai nguyên tử, vectơ dịch ô và bội để lập ma trận láng giềng. Việc xem một điểm không đọc được là liên kết bằng không sẽ thay đổi cả năng lượng và phổ trao đổi.
 
-Với trường hợp Mn$_{104}$Al$_{96}$C$_2$, Bảng S1 của Javaid và cộng sự cho mômen Mn thông thường 2,37, Mn sai vị trí $-3{,}01$ và Mn ở gần C $-2{,}02$ theo đơn vị $\mu_B$. Không thể biểu diễn đồng thời những giá trị này bằng cách nhân mọi spin của mô hình nền với một hằng số. Hướng nghiên cứu hợp lý là lập bảng môi trường cục bộ trước, sau đó mới xây dựng mô hình đa phân mạng khi dữ liệu đủ.
+\begin{table}[H]\bang\caption{Thông số nền, vị trí nguồn và mục đích}
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}\toprule
+Đại lượng & Giá trị & Vị trí \cite{nieves}& Cách sử dụng\\\midrule
+$a=b,c$ & 2,755 và 3,473 Å & Bảng I & Hình học ô\\
+$\mu_{\rm eff}$ & 2,296 $\mu_B$/ô & Bảng I & Đổi từ độ\\
+$J_1$ đến $J_5$ & Năm cặp đại diện & Bảng I & 26 hướng có bội\\
+$K_u$ & 1,51 MJ/m$^3$ & Hình 2 & Kiểm phép đổi\\
+$k_u$ & $39\times10^{-24}$ J & Bảng I & Lưu sai khác\\
+$k_u$ & $39{,}8\times10^{-24}$ J & Mục III & Giá trị dùng trên spin\\
+$\mu_0 M_s$ & 1,02 T & Mục II.A & Mốc kiểm 0 K\\\bottomrule
+\end{tabularx}\end{table}
+Sự nhất quán của tích $K_uV$ với giá trị ở mục III là căn cứ giữ nguyên lựa chọn đã có. Đồ án không lấy trung bình hai giá trị và không điều chỉnh hệ số cặp để ép trùng nhiệt độ của mẫu thực.
+Phép tính chính áp dụng cho Mn$_{50}$Al$_{50}$ lý tưởng. Dữ liệu thực nghiệm trên dải phun nhanh của Pasko và cộng sự \cite{pasko} cùng các kết quả tính toán của Kim và Javaid được dùng để xem xét vai trò của C. Các phép thay riêng $J_4$ hoặc $J_5$ chỉ định lượng độ nhạy của mô hình. Để suy ra một quan hệ theo nồng độ C còn cần cấu trúc đã tối ưu và bộ tương tác phân giải theo từng cặp ở mỗi thành phần.
 
-\duong{data/digitized/javaid_S2.csv}
+Đồ án đặt ba câu hỏi. Thứ nhất, trên các mạng hữu hạn, nhiệt độ nào làm dao động độ lớn từ độ mạnh nhất và kết quả nhạy ra sao với cách lấy mẫu? Thứ hai, tại sao thay đổi hai tương tác cùng nối các mặt phẳng Mn lại dịch đỉnh theo hai chiều ngược nhau? Thứ ba, phần nào của các kết quả ấy có thể đối chiếu với dữ liệu về cacbon?
 

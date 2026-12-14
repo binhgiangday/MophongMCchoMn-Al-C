@@ -1,4 +1,4 @@
-\chapter{XÂY DỰNG VÀ KIỂM CHỨNG CHƯƠNG TRÌNH}
+\chapter{XÂY DỰNG VÀ KIỂM CHỨNG CHƯƠNG TRÌNH}\label{ch:code}
 \section{Tổ chức một phép tính}
 Một phép tính cần xác định đồng thời bộ tham số vật liệu, hình học, nhiệt độ, trạng thái đầu và chuỗi số ngẫu nhiên. Việc chỉ ghi nhiệt độ cùng giá trị trung bình khiến người đọc khó phát hiện sai lệch từ khởi tạo hoặc thiếu thời gian cân bằng. Vì vậy chương trình tách dữ liệu bất biến của mạng khỏi trạng thái biến đổi sau từng phép thử. Các đoạn mã dưới đây lấy trực tiếp từ bản MATLAB của dự án \cite{repo}. Phiên bản dùng trong chương là \ma{434bf53}. Số bên trái là số dòng trong tệp gốc.
 
@@ -60,7 +60,7 @@ Phép chuyển vị biến trọng số thành hàng $1\times K$. Tích với ma
 \code{matlab/metropolis_sweep}{36}{50}
 Nhánh \ma{explicit} sử dụng bộ số ngẫu nhiên cung cấp sẵn để phát lại một phép thử và so sánh quyết định. Ở nhánh thông thường, nếu năng lượng tăng thì so $\ln r$ với $-\Delta H/(k_BT)$. Cách so này tránh phải tính hàm mũ rất nhỏ. Nếu từ chối, spin và tất cả tổng trạng thái giữ nguyên. Nếu nhận, hiệu hai vectơ được cộng vào tổng từ và nhân với từng dấu xen kẽ trước khi cộng vào tổng AFM.
 
-Ở 625 K, $k_BT\simeq53{,}86$ meV. Với phép quay một spin trên nền FM ở chương 2, xác suất nhận xấp xỉ $\exp(-223{,}6044/53{,}86)=0{,}0157$. Một số ngẫu nhiên 0,01 dẫn tới nhận, còn 0,02 dẫn tới từ chối. Ví dụ tính tay này cho phép phát hiện nhầm đơn vị J và meV khi thử chương trình.
+Ở 625 K, $k_BT\simeq53{,}86$ meV. Với phép quay một spin trên nền FM ở chương~\ref{ch:mc}, xác suất nhận xấp xỉ $\exp(-223{,}6044/53{,}86)=0{,}0157$. Một số ngẫu nhiên 0,01 dẫn tới nhận, còn 0,02 dẫn tới từ chối. Ví dụ tính tay này cho phép phát hiện nhầm đơn vị J và meV khi thử chương trình.
 
 \subsection{Một nhiệt độ}
 Hàm \ma{run_temperature.m} khởi tạo bộ sinh số ngẫu nhiên, spin, năng lượng và các tổng. Sau mỗi sweep chương trình quyết định kiểm tra, ghi mẫu hoặc lưu trạng thái. Điều kiện ghi trong mã là
@@ -75,7 +75,7 @@ Trong \ma{calculate_observables.m}, biến \ma{e} đã được chia cho $N$. Đ
 \code{matlab/calculate_observables}{95}{98}
 Dòng 98 cho dao động của $|m_z|$. Phân tích đỉnh M09 sử dụng $\chi_m$ từ chuỗi độ lớn $m$ qua mã phân tích Python của dự án \cite{repo}. Có thể thấy sự khác nhau bằng cách xét hai cấu hình FM lần lượt dọc $x$ và $z$ với xác suất bằng nhau. Cả hai cho $m=1$ nên $\chi_m=0$, trong khi $|m_z|$ nhận hai giá trị 0 và 1, cho phương sai $1/4$. Dao động định hướng có thể lớn ngay cả khi độ lớn từ độ đã ổn định.
 
-\ma{find_critical_temperature.m} hỗ trợ xem xét đỉnh, nội suy bậc hai hoặc tìm giao của các đường Binder. Hàm cảnh báo tình huống nhiều nghiệm hoặc không đủ miền kẹp. Các khoảng kẹp theo lưới trong công cụ này khác khoảng bootstrap ở chương 4. Hàm \ma{plot_results.m} tạo đồ thị từ kết quả quét. Việc vẽ đường nối giữa các nút chỉ hỗ trợ quan sát.
+\ma{find_critical_temperature.m} hỗ trợ xem xét đỉnh, nội suy bậc hai hoặc tìm giao của các đường Binder. Hàm cảnh báo tình huống nhiều nghiệm hoặc không đủ miền kẹp. Các khoảng kẹp theo lưới trong công cụ này khác khoảng bootstrap ở chương~\ref{ch:result}. Hàm \ma{plot_results.m} tạo đồ thị từ kết quả quét. Việc vẽ đường nối giữa các nút chỉ hỗ trợ quan sát.
 
 \subsection{Đọc một hàng dữ liệu gốc}
 Trong kiểm thử M02, mạng $6^3$ được chạy ở 100, 300, 600, 700 và 900 K với seed 42 đến 46. Mỗi nhiệt độ gồm 200 sweep cân bằng và 500 sweep đo. Tổng số lần thử là $5\times700\times216=756\,000$. Ở 300 K, dòng đầu của \ma{run-002-trace.csv} có $e=-85{,}24763$ meV/spin và $\mathbf m=(-0{,}152895;\,0{,}004170;\,0{,}818393)$. Khi lấy chuẩn vectơ được $m\simeq0{,}8326$, lớn hơn $|m_z|$.
