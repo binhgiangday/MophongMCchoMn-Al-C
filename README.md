@@ -6,6 +6,12 @@
 
 The approximately 30-day research project aims to build an atomistic Monte Carlo model for τ-MnAl, establish numerical convergence, examine competing exchange interactions, and compute temperature-dependent magnetization, energy, susceptibility, specific heat, and critical temperature for comparison with literature. Published MnAlC evidence provides the application context. The simulation scope is ideal τ-MnAl.
 
+## M10 · Bản thảo đồ án và tài liệu bảo vệ
+
+Đọc [bản thảo PDF](thesis/main.pdf), [hướng dẫn biên dịch](thesis/README.md) và [báo cáo M10](milestones/M10_Thesis/REPORT_VI.md). Bản thảo chờ giảng viên duyệt tên, phạm vi và quy cách trình bày. Mô phỏng trực tiếp giới hạn ở τ-MnAl. Các số liệu hợp kim chứa C lấy từ tài liệu công bố.
+
+[Sổ tay mã](milestones/M10_Thesis/Huong_dan_code_MATLAB_MnAl.pdf) · [Chạy thử](milestones/M10_Thesis/Huong_dan_chay_Monte_Carlo.pdf) · [92 câu hỏi](milestones/M10_Thesis/Cau_hoi_phan_bien_do_an.pdf) · [Trình chiếu](milestones/M10_Thesis/Bao_ve_MnAl.pdf) · [Hồ sơ trình thầy](milestones/M10_Thesis/SUPERVISOR_REVIEW.md)
+
 ## M09 · Kết quả nghiên cứu và phạm vi đồ án
 
 Các đỉnh hữu hạn của τ-MnAl nằm ở 625–635 K. Tăng độ lớn J₄ làm đỉnh dịch xuống và tăng J₅ làm đỉnh dịch lên ở hai cỡ. Tc khối và thứ hạng độ nhạy chưa xác lập. MnAlC chỉ được đối chiếu qua tài liệu công bố.

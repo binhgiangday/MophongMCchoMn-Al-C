@@ -32,3 +32,27 @@
 |08/19–39|campo|bài xuất bản|Tóm tắt, ν=0,7112(5).|
 
 M03 ghi Chen. Tập 07 tr. 9 xác nhận Peczak, Ferrenberg, Landau và đúng giá trị 0,6929 ± 0,0001. Giữ dữ liệu M03. Koch ghi 380 °C cho mẫu đúc đã xử lý nhiệt. Đây là kiểm tra bổ sung sau M08. Không đồng nhất với mô hình hợp thức.
+
+## Định danh 11 tệp được dùng
+
+|Tệp|Trạng thái|Phạm vi|
+|---|---|---|
+|00_Mau_Do_An_HUST.docx|READABLE|Mẫu, đoạn hướng dẫn, khổ giấy và định dạng|
+|01_MnAlC_Literature_Review.pdf|PARTIALLY READABLE|Lớp chữ và các vị trí nêu trên|
+|02_Crystal_Structure_Microstructure.pdf|READABLE|Không sử dụng ảnh thiếu tác giả tr. 18|
+|03_DFT_Exchange_Interactions.pdf|PARTIALLY READABLE|Lớp chữ và các bản rời, gồm OCR Sakuma|
+|04_Experimental_Magnetic_Properties.pdf|PARTIALLY READABLE|Lớp chữ và đối chiếu M08|
+|05_Carbon_Effects_MnAlC.pdf|PARTIALLY READABLE|Lớp chữ, bản thảo và bản tạp chí Kim cùng một tác phẩm|
+|06_FM_AFM_Competition.pdf|READABLE|Hai bài Sato|
+|07_Monte_Carlo_Theory.pdf|READABLE|Metropolis, Peczak|
+|08_Finite_Size_Scaling.pdf|READABLE|Binder, Hasenbusch, Campostrini|
+|09_Javaid_Supplementary.docx|READABLE|Phụ trợ cho bài chính, không tính thành công trình thứ 25|
+|10_Reference_Index.pdf|READABLE|Danh mục khởi đầu, 6 trang|
+
+Yamashita và Sakuma 2023 ngoài bộ trên, toàn văn NOT ACCESSIBLE. Đề bài M10 được cung cấp nguyên văn trong cuộc trò chuyện. Báo cáo kiểm nguồn trước M10 chỉ dùng làm mốc đối chiếu.
+
+## Yêu cầu trích từ mẫu 00 và cách áp dụng
+
+Khổ A4, lề trái 35 mm, phải 25 mm, trên và dưới 20 mm. Thân bài căn đều, Times New Roman 13 pt, giãn dòng 1,1. Chương in hoa đậm giữa trang, bắt đầu trang mới. Tối đa ba cấp. Chú thích nghiêng 12 pt theo chương, hình dưới, bảng trên. Ưu tiên bề rộng 75% vùng chữ. Bảng nhiều cột có thể cần rộng hơn. Kiểu trích dẫn số IEEE, chỉ liệt kê nguồn đã trích. Kết luận không dùng phương trình, bảng hay hình.
+
+Bìa, phiếu đề tài với chữ ký thầy, tóm tắt tối đa 300 chữ có chỗ ký sinh viên, lời cảm ơn nếu dùng nằm cùng trang, mục lục, danh mục, các chương, phụ lục, tài liệu tham khảo, bìa cuối. Đã để trống thông tin chưa biết. Bản hiện tại không có lời cảm ơn cá nhân. Các điểm cần duyệt gồm phông thay thế, bước dòng gần đúng của Word, một số bảng rộng, bìa và in một mặt. Xem THESIS_QA.md.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Milestone 10
+
+- Added a Vietnamese XeLaTeX review draft, bibliographic provenance, figure and table indices and a numerical audit of committed M08–M09 evidence.
+- Added a MATLAB reading guide, short Octave teaching run, 92 defense questions, slides, speaker notes, supervisor review and a publication plan.
+- Preserved M00–M09 results. Bulk transition, full sampling agreement and publication readiness remain unresolved.
+
 ## Milestone 9
 
 - Added shell-resolved Octave and Numba measurements, checked restart, 188 complete chains, an L20 hot-side bracket and matched L8/L12 exchange scans.
